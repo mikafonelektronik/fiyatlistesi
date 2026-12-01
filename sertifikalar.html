@@ -17,6 +17,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Se
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0 10px;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .hero p{margin:0;color:#c4d4e8;font-size:17px;max-width:60ch}
+@media (min-width:900px){.hero p{white-space:nowrap;max-width:none}}
 main{max-width:1200px;margin:0 auto;padding:32px 0 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .18s,box-shadow .18s;min-height:190px}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
