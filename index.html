@@ -276,6 +276,11 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .bchips button:hover{border-color:var(--cyan)}
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .bchips button.on span{color:#e6f7fc}
+.brand-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.brand-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:64px;padding:8px 6px;border-radius:12px;background:#fff;border:1.5px solid #0a1a2f;font:800 14px/1.2 Poppins,sans-serif;color:#0a1a2f;cursor:pointer;min-width:0;overflow:hidden}
+.brand-pick:hover{background:#e6f7fc}
+.brand-pick .bp-name{display:block;max-width:100%;font-weight:800;color:#0a1a2f;letter-spacing:.2px;word-break:break-word}
+.brand-pick .bp-cnt{font-size:11px;font-weight:500;color:#8a97a8}
 
 /* hızlı teklif formu */
 .quote{margin-top:56px}
@@ -1001,9 +1006,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
       hs.value = '';
       res.hidden = false;
       rcount.textContent = names.length + ' marka';
-      rlist.innerHTML = '<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px">' + names.map(function(nm){
-        return '<button type="button" class="brand-pick" data-brand="' + esc(nm) + '" style="background:#fff;border:1px solid #cfd8e3;border-radius:999px;padding:9px 16px;font:600 14px Poppins,sans-serif;color:#0a1a2f;cursor:pointer">' + esc(nm) + ' <span style="color:#5b6a80;font-weight:500">' + cnt[nm] + '</span></button>';
+      rlist.innerHTML = '<div class="brand-grid">' + names.map(function(nm){
+        return '<button type="button" class="brand-pick" data-brand="' + esc(nm) + '"><span class="bp-name">' + esc(nm) + '</span><span class="bp-cnt">' + cnt[nm] + ' ürün</span></button>';
       }).join('') + '</div>';
+      var bpNames = rlist.querySelectorAll('.bp-name'); var bpFs = 14; bpNames.forEach(function(el){ var fs = 14; el.style.whiteSpace = 'nowrap'; el.style.fontSize = fs + 'px'; while (el.scrollWidth > el.clientWidth && fs > 9) { fs -= 0.5; el.style.fontSize = fs + 'px'; } if (fs < bpFs) bpFs = fs; el.style.whiteSpace = ''; }); bpNames.forEach(function(el){ el.style.fontSize = bpFs + 'px'; });
       rlist.querySelectorAll('[data-brand]').forEach(function(x){
         x.addEventListener('click', function(){ hs.value = x.getAttribute('data-brand'); homeSearch(); setTimeout(scrollToResults, 150); });
       });
