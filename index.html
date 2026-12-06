@@ -613,7 +613,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     <button type="button" data-q-chip="sütun hoparlör">Sütun hoparlör</button>
     <button type="button" data-q-chip="mikrofon">Mikrofon</button>
     <button type="button" data-q-chip="amplifikatör">Amplifikatör</button>
-    <button type="button" data-q-chip="DMX">DMX</button>
+    <button type="button" data-q-chip="DMX" data-not-cat="Konnektörler">DMX</button>
     <button type="button" data-q-chip="driver">Driver</button>
     <button type="button" data-q-chip="konnektör">Konnektör</button>
     <button type="button" data-q-chip="acil anons">Acil anons</button>
@@ -917,7 +917,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   var res = $('#results');
   var rlist = $('#rlist');
   var rcount = $('#rcount');
-  var showN = 60, showQ = '';
+  var showN = 60, showQ = '', notCat = '';
   function homeSearch(){
     if (!hs) return;
     var q = norm(hs.value);
@@ -927,6 +927,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var qToks = q.split(' ').filter(Boolean);
     D.groups.forEach(function(g){
       g.items.forEach(function(it, idx){
+        if (notCat && it.c === notCat) return;
         var m = norm([g.title, it.m, it.s, it.b, it.c].join(' | '));
         var sp = norm((it.sp || []).join(' | '));
         if (has(m, q)) {
@@ -987,6 +988,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
       requestAnimationFrame(step);
     }
     hs.addEventListener('input', function(){
+      notCat = '';
       homeSearch();
       /* yazmayı bırakınca sonuçlara kaydır (mobilde Enter/Ara tuşu bazen tetiklenmiyor) */
       clearTimeout(scrollT);
@@ -1001,7 +1003,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var qp = new URLSearchParams(location.search).get('q');
     if (hs && qp) { hs.value = qp; homeSearch(); setTimeout(scrollToResults, 400); }
     $$('[data-q-chip]').forEach(function(b){
-      b.addEventListener('click', function(){ hs.value = b.getAttribute('data-q-chip'); homeSearch(); setTimeout(scrollToResults, 150); });
+      b.addEventListener('click', function(){ hs.value = b.getAttribute('data-q-chip'); notCat = b.getAttribute('data-not-cat') || ''; homeSearch(); setTimeout(scrollToResults, 150); });
     });
     /* Markalar: tüm markaları listele, bir markaya basınca o markanın ürünleri gelsin */
     var brandBtn = document.getElementById('brandsBtn');
