@@ -277,6 +277,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .bchips button.on span{color:#e6f7fc}
 .brand-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (min-width:700px){.brand-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .brand-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;padding:6px 6px;background:#fff;border:1.5px solid #0a1a2f;border-radius:14px;cursor:pointer;font-family:'Poppins',sans-serif;color:#0a1a2f;text-align:center;overflow:hidden;min-width:0;transition:box-shadow .15s,transform .15s}
 .brand-card:hover{box-shadow:0 6px 16px rgba(10,26,47,.12);transform:translateY(-1px)}
 .brand-card .bn{display:block;width:100%;font:700 12px/1.2 'Poppins',sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
