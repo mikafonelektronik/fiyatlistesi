@@ -276,6 +276,12 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .bchips button:hover{border-color:var(--cyan)}
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .bchips button.on span{color:#e6f7fc}
+.brand-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brand-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:96px;padding:10px 6px;background:#fff;border:1.5px solid #0a1a2f;border-radius:14px;cursor:pointer;font-family:'Poppins',sans-serif;color:#0a1a2f;text-align:center;overflow:hidden;min-width:0;transition:box-shadow .15s,transform .15s}
+.brand-card:hover{box-shadow:0 6px 16px rgba(10,26,47,.12);transform:translateY(-1px)}
+.brand-card .bn{display:block;width:100%;font:700 12px/1.2 'Poppins',sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-card .bc{display:block;font:500 11px/1.2 'Poppins',sans-serif;color:#5b6a80}
+
 
 /* hızlı teklif formu */
 .quote{margin-top:56px}
@@ -1001,8 +1007,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
       hs.value = '';
       res.hidden = false;
       rcount.textContent = names.length + ' marka';
-      rlist.innerHTML = '<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px">' + names.map(function(nm){
-        return '<button type="button" class="brand-pick" data-brand="' + esc(nm) + '" style="background:#fff;border:1px solid #cfd8e3;border-radius:999px;padding:9px 16px;font:600 14px Poppins,sans-serif;color:#0a1a2f;cursor:pointer">' + esc(nm) + ' <span style="color:#5b6a80;font-weight:500">' + cnt[nm] + '</span></button>';
+      rlist.innerHTML = '<div class="brand-grid">' + names.map(function(nm){
+        return '<button type="button" class="brand-card brand-pick" data-brand="' + esc(nm) + '"><span class="bn">' + esc(nm) + '</span><span class="bc">' + cnt[nm] + ' ürün</span></button>';
       }).join('') + '</div>';
       rlist.querySelectorAll('[data-brand]').forEach(function(x){
         x.addEventListener('click', function(){ hs.value = x.getAttribute('data-brand'); homeSearch(); setTimeout(scrollToResults, 150); });
