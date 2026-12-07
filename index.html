@@ -999,6 +999,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     /* iOS klavyedeki Ara/Git tuşu bazen yalnızca 'search' olayı gönderir: klavye kapansın */
     hs.addEventListener('search', function(){ clearTimeout(scrollT); homeSearch(); hs.blur(); scrollToResults(); });
     hs.addEventListener('keyup', function(e){ if (e.key === 'Enter' || e.keyCode === 13) hs.blur(); });
+    /* klavyedeki ✓ (Bitti) tuşu ile klavye kapanınca sonuçlara in */
+    hs.addEventListener('blur', function(){ if (hs.value.trim()) setTimeout(scrollToResults, 150); });
     var qp = new URLSearchParams(location.search).get('q');
     if (hs && qp) { hs.value = qp; homeSearch(); setTimeout(scrollToResults, 400); }
     $$('[data-q-chip]').forEach(function(b){
