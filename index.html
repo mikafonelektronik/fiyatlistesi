@@ -250,7 +250,7 @@ dialog.lb .x svg{width:22px;height:22px}
 /* üst güvenli alan bandı: içerik kaydırılırken bu bandın altında kalsın */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#0a1a2f;z-index:60;pointer-events:none}
 
-.hero .lead{max-width:none;font-size:17px;margin:0 0 26px}
+.hero .lead{max-width:none;font-size:17px;margin:0 0 26px}@media (max-width:699px){.hero .lead{font-size:15px}}
 
 .upd{margin:14px 0 0;font-size:13px;color:#9fb6d1}
 .upd b{color:#fff;font-weight:600}
