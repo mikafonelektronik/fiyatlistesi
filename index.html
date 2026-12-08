@@ -64,6 +64,8 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .hints{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#9fb6d1;text-align:left}
 .hints button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e6f0fb;border-radius:999px;padding:5px 12px;cursor:pointer}
 .hints button:hover{background:rgba(255,255,255,.16)}
+.hints-s{display:none}
+@media (max-width:699px){.hints-s{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;gap:8px;list-style:none;cursor:pointer;color:#9fb6d1;font-size:13px;padding:6px 12px;border:1px solid rgba(159,227,247,.35);background:rgba(255,255,255,.04);border-radius:999px;margin-top:14px}.hints-s::-webkit-details-marker{display:none}.hints-d[open] .hints-s span{transform:rotate(180deg)}.hints-d .hints{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hints-d .hints button{width:100%;min-height:32px;padding:4px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.hints-d:not([open]) .hints{display:none}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;margin-top:26px}
 .stat{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
 .stat b{display:block;font-family:'Poppins',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
@@ -607,7 +609,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   <div class="search" role="search"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
     <input id="home-search" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Model, marka, stok kodu veya özellik ara" aria-label="Ürün ara">
   </div>
-  <div class="hints">Önerilen aramalar:
+  <details class="hints-d" open><summary class="hints-s">Önerilen aramalar <span aria-hidden="true">▾</span></summary>
+  <div class="hints">
     <button type="button" data-q-chip="ESCO">ESCO</button>
     <button type="button" data-q-chip="hoparlör">Hoparlör</button>
     <button type="button" data-q-chip="sütun hoparlör">Sütun hoparlör</button>
@@ -618,7 +621,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     <button type="button" data-q-chip="konnektör">Konnektör</button>
     <button type="button" data-q-chip="acil anons">Acil anons</button>
     <button type="button" id="brandsBtn">Markalar <span aria-hidden="true">→</span></button>
-  </div>
+  </div></details>
   <details class="upd-h"><summary>Fiyat listesi son güncelleme: <b>9 Kasım 2026</b> <span class="upd-car" aria-hidden="true">▾</span></summary><div class="upd-p"><div class="upd-t">Son 3 ay fiyat değişimleri</div><details class="upd-grp"><summary class="upd-gbtn">9 Kasım 2026 · 4 ürün</summary><table class="upd-tb"><thead><tr><th>Ürün</th><th class="n">Yeni fiyat</th></tr></thead><tbody><tr><td>SR-125B40</td><td class="n">30 USD</td></tr><tr><td>CWR-125B25L-1</td><td class="n">23 USD</td></tr><tr><td>HM13</td><td class="n">15 USD</td></tr><tr><td>ME08B40</td><td class="n">43 USD</td></tr></tbody></table></details><details class="upd-grp"><summary class="upd-gbtn">23 Ekim 2026 · 23 ürün</summary><table class="upd-tb"><thead><tr><th>Ürün</th><th class="n">Yeni fiyat</th></tr></thead><tbody><tr><td>PRO 2000</td><td class="n">653 USD</td></tr><tr><td>SUB-SAT</td><td class="n">499 USD</td></tr><tr><td>PA-2</td><td class="n">23 USD</td></tr><tr><td>KONZERT XBASS 4B &amp; W</td><td class="n">155 USD</td></tr><tr><td>KONZERT XBASS 6B &amp; W</td><td class="n">265 USD</td></tr><tr><td>KONZERT XBASS 8B &amp; W</td><td class="n">350 USD</td></tr><tr><td>KONZERT SIGMA 6W</td><td class="n">335 USD</td></tr><tr><td>OUT 6T</td><td class="n">250 USD</td></tr><tr><td>EM 120</td><td class="n">36 USD</td></tr><tr><td>GM-20P</td><td class="n">160 USD</td></tr><tr><td>FXDX-7</td><td class="n">345 USD</td></tr><tr><td>BEM 10R</td><td class="n">1,590 USD</td></tr><tr><td>PAR 180E</td><td class="n">186 USD</td></tr><tr><td>RTB 120</td><td class="n">718 USD</td></tr><tr><td>RT 60</td><td class="n">239 USD</td></tr><tr><td>RT 750R</td><td class="n">625 USD</td></tr><tr><td>RT 640R</td><td class="n">1,390 USD</td></tr><tr><td>FOG JUICE 1</td><td class="n">23 EURO</td></tr><tr><td>FOG JUICE 2</td><td class="n">27 EURO</td></tr><tr><td>FOG JUICE 3</td><td class="n">31 EURO</td></tr><tr><td>BUBBLE JUICE</td><td class="n">27 EURO</td></tr><tr><td>ACRO E1</td><td class="n">28 USD</td></tr><tr><td>SPF UH1</td><td class="n">48 USD</td></tr></tbody></table></details></div></details>
     <div class="hero-dl" data-dlbox>
       <p class="dl-msg" hidden></p>
@@ -1624,4 +1627,6 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
   });
 })();</script>
+<script>if(matchMedia("(max-width:699px)").matches){var _d=document.querySelector(".hints-d");if(_d)_d.removeAttribute("open");}</script>
+<style>@media (max-width:699px){.upd-h{max-width:none}.upd-h summary{display:flex;width:100%;box-sizing:border-box}}.upd-h summary{justify-content:space-between}.hints-s span{font-size:11px;color:#9fe3f7;transition:transform .2s}.hints-s{color:#fff;font-weight:600;border-color:rgba(159,227,247,.7);background:rgba(159,227,247,.12)}.hints-s span{color:#9fe3f7}@media (max-width:959px) and (orientation:landscape){.hints-s{display:flex;width:auto;max-width:none;pointer-events:none;margin-top:12px}.hints-d .hints{display:flex;flex-wrap:wrap;gap:8px}.hints-d .hints button{width:auto;min-height:0;padding:5px 12px;font-size:13px}}</style>
 </body></html>
