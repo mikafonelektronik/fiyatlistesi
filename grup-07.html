@@ -1761,4 +1761,19 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <p class="copy" style="text-align:center;font-size:12px;color:#5b6a80;margin:28px 0 20px;padding:0 16px">© 2026 Mikafon · Tüm hakları saklıdır.</p>
 <button class="totop" type="button" aria-label="Sayfanın üstüne dön"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
 <script>(function(){var b=document.querySelector(".totop");if(!b)return;function u(){b.classList.toggle("on",window.scrollY>600)}window.addEventListener("scroll",u,{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});u()})();</script>
+<script>(function(){
+  var dlgs=['pd','lb'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var closingByBack=false;
+  dlgs.forEach(function(d){
+    new MutationObserver(function(){
+      if(d.open){ if(!(history.state&&history.state.dlg)) history.pushState({dlg:1},''); }
+      else if(!closingByBack&&history.state&&history.state.dlg) history.back();
+    }).observe(d,{attributes:true,attributeFilter:['open']});
+  });
+  window.addEventListener('popstate',function(){
+    var open=dlgs.filter(function(d){return d.open;});
+    if(!open.length) return;
+    closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
+  });
+})();</script>
 </body></html>
