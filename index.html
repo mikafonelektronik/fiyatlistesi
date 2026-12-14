@@ -696,6 +696,31 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   <div class="foot"><span class="meta">18 ürün</span><span class="go"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></div>
 </a></div>
   </section>
+<style>
+.brands{margin:56px 0 0;display:flex;align-items:stretch;height:64px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.brands-lead{flex:none;display:flex;align-items:center;padding:0 26px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-right:1px solid var(--line)}
+.brands-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.brands-track{display:flex;width:max-content;height:100%;align-items:center;animation:brandsMove 45s linear infinite}
+.brands-view:hover .brands-track{animation-play-state:paused}
+.brands-set{display:flex;align-items:center;flex:none}
+.bi{display:inline-flex;align-items:baseline;gap:8px;padding:0 18px;font-weight:700;font-size:16px;letter-spacing:.01em;color:#7d8aa0;white-space:nowrap;text-transform:uppercase}
+.bi i{font-style:normal;font-weight:500;font-size:13px;color:#a7b1c2}
+.bi.me{color:#6f8fcf}
+.bi.me i{color:#9fb4df}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);opacity:.7;flex:none}
+@keyframes brandsMove{to{transform:translateX(-50%)}}
+@media (max-width:699px){.brands{height:56px}.brands-lead{padding:0 14px;font-size:11px}.bi{font-size:14px;padding:0 14px}.bi i{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-view{overflow-x:auto}}
+</style>
+<section class="brands" aria-label="Markalar">
+  <div class="brands-lead">Markalar</div>
+  <div class="brands-view">
+    <div class="brands-track">
+      <div class="brands-set"><span class="bi me"><b>MİKAFON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ENORMPA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SPEKON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>BERGMANN</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ZENITH AUDIO</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STAGER</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>PURECON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SAMMI</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STUDIOMASTER</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>PRODIPE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STARKE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>YOGA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SOMMERCABLE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>TONYLEE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ADJ</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>YUASA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>MMS</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>RİTAR</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>TORQUE</b></span><span class="dot" aria-hidden="true"></span></div>
+      <div class="brands-set" aria-hidden="true"><span class="bi me"><b>MİKAFON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ENORMPA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SPEKON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>BERGMANN</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ZENITH AUDIO</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STAGER</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>PURECON</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SAMMI</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STUDIOMASTER</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>PRODIPE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>STARKE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>YOGA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>SOMMERCABLE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>TONYLEE</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>ADJ</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>YUASA</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>MMS</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>RİTAR</b></span><span class="dot" aria-hidden="true"></span><span class="bi"><b>TORQUE</b></span><span class="dot" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
   <section id="iletisim" class="contact">
     <div class="grid">
       <div><div class="lbl">Mikafon / Kurumsal</div><h3>Mikafon Elektronik <span class="ltd">İnş. San. ve Tic. Ltd. Şti.</span></h3><p>Profesyonel ses, ışık ve anons sistemleri.</p></div>
