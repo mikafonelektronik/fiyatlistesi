@@ -712,6 +712,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 @media (max-width:699px){.brands{height:56px}.brands-lead{padding:0 14px;font-size:11px}.bi{font-size:14px;padding:0 14px}.bi i{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-view{overflow-x:auto}}
 .brands + .contact{margin-top:14px}
+.contact .grid>div:first-child{width:fit-content}
+.contact .grid>div:first-child .ltd,.contact .grid>div:first-child>p{display:block;width:0;min-width:100%;white-space:nowrap}
+.contact .grid>div:first-child>p{margin:0;text-transform:uppercase;font-weight:600;letter-spacing:.04em}
+
 </style>
 <section class="brands" aria-label="Markalar">
   <div class="brands-lead">Markalar</div>
@@ -1658,4 +1662,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <style>@media (min-width:700px){.hints{justify-content:flex-start}.hints button{flex:1 1 auto;text-align:center}}@media (min-width:700px){.hints button{min-height:40px;padding:8px 18px;font-size:14px}.hints{gap:10px}}</style>
 <style>@media (min-width:700px) and (max-width:899px){#home-search::placeholder{font-size:13px}}</style><script>(function(){var i=document.getElementById("home-search");if(!i)return;var m=window.matchMedia("(max-width:699px)");var PH="Marka, model veya özellik ara",FULL="Marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?PH:FULL}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
 <style>.search{margin-top:22px}</style>
+<script>(function(){var col=document.querySelector('.contact .grid>div:first-child');if(!col)return;var h=col.querySelector('h3');var lines=[col.querySelector('.ltd'),col.querySelector(':scope>p')];
+function fit(){var hr=document.createRange();hr.selectNodeContents(h.firstChild);var W=hr.getBoundingClientRect().width;
+lines.forEach(function(el){if(!el)return;var base=parseFloat(getComputedStyle(el).fontSize);var lr=document.createRange();lr.selectNodeContents(el);var w=lr.getBoundingClientRect().width;if(w>0&&W>0)el.style.fontSize=(base*W/w).toFixed(2)+'px';});}
+fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(function(e){if(e)e.style.fontSize=''});fit();fit();fit();});})();</script>
 </body></html>
