@@ -1666,4 +1666,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 function fit(){var hr=document.createRange();hr.selectNodeContents(h.firstChild);var W=hr.getBoundingClientRect().width;
 lines.forEach(function(el){if(!el)return;var base=parseFloat(getComputedStyle(el).fontSize);var lr=document.createRange();lr.selectNodeContents(el);var w=lr.getBoundingClientRect().width;if(w>0&&W>0)el.style.fontSize=(base*W/w).toFixed(2)+'px';});}
 fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(function(e){if(e)e.style.fontSize=''});fit();fit();fit();});})();</script>
+<style>
+.upd-h summary{justify-content:flex-start}
+.upd-h summary .upd-car{margin-left:auto}
+.upd-h summary::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:updPulse 1.6s ease-out infinite}
+@keyframes updPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+</style>
 </body></html>
