@@ -602,7 +602,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     <a class="btn-home" href="sertifikalar.html" aria-label="Sertifikalar" style="margin-left:auto"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg><span>Sertifikalar</span></a><a class="btn-home" href="#gruplar" style="margin-left:8px">Ürün Grupları <svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></a>
   </div>
 </header>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="hero-fx" aria-hidden="true">
+  <span class="au a1"></span><span class="au a2"></span><span class="au a3"></span>
+  <span class="dots"></span><span class="dots lit"></span>
+</div><div class="wrap">
   <span class="eyebrow"><span class="txt"><span class="ltr" style="animation-delay:0.05s">Ü</span><span class="ltr" style="animation-delay:0.11s">r</span><span class="ltr" style="animation-delay:0.17s">ü</span><span class="ltr" style="animation-delay:0.23s">n</span> <span class="ltr" style="animation-delay:0.35s">f</span><span class="ltr" style="animation-delay:0.41s">i</span><span class="ltr" style="animation-delay:0.47s">y</span><span class="ltr" style="animation-delay:0.53s">a</span><span class="ltr" style="animation-delay:0.59s">t</span> <span class="ltr" style="animation-delay:0.71s">l</span><span class="ltr" style="animation-delay:0.77s">i</span><span class="ltr" style="animation-delay:0.83s">s</span><span class="ltr" style="animation-delay:0.89s">t</span><span class="ltr" style="animation-delay:0.95s">e</span><span class="ltr" style="animation-delay:1.01s">s</span><span class="ltr" style="animation-delay:1.07s">i</span></span></span>
   <h1>Ses, ışık ve anons sistemleri için <em>tek fiyat listesi.</em></h1>
   <div class="search" role="search"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
@@ -1673,4 +1676,22 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
 @keyframes updPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 </style>
 <style>.stat{display:flex;align-items:center;gap:12px}.stat b{line-height:1.05}.stat span{display:block;font-size:12px;line-height:1.3;margin-top:1px}.stat .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(159,227,247,.12);border:1px solid rgba(159,227,247,.3);display:grid;place-items:center;color:#9fe3f7;animation:icRing 2.4s ease-out infinite}.stat .ic svg{width:22px;height:22px}.stat:nth-child(2) .ic{animation-delay:.4s}.stat:nth-child(3) .ic{animation-delay:.8s}@keyframes icRing{0%{box-shadow:0 0 0 0 rgba(159,227,247,.55)}70%,100%{box-shadow:0 0 0 12px rgba(159,227,247,0)}}@media (max-width:699px){.stat .ic{width:36px;height:36px}.stat .ic svg{width:18px;height:18px}.stat span{font-size:11px}}@media (prefers-reduced-motion:reduce){.stat .ic{animation:none}}</style>
+<style>
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero-fx .au{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.hero-fx .a1{width:520px;height:340px;right:-80px;top:-120px;background:rgba(25,180,230,.45);animation:au1 18s ease-in-out infinite alternate}
+.hero-fx .a2{width:420px;height:300px;right:22%;top:30%;background:rgba(29,95,174,.55);animation:au2 22s ease-in-out infinite alternate}
+.hero-fx .a3{width:360px;height:260px;right:4%;bottom:-140px;background:rgba(120,220,245,.25);animation:au3 26s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(-160px,90px) scale(1.15)}}
+@keyframes au2{to{transform:translate(140px,-60px) scale(.85)}}
+@keyframes au3{to{transform:translate(-120px,-70px) scale(1.2)}}
+.hero-fx .dots{position:absolute;right:0;top:0;bottom:0;width:52%;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);background-size:18px 18px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hero-fx .dots.lit{background-image:radial-gradient(circle,rgba(191,238,252,.95) 1.4px,transparent 1.9px);-webkit-mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));animation:ripple 5s cubic-bezier(.3,.5,.4,1) infinite}
+@keyframes ripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:620px;opacity:0}}
+@media (max-width:699px){.hero-fx .dots{width:100%;opacity:.6}.hero-fx .a2{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-fx .au{animation:none}.hero-fx .dots.lit{display:none}}
+</style>
+<style>@media (max-width:699px){.hero-fx{display:none}}</style>
 </body></html>
