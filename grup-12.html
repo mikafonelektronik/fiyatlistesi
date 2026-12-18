@@ -534,7 +534,26 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <meta name="apple-mobile-web-app-title" content="Mikafon">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-04NRZCCX0T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-04NRZCCX0T');</script>
-<style>.ceb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;padding:0;text-decoration:none;flex:0 0 auto;box-sizing:border-box}.ceb:hover{border-color:var(--cyan);color:var(--blue)}.ceb svg{width:20px;height:auto}</style></head><body>
+<style>.ceb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;padding:0;text-decoration:none;flex:0 0 auto;box-sizing:border-box}.ceb:hover{border-color:var(--cyan);color:var(--blue)}.ceb svg{width:20px;height:auto}</style><style>/* grup ust bant: ana sayfadaki hareketli zemin */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero-fx .au{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.hero-fx .a1{width:520px;height:340px;right:-80px;top:-120px;background:rgba(25,180,230,.45);animation:au1 18s ease-in-out infinite alternate}
+.hero-fx .a2{width:420px;height:300px;right:22%;top:30%;background:rgba(29,95,174,.55);animation:au2 22s ease-in-out infinite alternate}
+.hero-fx .a3{width:360px;height:260px;right:4%;bottom:-140px;background:rgba(120,220,245,.25);animation:au3 26s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(-160px,90px) scale(1.15)}}
+@keyframes au2{to{transform:translate(140px,-60px) scale(.85)}}
+@keyframes au3{to{transform:translate(-120px,-70px) scale(1.2)}}
+.hero-fx .dots{position:absolute;right:0;top:0;bottom:0;width:52%;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);background-size:18px 18px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hero-fx .dots.lit{background-image:radial-gradient(circle,rgba(191,238,252,.95) 1.4px,transparent 1.9px);-webkit-mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));animation:ripple 5s cubic-bezier(.3,.5,.4,1) infinite}
+@keyframes ripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:620px;opacity:0}}
+@media (max-width:699px){.hero-fx .dots{width:100%;opacity:.6}.hero-fx .a2{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-fx .au{animation:none}.hero-fx .dots.lit{display:none}}
+.ghero .wrap{z-index:2}
+@media (max-width:699px){.hero-fx{display:none}}
+</style>
+</head><body>
 
 <header class="bar">
   <div class="bar-in">
@@ -545,7 +564,12 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     <a class="btn-home" href="sertifikalar.html" aria-label="Sertifikalar" style="margin-left:auto"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg><span>Sertifikalar</span></a><a class="btn-home" href="index.html" aria-label="Ana Sayfa" style="margin-left:8px"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Ana Sayfa</span></a>
   </div>
 </header>
-<section class="ghero"><div class="wrap">
+<section class="ghero">
+<div class="hero-fx" aria-hidden="true">
+  <span class="au a1"></span><span class="au a2"></span><span class="au a3"></span>
+  <span class="dots"></span><span class="dots lit"></span>
+</div>
+<div class="wrap">
   <div class="big" aria-hidden="true">12</div>
   <div>
     <div class="crumb"><a href="index.html">Ana Sayfa</a> &nbsp;/&nbsp; Grup 12</div>
