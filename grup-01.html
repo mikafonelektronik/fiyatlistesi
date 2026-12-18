@@ -2843,4 +2843,6 @@ PA.4x300W datasheet'ini aç"><svg class="" viewBox="0 0 24 24" fill="currentColo
 })();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
+(function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
 </body></html>
