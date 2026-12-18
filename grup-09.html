@@ -527,6 +527,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </style>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mikafon">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-04NRZCCX0T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-04NRZCCX0T');</script>
 <style>.ceb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;padding:0;text-decoration:none;flex:0 0 auto;box-sizing:border-box}.ceb:hover{border-color:var(--cyan);color:var(--blue)}.ceb svg{width:20px;height:auto}</style></head><body>
@@ -2745,4 +2749,5 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body></html>
