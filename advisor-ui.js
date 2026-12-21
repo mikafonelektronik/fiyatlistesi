@@ -192,7 +192,7 @@ function foyFile(d){
 }
 function actions(d){
  const foy='datasheet-pdf/'+foyFile(d);
- return '<div class="mc-tools"><a href="grup-'+String(d.g).padStart(2,'0')+'.html?urun=p'+d.i+'#p'+d.i+'">Ürüne git</a><button type="button" data-add="'+d.id+'">Listeme ekle</button></div><div class="mc-tools mc-foy"><a href="'+h(foy)+'" target="_blank" rel="noopener">Föyü aç</a><a href="'+h(foy)+'" download>Föyü indir</a></div>';
+ return '<div class="mc-tools"><a href="grup-'+String(d.g).padStart(2,'0')+'.html?urun=p'+d.i+'#p'+d.i+'" target="_blank" rel="noopener">Ürüne git</a><button type="button" data-add="'+d.id+'">Listeme ekle</button></div><div class="mc-tools mc-foy"><a href="'+h(foy)+'" target="_blank" rel="noopener">Föyü aç</a><a href="'+h(foy)+'" download>Föyü indir</a></div>';
 }
 function shareBar(rows){
  const shown=rows.slice(0,20);
