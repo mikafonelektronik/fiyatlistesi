@@ -2325,7 +2325,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var id = decodeURIComponent((hash || '').slice(1));
     var el = id && document.getElementById(id);
     if (!el) return;
-    var anchor = document.querySelector('.tools') || el;
+    var anchor = el;
     var y = anchor.getBoundingClientRect().top + window.pageYOffset - 90;
     window.scrollTo({top: Math.max(0, y), behavior: 'instant'});
     el.classList.remove('hide'); el.classList.add('flash');
