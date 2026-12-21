@@ -104,10 +104,10 @@ body .mc-body .mc-results-head{padding-top:10px}
 .mc-cards .mc-price{height:30px}
 .mc-cards .mc-price .amt{font-size:17px}
 .mc-cards .mc-price .cur{font-size:11px}
-.mc-cards .mc-tools:not(.mc-foy) a{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
-.mc-cards .mc-tools:not(.mc-foy) button{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
-.mc-cards .mc-foy a:first-child{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
-.mc-cards .mc-foy a:last-child{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
+.mc-cards .mc-tools:not(.mc-foy) a{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
+.mc-cards .mc-tools:not(.mc-foy) button{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
+.mc-cards .mc-foy a:first-child{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
+.mc-cards .mc-foy a:last-child{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
 .mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock,.mc-cards .mc-price,.mc-cards .mc-tools :is(a,button){height:32px;box-sizing:border-box;border-radius:8px}
 .mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock{padding-top:0;padding-bottom:0}
 .mc-facts{display:grid;gap:4px}
