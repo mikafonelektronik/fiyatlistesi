@@ -111,6 +111,7 @@ body .mc-body .mc-results-head{padding-top:10px}
 .mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock,.mc-cards .mc-price,.mc-cards .mc-tools :is(a,button){height:32px;box-sizing:border-box;border-radius:8px}
 .mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock{padding-top:0;padding-bottom:0}
 .mc-facts{display:grid;gap:4px}
+.mc-cards details>div{font:400 14px/1.35 Poppins,Arial;color:#26324a;position:relative;padding:4px 0 0 16px}.mc-cards details>div::before{content:'';position:absolute;left:0;top:calc(4px + .62em);width:6px;height:6px;border-radius:50%;background:#19b4e6}
 .mc-panel .mc-results-head{margin:12px 0}
 @media(max-width:800px){
 .mc-versus .mc-table,.mc-versus .mc-table :is(thead,tbody){display:block;width:100%}
