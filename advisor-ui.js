@@ -22,7 +22,7 @@ body .mc-form,body .mc-card,body .mc-mode{border-color:#dce5ee;box-shadow:0 3px 
 body .mc-form[data-form=quick]{display:flex;align-items:center;padding:6px 7px 6px 14px;border-radius:14px;margin:10px 0 3px;flex-shrink:0}
 .mc-form[data-form=quick] .mc-field{flex:1}
 .mc-form[data-form=quick] label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-body .mc-form[data-form=quick] input{border:0;padding-left:4px;outline:none}
+body .mc-form[data-form=quick] input{border:0;padding:0 4px;height:44px;min-height:0;line-height:44px;outline:none}
 .mc-form[data-form=quick]:focus-within{box-shadow:0 0 0 3px #28b8ee55}
 body .mc-submit{background:#105fa8}
 body .mc-mode{position:relative;min-height:148px;gap:6px;overflow:hidden;padding:18px}
