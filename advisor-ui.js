@@ -210,18 +210,60 @@ function shareBar(rows){
  const lines=shown.map(d=>d.p.c+' · '+d.p.m+' · '+d.p.s+(d.price!=null?' · '+money(d.price,d.currency):'')).join('\n')+(rows.length>shown.length?'\n… ve '+(rows.length-shown.length)+' ürün daha':'');
  const text='Mikafon ürün listesi\n'+lines;
  const enc=encodeURIComponent(text);
- return '<div class="mc-tools mc-share"><a href="https://wa.me/?text='+enc+'" target="_blank" rel="noopener">WhatsApp ile paylaş</a><a href="mailto:?subject='+encodeURIComponent('Mikafon ürün listesi')+'&body='+enc+'">E-posta gönder</a><button type="button" data-copy="'+enc+'">Listeyi kopyala</button><button type="button" data-print="1">Yazdır</button><button type="button" data-pack="'+rows.map(d=>d.id).join(',')+'" data-count="1">Tümünü listeme ekle</button></div>';
+ return '<div class="mc-tools mc-share"><a href="https://wa.me/?text='+enc+'" target="_blank" rel="noopener">WhatsApp ile paylaş</a><a href="mailto:?subject='+encodeURIComponent('Mikafon ürün listesi')+'&body='+enc+'">E-posta gönder</a><button type="button" data-copy="'+enc+'">Listeyi kopyala</button><button type="button" data-pdf="1">PDF olarak kaydet</button><button type="button" data-pack="'+rows.map(d=>d.id).join(',')+'" data-count="1">Tümünü listeme ekle</button></div>';
 }
-function printList(rows){
- const w=window.open('','_blank');
- if(!w)return;
- const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
- const body=rows.slice(0,200).map(d=>'<tr><td>'+esc(d.p.c)+'</td><td>'+esc(d.p.m)+'</td><td>'+esc(d.p.s)+'</td><td>'+esc(d.price!=null?money(d.price,d.currency):'Fiyat sorunuz')+'</td></tr>').join('');
- w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Mikafon ürün listesi</title><style>body{font-family:Arial,sans-serif;margin:24px;color:#122d47}h1{font-size:20px;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #dae4ed;padding:7px 6px;text-align:left}th{background:#f2f6fa}@media print{button{display:none}}</style></head><body><h1>Mikafon ürün listesi</h1><table><tr><th>Tip</th><th>Model</th><th>Stok kodu</th><th>Fiyat</th></tr>'+body+'</table></body></html>');
- w.document.close();
- w.focus();
- w.print();
+function loadPdfLib(){return new Promise((res,rej)=>{if(window.PDFLib)return res();const sc=document.createElement('script');sc.src='vendor/pdf-lib.min.js';sc.onload=()=>res();sc.onerror=()=>rej(new Error('pdf-lib'));document.head.appendChild(sc)})}
+function loadMkFont(url,w){const f=new FontFace('MKPoppins','url('+url+')',{weight:w});return f.load().then(x=>{document.fonts.add(x);return x})}
+function loadMkImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('img'));im.src=src})}
+function mkBytes(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function listPdf(rows,btn){
+ const label=btn?btn.textContent:'';const st=t=>{if(btn)btn.textContent=t};
+ st('PDF hazırlanıyor…');
+ try{
+  const items=rows.slice(0,200);
+  await loadPdfLib();
+  await Promise.all([loadMkFont('fonts/Poppins-Regular.ttf','400'),loadMkFont('fonts/Poppins-Bold.ttf','700')]);
+  const lh=await loadMkImg('lh/antetli2x.jpg');
+  await Promise.all(items.map(d=>d.p.img?loadMkImg('img/'+encodeURIComponent(d.p.img)).then(im=>{d._im=im},()=>{d._im=null}):null));
+  const PL=window.PDFLib;
+  const S=2,PW=1190,PH=1684,M=62,RIGHT=1127,THUMB=84,ROW_H=112,TX=M+THUMB+24,TOP_Y=210,BOT_Y=1400,PRICE_W=260;
+  const COL_T=RIGHT,COL_U=RIGHT-230,COL_Q=RIGHT-410;const nameMax=COL_Q-40-TX;
+  const today=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  let cv,ctx,y=0;const pages=[];
+  const setF=(w,sz,c)=>{ctx.font=w+' '+sz+'px MKPoppins, sans-serif';ctx.fillStyle=c};
+  const txt=(s,x,yy,al)=>{ctx.textAlign=al||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,yy)};
+  const fit=(s,max)=>{s=String(s);if(ctx.measureText(s).width<=max)return s;while(s.length>1&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…'};
+  const wrap=(s,max,n)=>{const w=String(s||'').split(/\s+/).filter(Boolean),L=[];let c='';w.forEach(x=>{const t=c?c+' '+x:x;if(ctx.measureText(t).width<=max||!c)c=t;else{L.push(c);c=x}});if(c)L.push(c);const k=L.slice(0,n);if(L.length>n){let last=k[n-1];while(last.includes(' ')&&ctx.measureText(last+'…').width>max)last=last.slice(0,last.lastIndexOf(' '));k[n-1]=last+'…'}return k};
+  const rule=yy=>{ctx.fillStyle='#e1e5ec';ctx.fillRect(M,yy,RIGHT-M,2)};
+  const newPage=first=>{cv=document.createElement('canvas');cv.width=PW*S;cv.height=PH*S;ctx=cv.getContext('2d');ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.drawImage(lh,0,0,PW,PH);y=TOP_Y;if(first){setF('400',18,'#5b6a80');txt('Tarih: '+today+' · '+items.length+' ürün',RIGHT,y-26,'right');setF('700',16,'#5b6a80');txt('ÜRÜN',TX,y+16);txt('ADET',COL_Q,y+16,'center');txt('BİRİM FİYAT',COL_U,y+16,'center');txt('TUTAR',COL_T,y+16,'right');rule(y+24);y+=34}};
+  const finish=()=>{pages.push(cv.toDataURL('image/jpeg',0.92))};
+  const ensure=h=>{if(y+h>BOT_Y){finish();newPage(false)}};
+  newPage(true);
+  items.forEach(d=>{
+   ensure(ROW_H);
+   const cy=y+8+THUMB/2;
+   ctx.fillStyle='#fff';ctx.fillRect(M,y+8,THUMB,THUMB);
+   ctx.strokeStyle='#e3dfd5';ctx.lineWidth=1;ctx.strokeRect(M+0.5,y+8.5,THUMB-1,THUMB-1);
+   if(d._im&&d._im.naturalWidth){const inner=THUMB-10,sc=Math.min(inner/d._im.naturalWidth,inner/d._im.naturalHeight);const dw=d._im.naturalWidth*sc,dh=d._im.naturalHeight*sc;ctx.drawImage(d._im,M+THUMB/2-dw/2,cy-dh/2,dw,dh)}
+   setF('700',22,'#0a1a2f');txt(fit(String(d.p.m),nameMax),TX,y+34);
+   setF('700',14,'#1d5fae');txt(fit(String(d.p.b||''),nameMax),TX,y+56);
+   setF('400',14,'#5b6a80');const sp=wrap((d.p.sp||[]).join(' · '),nameMax,2);sp.forEach((ln,k)=>txt(ln,TX,y+76+k*18));
+   setF('400',22,'#0a1a2f');txt('1',COL_Q,cy+8,'center');
+   if(d.price!=null){setF('700',18,'#0a1a2f');txt(money(d.price,d.currency),COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt(money(d.price,d.currency),COL_T,cy+8,'right')}
+   else{setF('700',16,'#9a5a00');txt('Fiyat sorunuz',COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt('—',COL_T,cy+8,'right')}
+   y+=ROW_H;rule(y-10);
+  });
+  finish();
+  const doc=await PL.PDFDocument.create();
+  for(const u of pages){const img=await doc.embedJpg(mkBytes(u));const pg=doc.addPage([595.28,841.89]);pg.drawImage(img,{x:0,y:0,width:595.28,height:841.89})}
+  const bytes=await doc.save();
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download='Mikafon-Urun-Listesi.pdf';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  st(label);
+ }catch(err){console.error('pdf',err);st('PDF oluşturulamadı');setTimeout(()=>st(label),2500)}
 }
+
 function cover(d){
  return '<div class="mc-cover">'+(d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'')+'<div><small>'+h(d.p.b)+'</small><strong>'+h(d.p.m)+'</strong><b>'+h(money(d.price,d.currency))+'</b></div></div>';
 }
@@ -518,7 +560,7 @@ function addItem(item){
  return !!found&&(!item.q||Number(found.q||1)===item.q);
  }catch{return false}
 }
-launch.addEventListener('click',open);ov.querySelector('.mc-close').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov){close();return}let b=e.target.closest('button');if(!b)return;if(b.dataset.stock){try{navigator.clipboard.writeText(b.dataset.stock)}catch{}return}if(b.dataset.copy){try{navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='Kopyalandı';}catch{}return}if(b.dataset.print){printList(lastRows);return}if(b.dataset.pack){const ok=b.dataset.pack.split(',').map((key,i)=>{const d=byId.get(key);return addItem({k:d.p.s||d.p.m,g:d.g,i:d.i,q:i?1:Number(b.dataset.count)})}).every(Boolean);b.textContent=ok?'Paket listede ✓':'Listeyi ve mevcut adetleri kontrol edin';return}if(b.dataset.part)setMode('accessory',{a:b.dataset.part,run:true});else if(b.dataset.mode)setMode(b.dataset.mode);else if(b.dataset.example)route(b.dataset.example);else if(b.dataset.add){let d=byId.get(b.dataset.add);if(d&&window.mkFavAdd){if(!addItem({k:d.p.s||d.p.m,g:d.g,i:d.i})){b.textContent='Kaydedilemedi';return}b.textContent='Listede ✓';b.classList.add('done')}}else if(b.hasAttribute('data-more')){let y=body.scrollTop;shown+=12;let l=body.querySelector('#mc-list');if(l&&moreContext)l.innerHTML=listHTML(lastRows,moreContext.title,moreContext.extra);body.scrollTop=y}});
+launch.addEventListener('click',open);ov.querySelector('.mc-close').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov){close();return}let b=e.target.closest('button');if(!b)return;if(b.dataset.stock){try{navigator.clipboard.writeText(b.dataset.stock)}catch{}return}if(b.dataset.copy){try{navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='Kopyalandı';}catch{}return}if(b.dataset.pdf){listPdf(lastRows,b);return}if(b.dataset.pack){const ok=b.dataset.pack.split(',').map((key,i)=>{const d=byId.get(key);return addItem({k:d.p.s||d.p.m,g:d.g,i:d.i,q:i?1:Number(b.dataset.count)})}).every(Boolean);b.textContent=ok?'Paket listede ✓':'Listeyi ve mevcut adetleri kontrol edin';return}if(b.dataset.part)setMode('accessory',{a:b.dataset.part,run:true});else if(b.dataset.mode)setMode(b.dataset.mode);else if(b.dataset.example)route(b.dataset.example);else if(b.dataset.add){let d=byId.get(b.dataset.add);if(d&&window.mkFavAdd){if(!addItem({k:d.p.s||d.p.m,g:d.g,i:d.i})){b.textContent='Kaydedilemedi';return}b.textContent='Listede ✓';b.classList.add('done')}}else if(b.hasAttribute('data-more')){let y=body.scrollTop;shown+=12;let l=body.querySelector('#mc-list');if(l&&moreContext)l.innerHTML=listHTML(lastRows,moreContext.title,moreContext.extra);body.scrollTop=y}});
 ov.addEventListener('submit',e=>{e.preventDefault();run(e.target)});document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){let list=[...ov.querySelectorAll('button:not([disabled]),input,select,textarea,a[href]')].filter(x=>x.offsetWidth||x.offsetHeight);if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0]?.focus()}}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
