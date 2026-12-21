@@ -13,7 +13,7 @@ body .mc-panel{background:#f3f6fa;height:min(840px,94dvh);box-shadow:0 32px 110p
 body .mc-head{padding:16px 24px;background:linear-gradient(105deg,#0b223c,#154b79)}
 body .mc-nav{background:#fff;border-color:#dde6ef;scrollbar-width:thin}
 body .mc-nav button{background:none;color:#465c73;font-weight:400}
-body .mc-nav button.active{background:#e5f3ff;color:#0c477d;font-weight:700;border-color:transparent}
+body .mc-nav button.active{background:#e5f3ff;color:#0c477d;font-weight:700;border-color:transparent}.mc-nav{gap:8px;padding:12px 16px}.mc-nav button{background:#fff!important;border:1px solid #cfdbe7!important;border-radius:8px!important;color:#1d5fae!important;font-weight:600!important;padding:8px 16px!important;box-shadow:0 1px 2px rgba(18,45,71,.06)}.mc-nav button:hover{border-color:#1064ab!important;background:#f0f7fd!important}.mc-nav button.active{background:#1064ab!important;color:#fff!important;border-color:#1064ab!important}
 body .mc-panel[data-view=home] .mc-nav{display:none}
 body .mc-panel[data-view=home] .mc-body{display:flex;flex-direction:column;justify-content:safe center;padding:24px 38px}
 body .mc-body h2{font-size:29px;letter-spacing:-1px}
