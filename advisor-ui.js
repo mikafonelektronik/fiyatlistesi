@@ -228,7 +228,7 @@ const roles={
  bell:['Horn kasası / boru','Minare / parça','Bunlar ayrı parçalardır. Driver bağlantı ölçüsünü ve montaj tipini teyit edin.'],
  membrane:['Yedek membran','Bakım / onarım','Mevcut driver modelini ve empedansı kontrol edin. Driver kartındaki membran bağlantısı ile ilgili parçayı inceleyebilirsiniz.'],
  column:['Sütun hoparlör','İç mekân','Kapsama açısını ve konuşma anlaşılabilirliğini mekânın akustiğiyle birlikte değerlendirin.'],
- pulpit:['Kürsü mikrofonu','Kürsü / mihrap','Kürsü ve gooseneck mikrofonlar. Bağlantı ve besleme türünü kontrol edin.'],
+ pulpit:['Kürsü mikrofonu','Kürsü / mihrap','Kürsü ve gooseneck mikrofonlar. Bağlantı ve besleme türünü kontrol edin.'],wiredmic:['Kablolu mikrofon','Öğretmen / sunum','Kablolu mikrofonlar. Kablo bağlantısı, ses girişi ve kullanım yerine göre uygunluğu kontrol edin.'],
  mixamp:['Mikser amfi','Ses sistemi','Giriş, çıkış ve bölge gereksinimlerini karşılaştırın. Otomatik güç eşleştirmesi yapılmaz.'],
  wall:['Duvar hoparlörü','İç mekân'],ceiling:['Tavan hoparlörü','İç mekân'],cabinet:['Kabin hoparlörü','Salon'],projector:['Projektör hoparlör','Geçiş alanları'],mic:['Mikrofon','Konuşma'],mixer:['Mikser','Ses sistemi'],amp:['Amplifikatör','Ses sistemi'],conference:['Konferans sistemi','Toplantı'],alert:['Anons sistemi','Genel anons']
 };
@@ -236,7 +236,7 @@ const projectGroups={
  media:['Medya oynatıcı',d=>d.g===8&&d.type==='medya oynatici'],
  matrix:['Matriks işlemci',d=>d.g===8&&d.type.includes('matriks')],
  dsp:['DSP işlemci',d=>d.g===8&&d.type==='dsp prosesor'],
- wireless:['Kablosuz mikrofon',d=>d.g===9&&d.type==='kablosuz'],
+ wireless:['Kablosuz mikrofon',d=>d.g===9&&d.type==='kablosuz'],wiredmic:['Kablolu mikrofon',d=>d.p.c==='Kablolu'&&d.g===9],
  sub:['Subwoofer',d=>d.g===4&&d.type.startsWith('subwoofer')],
  monitor:['Sahne monitörü',d=>d.g===4&&d.type==='monitor hoparlor'],
  array:['Line array',d=>d.g===4&&d.type.startsWith('line array')],
@@ -253,7 +253,7 @@ const profiles={
  clinic:{ceiling:'Bekleme alanı',wall:'Hasta kabul',pulpit:'Danışma',projector:'Geçiş alanı',mixamp:'Ses merkezi',media:'Fon müziği',matrix:'Bölge yönetimi',pa:'Hasta çağrı anonsu'},
  factory:{horn:'Üretim alanı',projector:'Geçiş yolları',wall:'Yemekhane',ceiling:'İdari ofis',pulpit:'Güvenlik noktası',pa:'Vardiya anonsu',timer:'Vardiya saatleri',matrix:'Üretim bölümleri'},
  warehouse:{projector:'Raf koridorları',horn:'Yükleme alanı',wall:'Sevkiyat ofisi',pulpit:'Kontrol masası',pa:'Depo anonsu',matrix:'Depo bölgeleri',mixamp:'Ses merkezi',timer:'Mesai saatleri'},
- school:{wall:'Derslik',ceiling:'Öğretmenler odası',projector:'Koridor',horn:'Okul bahçesi',timer:'Ders saatleri',pulpit:'Müdürlük',pa:'Okul anonsu',wireless:'Tören / etkinlik'},
+ school:{wall:'Derslik',ceiling:'Öğretmenler odası',projector:'Koridor',horn:'Okul bahçesi',timer:'Ders saatleri',pulpit:'Müdürlük',pa:'Okul anonsu',wireless:'Tören / etkinlik',wiredmic:'Öğretmen / sunum'},
  campus:{column:'Amfi / derslik',pulpit:'Ders kürsüsü',conference:'Senato salonu',wireless:'Seminer',projector:'Koridor',horn:'Kampüs meydanı',pa:'Kampüs anonsu',matrix:'Bina yönetimi'},
  gym:{wall:'Antrenman alanı',cabinet:'Grup dersleri',column:'Tribün',wireless:'Eğitmen',sub:'Bas desteği',desk:'Ses kontrolü',media:'Müzik yayını',ceiling:'Soyunma alanı'},
  meeting:{conference:'Katılımcı masaları',pulpit:'Konuşmacı kürsüsü',wireless:'Soru / cevap',column:'Salon önü',ceiling:'Oturma alanı',desk:'Ses kontrolü',dsp:'Ses işleme',amp:'Güç katı'},
