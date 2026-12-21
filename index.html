@@ -1324,6 +1324,8 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
   /* ---- v55: favoriler (cihazda saklanır) ve bağlantı paylaşma ---- */
   function favRead(){ try { return JSON.parse(localStorage.getItem('mk-fav') || '[]') || []; } catch (e) { return []; } }
   function favWrite(arr){ try { localStorage.setItem('mk-fav', JSON.stringify(arr)); } catch (e) {} }
+  /* Çözüm Merkezi: önerilen ürünü Listem'e ekler (aynı kayıt biçimi) */
+  window.mkFavAdd = function(e){ var l = favRead(); if (!l.some(function(x){ return x.k === e.k; })) { l.push(e); favWrite(l); favRefresh(); } };
   function favRefresh(){
     var list = favRead();
     $$('.fav').forEach(function(b){
@@ -1782,4 +1784,6 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
 @media (prefers-reduced-motion:reduce){.gcard .dl{animation:none!important}}
 </style>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script src="advisor-engine.js"></script>
+<script src="advisor-ui.js"></script>
 </body></html>
