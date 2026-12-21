@@ -249,7 +249,7 @@ async function listPdf(rows,btn){
    if(d._im&&d._im.naturalWidth){const inner=THUMB-10,sc=Math.min(inner/d._im.naturalWidth,inner/d._im.naturalHeight);const dw=d._im.naturalWidth*sc,dh=d._im.naturalHeight*sc;ctx.drawImage(d._im,M+THUMB/2-dw/2,cy-dh/2,dw,dh)}
    setF('700',22,'#0a1a2f');txt(fit(String(d.p.m),nameMax),TX,y+34);
    setF('700',14,'#1d5fae');txt(fit(String(d.p.b||''),nameMax),TX,y+56);
-   setF('400',14,'#5b6a80');const sp=wrap((d.p.sp||[]).join(' · '),nameMax,2);sp.forEach((ln,k)=>txt(ln,TX,y+76+k*18));
+   setF('400',14,'#5b6a80');txt(fit((d.p.sp||[])[0]||'',nameMax),TX,y+76);
    setF('400',22,'#0a1a2f');txt('1',COL_Q,cy+8,'center');
    if(d.price!=null){setF('700',18,'#0a1a2f');txt(money(d.price,d.currency),COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt(money(d.price,d.currency),COL_T,cy+8,'right')}
    else{setF('700',16,'#9a5a00');txt('Fiyat sorunuz',COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt('—',COL_T,cy+8,'right')}
