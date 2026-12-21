@@ -226,7 +226,7 @@ async function listPdf(rows,btn){
   await loadPdfLib();
   await Promise.all([loadMkFont('fonts/Poppins-Regular.ttf','400'),loadMkFont('fonts/Poppins-Bold.ttf','700')]);
   const lh=await loadMkImg('lh/antetli2x.jpg');
-  await Promise.all(items.map(d=>d.p.img?loadMkImg('img/'+encodeURIComponent(d.p.img)).then(im=>{d._im=im},()=>{d._im=null}):null));
+  await Promise.all(items.map(d=>d.p.img?loadMkImg('img/'+encodeURIComponent(String(d.p.img).split('?')[0])).then(im=>{d._im=im},()=>{d._im=null}):null));
   const PL=window.PDFLib;
   const S=2,PW=1190,PH=1684,M=62,RIGHT=1127,THUMB=84,ROW_H=112,TX=M+THUMB+24,TOP_Y=210,BOT_Y=1400,PRICE_W=260;
   const COL_T=RIGHT,COL_U=RIGHT-230,COL_Q=RIGHT-410;const nameMax=COL_Q-40-TX;
