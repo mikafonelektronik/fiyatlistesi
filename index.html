@@ -1042,11 +1042,10 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
       rt.hidden = !hits.length || bKeys.length < 2 && rSort === 'rel';
       rt.innerHTML = '<div class="rt-b">' + bKeys.map(function(b){
           return '<button type="button" class="rt-chip' + (b === rBrand ? ' on' : '') + '" data-b="' + esc(b) + '">' + (b ? esc(b) : 'Diğer') + ' <i>' + bCount[b] + '</i></button>';
-        }).join('') + '</div>' +
-        '<label class="rt-s">Sırala <select id="rSort"><option value="rel"' + (rSort==='rel'?' selected':'') + '>Önerilen</option><option value="asc"' + (rSort==='asc'?' selected':'') + '>Fiyat: düşükten yükseğe</option><option value="desc"' + (rSort==='desc'?' selected':'') + '>Fiyat: yüksekten düşüğe</option></select></label>';
+        }).join('') + '</div>';
     }
     res.hidden = false;
-    rcount.textContent = hits.length + ' sonuç' + partialNote;
+    rcount.textContent = partialNote ? partialNote.replace(/^ · /, '') : '';
     if (!hits.length) {
       rlist.innerHTML = '<div class="empty" style="grid-column:1/-1">Bu aramayla eşleşen ürün bulunamadı. Model adını veya stok kodunu kısaltarak deneyin.</div>';
       return;
