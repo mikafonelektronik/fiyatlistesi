@@ -91,7 +91,7 @@ body .mc-body .mc-results-head{padding-top:10px}
 .mc-cover b{color:#056cb0;font-size:18px;font-weight:600}
 .mc-tools{display:flex;gap:8px;padding-top:15px}
 .mc-tools :is(a,button){flex:1;border-radius:10px;font:600 12px Poppins,Arial;text-align:center;cursor:pointer;padding:10px 3px;text-decoration:none;border:1px solid #caddf0;background:#f5faff;color:#104e84}
-.mc-tools button{background:#115f9f;border-color:#115f9f;color:white}.mc-foy{padding-top:8px}.mc-share{padding:0 0 12px}
+.mc-tools button{background:#115f9f;border-color:#115f9f;color:white}.mc-share button{background:#f5faff;border-color:#caddf0;color:#104e84}.mc-foy{padding-top:8px}.mc-share{padding:0 0 12px}
 .mc-tools button.done{background:#107356;border-color:#107356}
 .mc-tools :is(a,button):hover{filter:brightness(.93)}
 .mc-panel .mc-product{display:flex;flex-direction:column;padding:18px;gap:10px;margin:0}
@@ -99,6 +99,17 @@ body .mc-body .mc-results-head{padding-top:10px}
 .mc-product .mc-tools{margin-top:auto;padding-top:3px}
 .mc-product details,.mc-facts{font-size:13px;color:#354f66}
 .mc-product summary{cursor:pointer;font-weight:600;color:#105f9f}.mc-cards .mc-product{border:1px solid #e3dfd5;border-radius:12px;box-shadow:0 1px 2px rgba(10,26,47,.05),0 10px 30px rgba(10,26,47,.07);padding:16px 18px 14px;box-sizing:border-box}.mc-cards .mc-cover{align-items:flex-start;gap:12px}.mc-cards .mc-cover img{border-radius:8px}.mc-cards .mc-cover>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.mc-cards .mc-cover small{display:inline-flex;align-items:center;background:#1d5fae;color:#fff;font:700 11px/1.2 Poppins,Arial;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:4px 9px}.mc-cards .mc-cover strong{font:700 21px/1.15 Poppins,Arial;color:#0a1a2f}.mc-cards .mc-cover b{display:inline-flex;align-items:center;background:#19b4e6;color:#fff;font:800 19px/1 Poppins,Arial;border-radius:8px;padding:6px 12px}.mc-cards .mc-caption{color:#5b6a80;font-size:13px;border-bottom:1px solid #e3dfd5;padding-bottom:10px}.mc-cards .mc-facts{display:grid;gap:4px;font-size:14px;color:#26324a}.mc-cards .mc-facts span{position:relative;padding-left:16px}.mc-cards .mc-facts span::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#19b4e6}.mc-cards .mc-tools :is(a,button){height:38px;box-sizing:border-box;border-radius:999px;font:600 12px/1 Poppins,Arial;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}.mc-cards .mc-tools button{background:#fff;border:1px solid #e3dfd5;color:#1d5fae}.mc-cards .mc-tools button:hover,.mc-cards .mc-tools a:hover{border-color:#19b4e6;color:#1d5fae}.mc-cards .mc-tools a{background:#fff;border:1px solid #e3dfd5;color:#1d5fae}.mc-cards .mc-cover{align-items:flex-start;gap:14px}.mc-cards .mc-cover img{width:150px;height:150px;flex:none;object-fit:contain;background:#fff;border:1px solid #e3dfd5;border-radius:8px;padding:8px;box-sizing:border-box}.mc-cards .mc-cover>div{min-width:0;flex:1}.mc-cards .mc-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mc-cards .mc-tools :is(a,button){width:100%}.mc-cards .mc-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.mc-cards .mc-type{display:inline-flex;align-items:center;min-height:26px;box-sizing:border-box;padding:0 9px;border:1px solid #1d5fae;border-radius:6px;background:#eef4fb;color:#0a1a2f;font:400 14px/1.2 Poppins,Arial}.mc-cards .mc-stock{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#faf9f6;border:1px dashed #cfd7e3;border-radius:10px;padding:6px 10px;font:400 14px Poppins,Arial;color:#0a1a2f;cursor:pointer}.mc-cards .mc-stock .k{font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#5b6a80}.mc-cards .mc-price{display:flex;align-items:stretch;height:38px;box-sizing:border-box;border:1px solid #19b4e6;border-radius:8px;overflow:hidden;background:#fff}.mc-cards .mc-price .amt{display:flex;align-items:center;padding:0 12px;font:800 19px/1 Poppins,Arial;background:#19b4e6;color:#fff}.mc-cards .mc-price .cur{display:flex;align-items:center;padding:0 12px;font:700 12px/1 Poppins,Arial;letter-spacing:.08em;color:#19b4e6}
+.mc-cards .mc-cover small,.mc-cards .mc-type{height:26px;box-sizing:border-box;display:inline-flex;align-items:center;line-height:1;padding:0 9px;margin:0}
+.mc-cards .mc-stock{height:26px;box-sizing:border-box;padding:0 10px;display:inline-flex;align-items:center}
+.mc-cards .mc-price{height:30px}
+.mc-cards .mc-price .amt{font-size:17px}
+.mc-cards .mc-price .cur{font-size:11px}
+.mc-cards .mc-tools:not(.mc-foy) a{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
+.mc-cards .mc-tools:not(.mc-foy) button{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
+.mc-cards .mc-foy a:first-child{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
+.mc-cards .mc-foy a:last-child{background:#e8f6fd;border-color:#19b4e6;color:#1d5fae}
+.mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock,.mc-cards .mc-price,.mc-cards .mc-tools :is(a,button){height:32px;box-sizing:border-box;border-radius:8px}
+.mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock{padding-top:0;padding-bottom:0}
 .mc-facts{display:grid;gap:4px}
 .mc-panel .mc-results-head{margin:12px 0}
 @media(max-width:800px){
@@ -199,7 +210,17 @@ function shareBar(rows){
  const lines=shown.map(d=>d.p.c+' · '+d.p.m+' · '+d.p.s+(d.price!=null?' · '+money(d.price,d.currency):'')).join('\n')+(rows.length>shown.length?'\n… ve '+(rows.length-shown.length)+' ürün daha':'');
  const text='Mikafon ürün listesi\n'+lines;
  const enc=encodeURIComponent(text);
- return '<div class="mc-tools mc-share"><a href="https://wa.me/?text='+enc+'" target="_blank" rel="noopener">WhatsApp ile paylaş</a><a href="mailto:?subject='+encodeURIComponent('Mikafon ürün listesi')+'&body='+enc+'">E-posta gönder</a><button type="button" data-copy="'+enc+'">Listeyi kopyala</button></div>';
+ return '<div class="mc-tools mc-share"><a href="https://wa.me/?text='+enc+'" target="_blank" rel="noopener">WhatsApp ile paylaş</a><a href="mailto:?subject='+encodeURIComponent('Mikafon ürün listesi')+'&body='+enc+'">E-posta gönder</a><button type="button" data-copy="'+enc+'">Listeyi kopyala</button><button type="button" data-print="1">Yazdır</button><button type="button" data-pack="'+rows.map(d=>d.id).join(',')+'" data-count="1">Tümünü listeme ekle</button></div>';
+}
+function printList(rows){
+ const w=window.open('','_blank');
+ if(!w)return;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const body=rows.slice(0,200).map(d=>'<tr><td>'+esc(d.p.c)+'</td><td>'+esc(d.p.m)+'</td><td>'+esc(d.p.s)+'</td><td>'+esc(d.price!=null?money(d.price,d.currency):'Fiyat sorunuz')+'</td></tr>').join('');
+ w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Mikafon ürün listesi</title><style>body{font-family:Arial,sans-serif;margin:24px;color:#122d47}h1{font-size:20px;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #dae4ed;padding:7px 6px;text-align:left}th{background:#f2f6fa}@media print{button{display:none}}</style></head><body><h1>Mikafon ürün listesi</h1><table><tr><th>Tip</th><th>Model</th><th>Stok kodu</th><th>Fiyat</th></tr>'+body+'</table></body></html>');
+ w.document.close();
+ w.focus();
+ w.print();
 }
 function cover(d){
  return '<div class="mc-cover">'+(d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'')+'<div><small>'+h(d.p.b)+'</small><strong>'+h(d.p.m)+'</strong><b>'+h(money(d.price,d.currency))+'</b></div></div>';
@@ -497,7 +518,7 @@ function addItem(item){
  return !!found&&(!item.q||Number(found.q||1)===item.q);
  }catch{return false}
 }
-launch.addEventListener('click',open);ov.querySelector('.mc-close').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov){close();return}let b=e.target.closest('button');if(!b)return;if(b.dataset.stock){try{navigator.clipboard.writeText(b.dataset.stock)}catch{}return}if(b.dataset.copy){try{navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='Kopyalandı';}catch{}return}if(b.dataset.part)setMode('accessory',{a:b.dataset.part,run:true});else if(b.dataset.mode)setMode(b.dataset.mode);else if(b.dataset.example)route(b.dataset.example);else if(b.dataset.add){let d=byId.get(b.dataset.add);if(d&&window.mkFavAdd){if(!addItem({k:d.p.s||d.p.m,g:d.g,i:d.i})){b.textContent='Kaydedilemedi';return}b.textContent='Listede ✓';b.classList.add('done')}}else if(b.hasAttribute('data-more')){let y=body.scrollTop;shown+=12;let l=body.querySelector('#mc-list');if(l&&moreContext)l.innerHTML=listHTML(lastRows,moreContext.title,moreContext.extra);body.scrollTop=y}});
+launch.addEventListener('click',open);ov.querySelector('.mc-close').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov){close();return}let b=e.target.closest('button');if(!b)return;if(b.dataset.stock){try{navigator.clipboard.writeText(b.dataset.stock)}catch{}return}if(b.dataset.copy){try{navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='Kopyalandı';}catch{}return}if(b.dataset.print){printList(lastRows);return}if(b.dataset.pack){const ok=b.dataset.pack.split(',').map((key,i)=>{const d=byId.get(key);return addItem({k:d.p.s||d.p.m,g:d.g,i:d.i,q:i?1:Number(b.dataset.count)})}).every(Boolean);b.textContent=ok?'Paket listede ✓':'Listeyi ve mevcut adetleri kontrol edin';return}if(b.dataset.part)setMode('accessory',{a:b.dataset.part,run:true});else if(b.dataset.mode)setMode(b.dataset.mode);else if(b.dataset.example)route(b.dataset.example);else if(b.dataset.add){let d=byId.get(b.dataset.add);if(d&&window.mkFavAdd){if(!addItem({k:d.p.s||d.p.m,g:d.g,i:d.i})){b.textContent='Kaydedilemedi';return}b.textContent='Listede ✓';b.classList.add('done')}}else if(b.hasAttribute('data-more')){let y=body.scrollTop;shown+=12;let l=body.querySelector('#mc-list');if(l&&moreContext)l.innerHTML=listHTML(lastRows,moreContext.title,moreContext.extra);body.scrollTop=y}});
 ov.addEventListener('submit',e=>{e.preventDefault();run(e.target)});document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){let list=[...ov.querySelectorAll('button:not([disabled]),input,select,textarea,a[href]')].filter(x=>x.offsetWidth||x.offsetHeight);if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0]?.focus()}}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
