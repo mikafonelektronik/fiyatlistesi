@@ -45,7 +45,7 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 .cz-task em{grid-column:1/-1;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;background:var(--blue);color:#fff;font:600 13px Poppins,Arial}@media(hover:hover){.cz-task:hover em{background:#0c5390}}.cz-task em .cz-i{width:15px;height:15px}
 .cz-fams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cz-fams.c3{grid-template-columns:repeat(3,1fr)}
 .cz-fams button{min-height:76px;display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:left}@media(hover:hover){.cz-fams button:hover{border-color:var(--blue);background:var(--tint)}}.cz-fams b{display:block;font-size:14px;line-height:1.3}.cz-fams small{font-size:12px;color:var(--mut)}
-#cz-res .cz-fams{grid-template-columns:repeat(3,1fr)}
+#cz-res .cz-fams{grid-template-columns:repeat(2,1fr);gap:14px}
 /* ürün bul */
 .cz-find{display:grid;grid-template-columns:240px 1fr;gap:20px;margin-top:18px;align-items:start}.cz-find.solo{grid-template-columns:1fr}.cz-find.solo .cz-side{display:none!important}.cz-fd{display:none}
 .cz-side{padding:16px;border:1px solid var(--ln);border-radius:12px;background:#fff}.cz-sf{margin:0 0 16px;padding:0;border:0}.cz-sf:last-child{margin:0}.cz-sf>label:not(.cz-chk),.cz-sf legend{display:block;margin-bottom:6px;padding:0;font-size:13px;font-weight:600}
@@ -95,9 +95,15 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 /* karşılaştır */
 .cz-body h2+p+.cz-sw{margin-top:16px}.cz-tw{margin-top:18px;overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:#fff}
 .cz-t{width:100%;min-width:calc(150px + var(--c)*200px);border-collapse:collapse;table-layout:fixed;font-size:14px}.cz-t th:first-child{width:180px}.cz-t th,.cz-t td{padding:11px 14px;border-bottom:1px solid #e6ecf2;border-left:1px solid #e6ecf2;text-align:left;vertical-align:top;white-space:pre-line;overflow-wrap:anywhere}.cz-t th:first-child{border-left:0}.cz-t tbody th{font-weight:600}.cz-t .d>*{background:var(--tint)}.cz-t td i{color:#6a788d}
-.cz-t thead th{position:relative;vertical-align:bottom;white-space:normal;font-weight:400}.cz-t thead .cz-pic{width:110px;height:110px;margin-bottom:8px}.cz-t thead b{display:block;margin:0 0 10px;font-size:17px;line-height:1.25}.cz-t thead small{color:var(--mut);font-size:12px}.cz-t thead .cz-btn{width:100%;margin-top:6px}.cz-t thead .cz-x{position:absolute;right:8px;top:8px}
+.cz-t thead th{position:relative;vertical-align:bottom;white-space:normal;font-weight:400}.cz-t thead .cz-pic{width:110px;height:110px;margin-bottom:8px}.cz-t thead b{display:block;margin:0 0 10px;font-size:17px;line-height:1.25}.cz-t thead small{color:var(--mut);font-size:12px}.cz-tb{display:grid;gap:6px;margin-top:6px}.cz-t thead .cz-btn{width:100%;margin:0;padding-inline:6px}.cz-t thead .cz-x{position:absolute;right:6px;top:8px}
 @media(max-width:1020px){.cz-items{max-height:none}.cz-proj{grid-template-columns:1fr}.cz-sum{position:static;scroll-margin-top:12px}.cz-bar.project{display:flex}.cz-find{grid-template-columns:210px 1fr}.cz-cards{grid-template-columns:1fr}.cz-fams{grid-template-columns:repeat(2,1fr)}#cz-res .cz-fams{grid-template-columns:repeat(2,1fr)}}
 .cz-ph,.cz-proj{column-gap:18px}
+@media(min-width:761px){.cz-side .cz-chk{gap:8px;font-size:13px}}
+@media(min-width:1021px){.cz-side .cz-chk{white-space:nowrap}}
+@media(min-width:761px) and (max-width:1020px){.cz-side .cz-chk{font-size:12px;gap:6px}}
+@media(min-width:861px){.cz-tb{grid-template-columns:1fr 1fr;gap:8px}.cz-t thead .cz-chk{min-height:40px}}
+@media(min-width:861px){.cz-line{display:grid;grid-template-columns:240px 1fr;gap:20px}.cz-line .cz-specb{order:-1;width:100%}}
+@media(min-width:861px) and (max-width:1020px){.cz-line{grid-template-columns:210px 1fr}}
 @media(min-width:761px){.cz-use{flex-wrap:nowrap}.cz-use button{flex:1 1 auto;padding:0 8px;white-space:nowrap}}
 @media(min-width:761px) and (max-width:860px){.cz-use{flex-wrap:wrap}.cz-use>span{flex:0 0 100%}.cz-use>span br{display:none}}
 @media(min-width:1021px){.cz-use{margin-right:362px}.cz-steps:has(~.cz-proj) li:last-child{flex:0 0 344px;margin-left:10px}.cz-ph>.cz-btn{flex:0 0 344px}.cz-sum:has(.cz-none){min-height:162px;display:flex;flex-direction:column}.cz-sum .cz-none{flex:1;display:grid;place-content:center;padding-block:8px}}
@@ -557,7 +563,7 @@ function compare(){
  if(cmp.length){
   const M=cmp.map(specs),keys=[...new Set(M.flatMap(m=>[...m.keys()]))],diff=k=>cmp.length>1&&new Set(M.map(m=>m.get(k)||'')).size>1;
   const ks=keys.filter(k=>k!=='Stok kodu').concat('Stok kodu').filter(k=>!onlyDiff||diff(k));
-  b+='<div class="cz-tw"><table class="cz-t" style="--c:'+cmp.length+'"><thead><tr><th>'+(cmp.length>1?'<label class="cz-chk"><input type="checkbox" data-act="diff"'+(onlyDiff?' checked':'')+'>Yalnızca farklar</label>':'')+'</th>'+cmp.map(d=>'<th scope="col"><button type="button" class="cz-x" data-act="uncmp" data-id="'+d.id+'" aria-label="'+h(d.p.m)+' ürününü çıkar">'+ic('x')+'</button>'+pic(d)+'<small>'+h(d.p.b)+'</small><b>'+h(d.p.m)+'</b><button type="button" class="cz-btn" data-act="add" data-id="'+d.id+'">Listeme ekle</button><a class="cz-btn" href="'+h(foy(d))+'" target="_blank" rel="noopener">Föyü aç</a></th>').join('')+'</tr></thead><tbody>'+ks.map(k=>'<tr'+(diff(k)?' class="d"':'')+'><th scope="row">'+h(k)+'</th>'+M.map(m=>'<td>'+(m.has(k)?h(m.get(k)):'<i>Belirtilmemiş</i>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  b+='<div class="cz-tw"><table class="cz-t" style="--c:'+cmp.length+'"><thead><tr><th>'+(cmp.length>1?'<label class="cz-chk"><input type="checkbox" data-act="diff"'+(onlyDiff?' checked':'')+'>Yalnızca farklar</label>':'')+'</th>'+cmp.map(d=>'<th scope="col"><button type="button" class="cz-x" data-act="uncmp" data-id="'+d.id+'" aria-label="'+h(d.p.m)+' ürününü çıkar">'+ic('x')+'</button>'+pic(d)+'<small>'+h(d.p.b)+'</small><b>'+h(d.p.m)+'</b><div class="cz-tb"><button type="button" class="cz-btn" data-act="add" data-id="'+d.id+'">Listeme ekle</button><a class="cz-btn" href="'+h(foy(d))+'" target="_blank" rel="noopener">Föyü aç</a></div></th>').join('')+'</tr></thead><tbody>'+ks.map(k=>'<tr'+(diff(k)?' class="d"':'')+'><th scope="row">'+h(k)+'</th>'+M.map(m=>'<td>'+(m.has(k)?h(m.get(k)):'<i>Belirtilmemiş</i>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
  if(!full){
   const same=cmp.length?docs.filter(d=>!cmp.includes(d)&&d.g===cmp[0].g&&d.p.c===cmp[0].p.c).sort((a,b)=>Math.abs((a.price??1e9)-(cmp[0].price??0))-Math.abs((b.price??1e9)-(cmp[0].price??0))).slice(0,6):['TAV6T','PROJECT 6T','DC100','DC200','VCL-600','OUT-250T'].map(m=>docs.find(d=>d.p.m===m)).filter(Boolean);
