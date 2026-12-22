@@ -1925,7 +1925,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
 (function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
 <script src="advisor-engine.js?v=20261222"></script>
-<script src="advisor-ui.js?v=20261222b"></script>
+<script src="advisor-ui.js?v=20261222c"></script>
 <script id="spec-hiza">(function(){
   /* Yan yana duran kartlarda model adı ve ürün tanımı aynı yükseklikte dursun, ince çizgiler hizalansın */
   var g=[].slice.call(document.querySelectorAll('.plist')).filter(function(x){return x.querySelector('.pc .specs')});if(!g.length)return;
