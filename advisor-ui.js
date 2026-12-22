@@ -18,7 +18,7 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 .cz-nav button{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border:1px solid #cfdbe7;border-radius:8px;background:#fff;color:#1d5fae;font-size:13px;font-weight:600}
 @media(hover:hover){.cz-nav button:hover{background:var(--tint)}}.cz-nav button[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
 .cz-nav i{min-width:20px;height:20px;padding:0 5px;border-radius:6px;display:grid;place-items:center;background:var(--cy);color:#04243a;font:700 12px/1 Poppins,Arial}
-.cz-body{flex:1;overflow:auto;padding:24px;outline:0;overscroll-behavior:contain}
+.cz-body{flex:1;overflow:auto;padding:24px;outline:0;overscroll-behavior:contain}.cz-ov .cz-body:focus-visible{outline:0}
 .cz-foot{flex:none;display:flex;justify-content:space-between;gap:8px;padding:9px 24px;background:#fff;border-top:1px solid var(--ln);font-size:12px;color:var(--mut)}
 .cz-ov h2,.cz-ov h3,.cz-ov h4,.cz-ov p{margin:0;font-family:inherit;color:var(--ink)}
 .cz-ov h2{font-size:27px;line-height:1.2;letter-spacing:-.6px;font-weight:700}.cz-ov h2+p{margin-top:6px;color:var(--mut)}.cz-ov h3{font-size:18px;line-height:1.3;font-weight:700}
@@ -51,6 +51,7 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 .cz-side{padding:16px;border:1px solid var(--ln);border-radius:12px;background:#fff}.cz-sf{margin:0 0 16px;padding:0;border:0}.cz-sf:last-child{margin:0}.cz-sf>label:not(.cz-chk),.cz-sf legend{display:block;margin-bottom:6px;padding:0;font-size:13px;font-weight:600}
 .cz-ov select,.cz-sf input[type=number],.cz-spec textarea{width:100%;height:42px;padding:0 12px;border:1px solid #c5d2df;border-radius:8px;background:#fff;font-size:14px}
 .cz-ov select{-webkit-appearance:none;appearance:none;padding-right:34px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231064ab' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/15px}
+@media(min-width:761px){.cz-side select{font-size:13px;padding-right:30px}}
 .cz-two{display:grid;grid-template-columns:1fr 84px;gap:8px}
 .cz-chk{display:flex;align-items:center;gap:9px;min-height:32px;font-size:14px;cursor:pointer}.cz-chk input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--blue)}.cz-chk small{margin-left:auto;color:var(--mut);font-size:12px}
 .cz-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.cz-seg button{height:36px;border:1px solid #c5d2df;border-radius:8px;background:#fff;font-size:13px}.cz-seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
@@ -122,10 +123,11 @@ const A=window.MikafonAdvisor,BASE=window.MC_BASE||'';
 const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n);
 const money=(n,c)=>n==null?'Fiyat sorunuz':nf(n)+' '+(c==='EUR'?'EUR':'USD');
-const N=A.norm,C=A.compact;
+const fold=x=>String(x??'').normalize('NFC').replace(/[âàá]/g,'a').replace(/[ÂÀÁ]/g,'A').replace(/[îí]/g,'i').replace(/[ÎÍ]/g,'İ').replace(/[ûú]/g,'u').replace(/[ÛÚ]/g,'U').replace(/[’‘`´]/g,"'");
+const N=x=>A.norm(fold(x)),C=x=>A.compact(fold(x));
 const docs=A.unique(A.build(window.CATALOG));
 const byId=new Map(docs.map(d=>[d.id,d]));
-docs.forEach((d,n)=>{d.n=n;d.s0=N((d.p.sp||[])[0]||'');d.all=[d.p.m,d.p.b,d.p.c,d.spec,d.p.a].join(' ');
+docs.forEach((d,n)=>{d.n=n;d.txt=fold(d.txt).replace(/\bmatrix\b/g,'matriks').replace(/\bwi fi\b/g,'wifi').replace(/\bkonektor/g,'konnektor');d.s0=N((d.p.sp||[])[0]||'');d.all=[d.p.m,d.p.b,d.p.c,d.spec,d.p.a].join(' ');
  d.color=((String(d.p.a||'').match(/Renk:\s*([\s\S]*)/i)||[])[1]||'').toLocaleLowerCase('tr')});
 
 /* ---------- Ürün tipleri: her ürün en az bir aileye bağlıdır ---------- */
@@ -142,7 +144,7 @@ const KIND=[
  ['micstand','stand','Mikrofon ayağı',/\bmikrofon (?:stand|ayag|ayak|sehpa)\w*/,d=>d.type==='mikrofon ayaklari'],
  ['spkstand','stand','Hoparlör sehpası ve askısı',/\b(?:hoparlor|kabin|sutun) (?:stand|ayag|ayak|sehpa|aski)\w*/,d=>d.type==='sehpa'],
  ['note','stand','Nota sehpası',/\bnota\b(?: sehpa\w*)?/,d=>d.type==='nota sehpasi'],
- ['bracket','spk','Sütun braketi ve aksesuarı',/\bbraket\w*|\bmontaj aparat\w*|\baski aparat\w*/,d=>d.type==='slim array sutun aksesuari'],
+ ['bracket','spk','Sütun braketi ve aksesuarı',/\b(?:slim array )?sutun aksesuar\w*|\bbraket\w*|\bmontaj aparat\w*|\baski aparat\w*/,d=>d.type==='slim array sutun aksesuari'],
  ['stand','stand','Tüm stand ve ayaklar',/\bstand\w*|\bsehpa\w*|\bayak\w*|\bayagi\b/,g(13)],
  ['simul','conf','Simultane çeviri',/\bsimultane\w*(?: (?:tercume|ceviri)\w*)?|\btercuman\w*|\bceviri sistem\w*/,d=>d.type==='simultane'],
  ['pamic','pa','Anons mikrofonu',/\banons mikrofon\w*/,d=>d.g===1&&/mikrofon/.test(d.s0)&&!/uyari|dugme|algilama/.test(d.s0)],
@@ -150,12 +152,12 @@ const KIND=[
  ['desk','mic','Masa, kürsü ve gooseneck mikrofon',/\b(?:masa|kursu|gooseneck|konferans|toplanti|gise|mihrap)\w*(?: tipi)? mikrofon\w*|\bgooseneck\b/,d=>[1,7,9].includes(d.g)&&/mikrofon/.test(d.txt)&&/\bkursu|gooseneck|\bmasa\b|\bmasa tipi|\bgise|konusmaci mikrofon/.test(d.s0+' '+N(d.spec))&&!/uyari/.test(d.s0)],
  ['hand','mic','Kablosuz el mikrofonu',/\bel (?:tipi )?mikrofon\w*/,d=>d.g===9&&d.type==='kablosuz'&&/\bel\b/.test(d.s0)],
  ['wireless','mic','Kablosuz mikrofon',/\bkablosuz(?: mikrofon\w*)?/,d=>d.g===9&&d.type.startsWith('kablosuz')],
- ['inst','mic','Enstrüman mikrofonu',/\b(?:enstruman|davul|keman)\w*(?: mikrofon\w*)?/,d=>d.g===9&&/enstruman/.test(d.type)],
+ ['inst','mic','Enstrüman mikrofonu',/\benstruman\w*(?: mikrofon\w*)?/,d=>d.g===9&&/enstruman/.test(d.type)],
  ['wired','mic','Kablolu mikrofon',/\bkablolu(?: mikrofon\w*)?|\bvokal mikrofon\w*/,d=>d.g===9&&d.type.startsWith('kablolu')],
  ['mic','mic','Tüm mikrofonlar',/\bmikrofon\w*/,g(9)],
  ['timer','pa','Zil ve zaman saati',/\b(?:(?:okul|ders) )?zil\w*(?: (?:saat|sistem)\w*)?|\bzaman saat\w*/,d=>d.g===1&&/\bzil/.test(N(d.spec))],
  ['volume','pa','Ses kontrol ve kanal seçici',/\bses kontrol\w*|\bvolum\w*|\bkanal secici\b/,d=>d.g===1&&/ses kontrol|kanal secici/.test(d.s0)],
- ['battery','pa','Akü',/\baku\w*/,d=>d.g===1&&/\baku/.test(d.s0)],
+ ['battery','pa','Akü',/\baku(?:ler|leri|su)?\b/,d=>d.g===1&&/\baku/.test(d.s0)],
  ['ip','pa','IP ses ve decoder',/\bdecoder\w*|\bip (?:ses|anons)\w*|\btcp ip\b/,d=>d.g===1&&/^tcp ip/.test(d.type)],
  ['pa','pa','Tüm anons ürünleri',/\b(?:acil )?anons\w*|\btahliye\w*|\bacil durum\w*/,g(1)],
  ['conf','conf','Konferans sistemi',/\bkonferans\w*|\bdelege\w*|\bbaskan\b|\btoplanti sistem\w*/,and(g(7),d=>d.type!=='simultane')],
@@ -163,10 +165,10 @@ const KIND=[
  ['power','amp','Power amfi',/\b(?:power|guc) amplifikator\w*/,d=>d.g===3||d.g===1&&/power amplifikator|serisi amplifikator/.test(d.s0)],
  ['amp','amp','Tüm amfiler',/\bamplifikator\w*/,isAmp],
  ['dmixer','amp','Dijital mikser',/\bdijital mikser\w*/,d=>d.type==='dijital mikser'],
- ['amixer','amp','Analog mikser',/\banalog mikser\w*/,d=>d.type==='analog mikser'],
+ ['amixer','amp','Analog mikser',/\banalog mikser\w*/,d=>d.type==='analog mikser'||d.g===1&&/analog mikser/.test(d.s0)],
  ['mixer','amp','Tüm mikserler',/\bmikser\w*/,d=>d.g===2&&!d.type.includes('amplifikator')||d.g===1&&/mikser/.test(d.s0)],
- ['dsp','amp','Ses işlemcisi',/\bdsp\b(?: \w*islemci\w*| prosesor\w*)?|\bprosesor\w*|\bislemci\w*|\bmatriks\b|\bfeedback\b/,d=>d.g===8&&/dsp|matriks/.test(d.type)],
- ['media','amp','Müzik kaynağı',/\bmedya oynatici\w*|\bradyo\w*|\bmuzik (?:calar|kaynag)\w*/,d=>d.g===8&&d.type==='medya oynatici'],
+ ['dsp','amp','Ses işlemcisi',/\b(?:dsp |ses |matriks )?(?:prosesor|islemci)\w*|^\s*dsp\s*$/,d=>d.g===8&&/dsp|matriks/.test(d.type)],
+ ['media','amp','Müzik kaynağı',/\bmedya oynatici\w*|\bmuzik (?:calar|kaynag)\w*/,d=>d.g===8&&d.type==='medya oynatici'],
  ['ceiling','spk','Tavan hoparlörü',/\btavan(?: tipi)?(?: hoparlor)?/,d=>t(d,'ceiling')],
  ['wall','spk','Duvar hoparlörü',/\bduvar(?: tipi)?(?: hoparlor)?/,d=>t(d,'wall')],
  ['column','spk','Sütun hoparlör',/\bsutun(?: hoparlor)?|\bslim array\b/,d=>t(d,'column')],
@@ -174,55 +176,81 @@ const KIND=[
  ['horn','spk','Borulu (horn) hoparlör',/\bhorn\w*(?: hoparlor)?|\bborulu(?: hoparlor)?/,d=>t(d,'horn')],
  ['driver','spk','Driver ünitesi',/\bdriver\w*(?: unite\w*)?/,d=>t(d,'driver')],
  ['marine','spk','Neme dayanıklı hoparlör',/\b(?:marin|havuz|hamam|spa|tekne|nemli alan)\w*(?: hoparlor)?/,d=>d.g===5&&/\bneme\b|\bnemli\b/.test(d.s0)],
- ['array','spk','Line array',/\bline ?array(?: hoparlor)?/,d=>d.g===4&&d.type.startsWith('line array')],
  ['sub','spk','Subwoofer',/\bsub ?woofer\w*|\bsub ?bas\w*|\bsub\b|\bbas hoparlor/,d=>d.g===4&&d.type.startsWith('subwoofer')],
+ ['array','spk','Line array',/\bline ?array(?: hoparlor)?/,d=>d.g===4&&d.type.startsWith('line array')],
+ ['guitar','spk','Gitar amfisi',/\bgitar (?:amplifikator|hoparlor)\w*/,d=>d.type==='gitar hoparloru'],
  ['monitor','spk','Sahne ve stüdyo monitörü',/\bmonitor\w*(?: hoparlor)?|\bstudyo hoparlor\w*/,d=>d.g===4&&/monitor|studyo/.test(d.type)],
  ['cabinet','spk','Kabin hoparlör',/\bkabin\b(?: hoparlor)?/,d=>d.g===4&&(d.type.includes('kabin')||d.type==='2 yollu hoparlor')],
- ['raw','spk','Çıplak hoparlör ve tiz',/\bciplak(?: hoparlor)?|\btweeter\w*|\btiz\b/,d=>d.g===6&&/ciplak/.test(d.type)],
+ ['raw','spk','Çıplak hoparlör ve tiz',/\btiz ve ciplak(?: hoparlor)?|\bciplak(?: hoparlor)?|\btweeter\w*|\btiz\b/,d=>/ciplak/.test(d.type)],
  ['speaker','spk','Tüm hoparlörler',/\bhoparlor\w*/,d=>t(d,'speaker')&&d.type!=='gitar hoparloru'||d.type==='projektor hoparlor'],
  ['moving','light','Moving head',/\bmoving(?: head)?\w*|\brobot isik\w*/,d=>/moving head/.test(d.type)],
  ['theatre','light','Tiyatro spotu',/\btiyatro\w*(?: spot\w*)?|\bfresnel\b|\bprofil spot\w*/,d=>d.type==='tiyatro spot'],
- ['efx','light','Par, strobe ve retro efekt',/\b(?:led )?par\b|\bstrobe\w*|\bretro\b(?: efekt\w*)?|\bblinder\w*/,d=>d.g===10&&/par|efekt|strobe/.test(d.type)],
+ ['par','light','LED par',/\b(?:led )?par\b/,d=>d.type==='led par'],
+ ['efx','light','Strobe ve retro efekt',/\bisik efekt\w*|\befekt isi[gk]\w*/,d=>d.g===10&&/retro efekt|led efekt|strobe/.test(d.type)],
  ['dmx','light','DMX kontrol',/\bdmx\b(?: \w*kontrol\w*)?/,d=>d.type==='dmx kontrol'],
- ['clamp','light','Kelepçe ve güvenlik halatı',/\bkelepce\w*|\btruss\b|\bguvenlik halat\w*/,d=>/kelepce|halat/.test(d.type)],
- ['fluid','light','Sis, köpük ve kar likiti',/\b(?:sis|duman|kopuk|kar|hazer)\b|\blikit\w*/,g(11)],
+ ['clamp','light','Kelepçe ve güvenlik halatı',/\b(?:truss )?kelepce\w*|\btruss\b|\bguvenlik halat\w*/,d=>/kelepce|halat/.test(d.type)],
+ ['smoke','light','Sis ve duman likiti',/\b(?:sis|duman)\b(?: likit\w*)?/,d=>d.type==='sis duman'],
+ ['foam','light','Köpük likiti',/\bkopuk\b(?: likit\w*)?/,d=>d.type==='kopuk'],
+ ['fluid','light','Tüm efekt likitleri',/\blikit\w*/,g(11)],
  ['light','light','Tüm ışık ürünleri',/\bisi[kg]\w*|\bspot\w*|\baydinlatma\w*/,g(10)]
 ].map(([id,fam,label,re,test])=>({id,fam,label,re,test}));
 const K=Object.fromEntries(KIND.map(k=>[k.id,k]));KIND.forEach(k=>k.count=docs.filter(k.test).length);
 const FAMK=id=>{const f=FAM.find(x=>x[0]===id);return{id:'fam:'+id,label:f[1],test:g(...f[2]),fam:id}};
 const kindOf=id=>!id?null:id.startsWith('fam:')?FAMK(id.slice(4)):K[id];
 const FEAT={v100:['100V hatlı',d=>d.v100,/\b100v\b/],en54:['EN54',d=>/\ben54/.test(d.txt),/\ben54(?: 24| 16| 4)?\b/],outdoor:['Dış mekân / IP korumalı',d=>/\bIP\s*X?\s*\d\d|su geçirmez|neme dayan|nemli alan|açık alan hoparl/i.test(d.all),/\bdis (?:mekan|ortam|cephe)\w*|\bbahce\w*|\bacik alan\w*|\bsu gecirmez\w*|\boutdoor\b|\bavlu\w*/],
+ portable:['Şarjlı / taşınabilir',d=>d.g===4&&/\bsarjli|\bakulu|\btasinabilir|\bbatarya/.test(d.txt),/\b(?:sarjli|akulu|bataryali|tasinabilir|mobil|portatif|seyyar(?= hoparlor))\b/],
  active:['Aktif',d=>/\baktif\b/.test(d.txt),/\baktif\b/],passive:['Pasif',d=>/\bpasif\b/.test(d.txt),/\bpasif\b/],bt:['Bluetooth',d=>/bluetooth|\bbt\b/.test(d.txt)&&!/opsiyonel bluetooth/.test(d.txt),/\bbluetooth\w*|\bbt\b/]};
 const COLORS=['Siyah','Beyaz','Gri'];
 const brands=[...new Set(docs.map(d=>d.p.b))].sort((a,b)=>a.localeCompare(b,'tr'));
 const STOP=new Set('ve veya ile icin bir bana lazim gerekli oner onerir misin goster bul ariyorum istiyorum istiyoruz olan olsun urun urunu urunler urunleri model modeli modeller hangi hangisi ne nedir var mi mu en az cok fazla adet tane tipi tip tur turu sistem sistemi sistemleri set seti fiyat fiyati fiyatli uygun iyi kaliteli profesyonel sertifikali sertifikasi hatli guc gucu gucunde renk renkli marka markali unite unitesi kadar alti altinda ses olmalidir olacaktir ozellikli da de seri serisi renkte'.split(' '));
 
 const blank=()=>({q:'',kind:'',brand:'',color:'',max:null,cur:'USD',sort:'',w:null,wmin:false,ohm:null,inch:null,ip:null,ch:null,len:null,feat:[],words:[]});
+/* Yazım hatası düzeltme: kelime katalogda, tiplerde ve mekânlarda hiç yoksa en yakın bilinen kelimeye çevrilir. */
+const VOC=new Map(),DISP=new Map();
+docs.forEach(d=>[d.p.c,d.spec].join(' ').split(/[\s,;:()/&+]+/).forEach(o=>{const w=N(o);if(/^[a-z]{4,}$/.test(w)){VOC.set(w,(VOC.get(w)||0)+1);if(!DISP.has(w))DISP.set(w,o.toLocaleLowerCase('tr'))}}));
+'hoparlör mikrofon amplifikatör mikser kablosuz konnektör konferans simultane subwoofer restoran cami hastane fabrika mağaza toplantı düğün bluetooth sehpa braket membran sütun duvar tavan yaka kürsü dış mekân bahçe siyah beyaz karşılaştır sistem ortam cephe açık alan geçirmez dayanıklı taşınabilir şarjlı akülü mobil dolar kürsüsü gitar davul adet fiyat listesi ürün spor salonu toplantı odası alışveriş merkezi kampüs üniversite otel ofis okul klinik poliklinik sağlık depo lojistik fitness sahne konser konut sitesi mescit minare ezan atölye kafe pahalı'.split(' ').forEach(o=>{const w=N(o);VOC.set(w,(VOC.get(w)||0)+500);DISP.set(w,o)});
+function dist(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()],pp;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1)}pp=p;p=c}return p[b.length]}
+const SUF=/^(?:l[ae]r)?(?:[iu]|s[iu]|n?[iu]n|[iu]m)?(?:n?[dt][ae]n?|y?[ae]|[yn][iu]|yl[ae])?$|^l[iu]k?$|^s[iu]z$|^c[iu]$/;
+brands.forEach(b=>N(b).split(' ').forEach((w,i)=>{if(!i&&w.length>=5){VOC.set(w,(VOC.get(w)||0)+100);DISP.set(w,b.split(' ')[0])}}));
+function nearest(w){
+ if(w.length<4||/\d/.test(w)||STOP.has(w)||VOC.has(w))return w;
+ for(const v of VOC.keys())if(v.startsWith(w)||w.startsWith(v)&&SUF.test(w.slice(v.length)))return w;
+ if(docs.some(d=>d.model.includes(w)||d.txt.includes(' '+w)))return w;
+ if(brands.some(b=>N(b).includes(w))||PLACES.some(p=>p[2].test(w))||KIND.some(k=>k.re.test(w))||Object.values(FEAT).some(f=>f[2].test(w))||/^(?:ucuz|ekonomik|hesapli|dolar|avro|kanal|tercume|kirmizi|mavi|yesil|sari|turuncu)/.test(w))return w;
+ let best=w,bd=w.length>=7?3:2,bf=0;for(const [v,f] of VOC){if(v.length<4||v[0]!==w[0])continue;let q=dist(w,v);if(v.length>=6&&w.length>v.length+1&&SUF.test(w.slice(v.length)))q=Math.min(q,dist(w.slice(0,v.length),v));if(q<bd||q===bd&&best!==w&&f>bf){best=v;bd=q;bf=f}}
+ return best;
+}
 /* Serbest metni ölçütlere çevirir. spec=true: şartname metni; tanınmayan kelimeler filtre olmaz. */
 function parse(raw,spec){
- const F=blank();F.q=raw;let s=String(raw),m;
+ const F=blank();F.q=raw;let s=fold(raw).toLocaleLowerCase('tr').replace(/([a-zçğıöşü0-9])'(?:l[ıiuü]|d[ea]n?|t[ea]n?|n?[ıiuü]n|y?[ıiuüea])(?![a-zçğıöşü'])/g,'$1'),m;F.fix=[];
  m=s.match(/([\d.,]*\d)\s*(USD|EURO|EUR|\$|€|dolar|avro)/i);
  if(m){F.max=A.price(m[1]);F.cur=/^(usd|\$|dolar)$/i.test(m[2])?'USD':'EUR';s=s.replace(m[0],' ')}
- m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:"|”|''|inç|inch|inc)(?![a-zçğıöşü])/i);
+ m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:"|”|''|inç|[iı]nch|[iı]nc)(?:l[iıuü]k)?(?![a-zçğıöşü])/i);
  if(m){F.inch=m[1].replace(',','.');s=s.replace(m[0],' ')}
- m=s.match(/\bIP\s*-?X?\s*(\d\d)\b/i);if(m){F.ip=m[1];s=s.replace(m[0],' ')}
+ m=s.match(/\b[iı]?(?:ıp|ip)\s*-?x?\s*(\d\d)(?!\d)/i)||s.match(/(?:^|\s)[ıi]p\s*-?x?\s*(\d\d)(?!\d)/i);if(m){F.ip=m[1];s=s.replace(m[0],' ')}
  let n=' '+N(s).replace(/\banfi\w*|\bampli\b|\bamfisi\b/g,'amplifikator').replace(/\bhoparlor\w+/g,'hoparlor').replace(/\bmikrafon\w*/g,'mikrofon').replace(/\bmikrofon(?:lar|lari|u)\b/g,'mikrofon')+' ';
+ n=n.replace(/(\d) ?watt?(?:lik|li)?\b/g,'$1w').replace(/(\d)w(?:lik|li)\b/g,'$1w').replace(/(\d) ?volt(?:luk|lu)?\b/g,'$1v').replace(/(\d) ?ohm(?:luk|lu)\b/g,'$1ohm');
+ n=n.replace(/\bam+fi\w*|\banfi\w*/g,'amplifikator').replace(/\b(?:sabvufer|subvufer|sabwoofer|sabufer|vufer)\w*/g,'subwoofer').replace(/\bmatrix\b/g,'matriks').replace(/\bwi fi\b/g,'wifi').replace(/\bstudio master\b/g,'studiomaster').replace(/\bkonektor/g,'konnektor').replace(/\bgomme\b(?: tavan)?/g,'tavan').replace(/\bex ?proof\b|\batex\b/g,'patlamaya dayanikli');
+ n=' '+n.trim().split(/\s+/).map(w=>{const y=nearest(w);if(!y||y===w)return w;const o=String(raw).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||w;F.fix.push([o,DISP.get(y)||y]);return y}).join(' ')+' ';
+ n=n.replace(/\bhoparlor\w+/g,'hoparlor');
+ F.text=n.trim();
  const take=re=>{const x=n.match(re);if(!x)return null;n=n.replace(x[0],' ');return x};
- if(take(/\b(?:en )?(?:ucuz|ekonomik|hesapli)\w*/))F.sort='price';
+ if(take(/\b(?:en )?(?:ucuz|ekonomik|hesapli)\w*/))F.sort='price';if(take(/\b(?:en )?pahali\w*/))F.sort='desc';
  for(const k in FEAT)if(take(FEAT[k][2]))F.feat.push(k);
  m=take(/\b(en az|minimum|min|asgari)? ?(\d+(?:\.\d+)?)w\b/);if(m){F.w=+m[2];F.wmin=!!m[1]}
  m=take(/\b(\d+(?:\.\d+)?)ohm\b/);if(m)F.ohm=m[1];
  m=take(/\b(\d+) kanal\w*/);if(m)F.ch=+m[1];
  m=take(/\b(siyah|beyaz|gri)\w*/);if(m)F.color=m[1][0].toUpperCase()+m[1].slice(1);
  for(const b of brands.slice().sort((a,b)=>b.length-a.length)){const x=' '+N(b)+' ';if(N(b)&&n.includes(x)){F.brand=b;n=n.replace(x,' ');break}}
- for(const k of KIND){const x=n.match(k.re);if(x){F.kind=k.id;n=n.replace(x[0],k.id==='pa'||k.id==='conf'?' ':' ');break}}
+ if(!F.brand)for(const w of n.trim().split(/\s+/)){if(w.length<4)continue;const y=brands.filter(b=>N(b).split(' ')[0].startsWith(w));if(y.length===1&&!KIND.some(k=>k.re.test(w))){F.brand=y[0];n=n.replace(' '+w+' ',' ');N(y[0]).split(' ').slice(1).forEach(z=>n=n.replace(' '+z+' ',' '));break}}
+ for(const k of [K.guitar,...KIND]){const x=n.match(k.re);if(x){F.kind=k.id;n=n.replace(x[0],k.id==='pa'||k.id==='conf'?' ':' ');break}}
  if(F.kind==='cable'){m=take(/\b(\d+(?:\.\d+)?) ?m(?:etre\w*)?\b/);if(m)F.len=m[1]}
- const orig=w=>String(raw).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||w;F.names={};
+ const orig=w=>String(raw).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||DISP.get(w)||w;F.names={};
  F.rest=n.trim().split(/\s+/).filter(w=>w&&!STOP.has(w)&&w.length>1);
  F.rest.forEach(w=>F.names[w]=orig(w));if(!spec)F.words=F.rest;
  return F;
 }
-const wordHit=(d,w)=>d.txt.split(' ').some(x=>x===w||w.length>=3&&x.startsWith(w))||w.length>=2&&d.model.includes(C(w));
+const wordHit=(d,w)=>d.txt.split(' ').some(x=>x===w||w.length>=3&&x.startsWith(w)||x.length>=4&&w.startsWith(x)&&w.length-x.length<=4)||w.length>=2&&d.model.includes(C(w));
 /* Etkin ölçütler: [anahtar, etiket, sınama, kaldır] */
 function criteria(F){
  const L=[],k=kindOf(F.kind);
@@ -237,30 +265,34 @@ function criteria(F){
  if(F.len)L.push(['len',F.len.replace('.',',')+' metre',d=>new RegExp('(^|[^\\d.,x×])'+F.len.replace('.','[.,]')+'\\s*m(?![a-zçğıöşü²])','i').test(d.spec),()=>F.len=null]);
  if(F.color)L.push(['color',F.color,d=>d.color.includes(F.color.toLocaleLowerCase('tr')),()=>F.color='']);
  if(F.max!=null)L.push(['max','En çok '+money(F.max,F.cur),d=>d.price!=null&&d.currency===F.cur&&d.price<=F.max,()=>F.max=null]);
- F.words.forEach(w=>L.push(['word:'+w,(F.names||{})[w]||w,d=>wordHit(d,w),()=>F.words=F.words.filter(y=>y!==w)]));
+ F.words.forEach(w=>L.push(['word:'+w,(F.names||{})[w]||DISP.get(w)||w,d=>wordHit(d,w),()=>F.words=F.words.filter(y=>y!==w)]));
  return L;
 }
 function modelHits(q){
+ q=fold(q);
  const c=C(q);if(!c)return[];
  const e=A.exact(docs,q);if(e.length)return e;
  if(/^\d{4,}$/.test(c))return docs.filter(d=>d.codes.some(x=>x.startsWith(c)));
- if(c.length<2)return[];
+ if(c.length<2||/^\d+(?:w|v|ohm)$/.test(c))return[];
+ if(!/\d/.test(c)&&KIND.some(k=>(N(q).match(k.re)||[''])[0].trim()===N(q)))return[];
  const st=docs.filter(d=>d.model.startsWith(c));
+ if(!st.length){const nq=' '+N(q)+' ',M=docs.filter(d=>{const m=N(d.p.m);if(m.length<3||!nq.includes(' '+m+' '))return false;const rest=nq.replace(' '+m+' ',' ').trim().split(/\s+/).filter(w=>w&&!STOP.has(w));return rest.every(w=>wordHit(d,w))});if(M.length){const L=Math.max(...M.map(d=>N(d.p.m).length));if(L>=5||/\d/.test(c))return M.filter(d=>N(d.p.m).length===L)}}
  return st.length?st:/\d/.test(c)&&c.length>=3&&!/^\d+w$/.test(c)?docs.filter(d=>d.model.includes(c)):[];
 }
 function sortRows(rows,F){
  const by={price:(a,b)=>a.currency.localeCompare(b.currency)*-1||(a.price??1e12)-(b.price??1e12),desc:(a,b)=>a.currency.localeCompare(b.currency)*-1||(b.price??-1)-(a.price??-1),name:(a,b)=>a.p.m.localeCompare(b.p.m,'tr',{numeric:true})}[F.sort];
+ if(!by&&!F.kind&&F.words&&F.words.length){const k=d=>F.words.every(w=>N(d.p.m+' '+d.p.c+' '+((d.p.sp||[])[0]||'')).includes(w))?0:1;return rows.slice().sort((a,b)=>k(a)-k(b))}
  if(!by&&['amp','power'].includes(F.kind)&&!F.wmin)return rows.slice().sort((a,b)=>Number(a.g===1)-Number(b.g===1));
  return by?rows.slice().sort(by):F.wmin&&F.w!=null?rows.slice().sort((a,b)=>Math.min(...a.watts.filter(x=>x>=F.w))-Math.min(...b.watts.filter(x=>x>=F.w))):rows;
 }
 /* Arama. Sonuç yoksa hangi ölçütün engellediğini bulur ve açıkça söyler. */
 function search(F){
  let L=criteria(F),rows=docs.filter(d=>L.every(c=>c[2](d))),note='';
- if(rows.length||!L.length)return{rows:sortRows(rows,F),L,note};
  if(F.w!=null&&!F.wmin&&['amp','mixamp','power'].includes(F.kind)){
-  const G={...F,wmin:true},M=criteria(G),r=docs.filter(d=>M.every(c=>c[2](d)));
-  if(r.length)return{rows:sortRows(r,G),L,note:nf(F.w)+'W değerinde amfi yok. '+nf(F.w)+'W üzerindekiler, en yakından başlayarak gösteriliyor.'};
+  const G={...F,wmin:true},M=criteria(G),up=sortRows(docs.filter(d=>M.every(c=>c[2](d))),G);
+  if(up.length>rows.length)return{rows:F.sort?up:[...rows,...up.filter(d=>!rows.includes(d))],L,note:rows.length?nf(F.w)+'W olan '+rows.length+' ürün başta. Ardından daha güçlü olanlar, en yakından başlayarak gösteriliyor.':nf(F.w)+'W değerinde amfi yok. '+nf(F.w)+'W üzerindekiler, en yakından başlayarak gösteriliyor.'};
  }
+ if(rows.length||!L.length)return{rows:sortRows(rows,F),L,note};
  const order=L.map((c,i)=>i).filter(i=>L[i][0]!=='kind').sort((a,b)=>Number(L[b][0].startsWith('word:'))-Number(L[a][0].startsWith('word:')));
  const tryDrop=ix=>docs.filter(d=>L.every((c,i)=>ix.includes(i)||c[2](d)));
  const say=ix=>'“'+ix.map(i=>L[i][1]).join('” ve “')+'” ölçütüne uyan ürün yok. '+(L.length>ix.length?'Bu ölçüt olmadan bulunanlar:':'');
@@ -271,10 +303,13 @@ function search(F){
  }
  return{rows:[],L,note:''};
 }
-function lookup(q){const m=modelHits(q);if(m.length)return{F:{...blank(),q},rows:m,L:[],model:true};const F=parse(q);return{F,...search(F)}}
+function lookup(q){const m=modelHits(q);if(m.length)return{F:{...blank(),q},rows:m,L:[],model:true};const F=smart(q);return{F,...search(F)}}
+function smart(q){const F=parse(q);if(docs.some(d=>criteria(F).every(c=>c[2](d)))||F.max!=null||F.w!=null)return F;
+ const ws=F.text.split(/\s+/).filter(w=>w.length>1&&!STOP.has(w));if(ws.length<2||!docs.some(d=>ws.every(w=>wordHit(d,w))))return F;
+ const G=blank();G.q=q;G.fix=F.fix;G.text=F.text;G.words=ws;G.names={};ws.forEach(w=>G.names[w]=String(q).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||DISP.get(w)||w);return G}
 
 /* ---------- Mekânlar ---------- */
-const PLACES=[['mosque','Cami / mescit',/\b(?:cami|mescit|mescid|minare|ezan)\w*/],['restaurant','Restoran / kafe',/\b(?:restoran|restaurant|kafe|cafe)\w*/],['shop','Mağaza',/\bmagaza\w*/],['hotel','Otel',/\botel\w*/],['office','Ofis',/\bofis\w*/],['meeting','Toplantı / konferans salonu',/\b(?:toplanti|konferans) (?:salon|oda)\w*/],['school','Okul',/\bokul\w*/],['campus','Üniversite / kampüs',/\b(?:universite|kampus)\w*/],['hospital','Hastane',/\bhastane\w*/],['clinic','Klinik / sağlık merkezi',/\b(?:poliklinik|klinik|saglik merkezi)\w*/],['factory','Fabrika / atölye',/\b(?:fabrika|atolye)\w*/],['warehouse','Depo / lojistik',/\b(?:depo|lojistik)\w*/],['mall','AVM',/\b(?:avm|alisveris merkezi)\w*/],['gym','Spor salonu',/\b(?:spor salon|fitness)\w*/],['wedding','Düğün salonu',/\bdugun(?: salon)?\w*/],['stage','Sahne / konser',/\b(?:sahne|konser)\w*/],['residence','Konut sitesi',/\bkonut site\w*/],['other','Diğer',/$^/]];
+const PLACES=[['mosque','Cami / mescit',/\b(?:cami|mescit|mescid|minare|ezan)\w*/],['restaurant','Restoran / kafe',/\b(?:restoran|restaurant|kafe|cafe)\w*/],['shop','Mağaza',/\bmagaza\w*/],['hotel','Otel',/\botel\w*/],['office','Ofis',/\bofis\w*/],['meeting','Toplantı / konferans salonu',/\b(?:toplanti|konferans) (?:salon|oda)\w*/],['school','Okul',/\bokul\w*/],['campus','Üniversite / kampüs',/\b(?:universite|kampus)\w*/],['hospital','Hastane',/\bhastane\w*/],['clinic','Klinik / sağlık merkezi',/\b(?:poliklinik|klinik|saglik merkezi)\w*/],['factory','Fabrika / atölye',/\b(?:fabrika|atolye)\w*/],['warehouse','Depo / lojistik',/\b(?:depo|lojistik)\w*/],['mall','AVM',/\b(?:avm|alisveris merkezi)\w*/],['gym','Spor salonu',/\b(?:spor salon|fitness)\w*/],['wedding','Düğün salonu',/\bdugun(?: salon)?\w*/],['stage','Sahne / konser',/\b(?:sahne|konser)\w*/],['residence','Konut sitesi',/\bkonut site\w*/],['other','Diğer',/(?!)/]];
 const USES=[['music','Fon müziği'],['speech','Konuşma ve anons'],['meeting','Toplantı ve konferans'],['live','Canlı sahne'],['emergency','Acil anons (EN54)']];
 const USE0=v=>v==='stage'||v==='wedding'?'live':v==='meeting'?'meeting':['mosque','hospital','school','clinic','factory','warehouse','campus','residence'].includes(v)?'speech':'music';
 const ROLE={ceiling:K.ceiling,wall:K.wall,column:K.column,horn:K.horn,driver:K.driver,bell:K.bell,membrane:K.membrane,cabinet:K.cabinet,sub:K.sub,array:K.array,monitor:{label:'Sahne monitörü',test:d=>d.type==='monitor hoparlor'},projector:{label:'Projektör hoparlör',test:d=>d.type==='projektor hoparlor'},pulpit:{label:'Kürsü ve masa mikrofonu',test:d=>d.g===9&&K.desk.test(d)},wireless:K.wireless,wiredmic:{label:'Kablolu mikrofon',test:d=>d.p.c==='Kablolu'},mic:K.mic,mixamp:K.mixamp,amp:{label:'Power amfi',test:d=>d.g===3},desk:{label:'Ses mikseri',test:d=>d.g===2&&!d.type.includes('amplifikator')},dsp:{label:'DSP işlemci',test:d=>d.type==='dsp prosesor'},matrix:{label:'Matriks işlemci',test:d=>d.g===8&&d.type.includes('matriks')},media:K.media,conference:{label:'Konferans sistemi',test:K.conf.test},pa:{label:'Anons ekipmanı',test:d=>d.g===1&&/genel acil anons|tcp ip/.test(d.type)&&!/\baku|amplifikator/.test(d.s0)},timer:K.timer,light:{label:'Sahne ışığı',test:d=>d.g===10&&/moving head|led par|tiyatro spot/.test(d.type)},
@@ -413,11 +448,12 @@ function drawFind(keepSide){
  const mh=F.model?modelHits(F.q):null,S=mh?{rows:sortRows(mh,F),L:[],note:''}:search(F),any=S.L.length||mh;
  if(!keepSide)drawSide();
  const chips=S.L.map((c,i)=>'<button type="button" class="cz-chip'+(S.relaxed&&S.relaxed.includes(i)?' off':'')+'" data-act="drop" data-id="'+i+'" aria-label="'+h(c[1])+' ölçütünü kaldır">'+h(c[1])+ic('x')+'</button>').join('');
- const place=F.q&&!specMode?PLACES.find(p=>p[2].test(N(F.q))):null;
+ const place=F.q&&!specMode?PLACES.find(p=>p[2].test(F.text||N(F.q))):null;
  let b='';
  if(any)b+='<div class="cz-rh"><h3>'+(mh?'“'+h(F.q)+'” ile eşleşen modeller':S.note?'En yakın ürünler':'Bulunan ürünler')+'</h3><span>'+S.rows.length+' ürün</span><button type="button" class="cz-btn cz-fb" data-act="filters" aria-expanded="'+filtersOpen+'">'+ic('filter')+'Filtrele</button></div>';
  if(chips)b+='<div class="cz-chips"><span>Aranan:</span>'+chips+(S.L.length>1?'<button type="button" class="cz-link" data-act="clear">Tümünü temizle</button>':'')+'</div>';
  if(specMode&&F.q)b+=info(S.L.length?'Metinden yalnızca yukarıdaki ölçütler okundu. Diğer maddeleri ve sertifika belgelerini ürün föyünden ayrıca doğrulayın.':'Bu metinde katalogla eşleşen bir ölçüt bulunamadı. Ürün tipini, gücü veya sertifikayı yazmayı deneyin.');
+ if(F.fix&&F.fix.length&&F.q)b+=info(F.fix.map(x=>'“'+h(x[0])+'” yerine “'+h(x[1])+'”').join(', ')+' arandı.');
  if(S.note)b+=info(h(S.note),'w');
  if(place&&any)b+=info('Bu ürünleri '+h(place[1].toLocaleLowerCase('tr'))+' projesi için mi arıyorsunuz? <button type="button" class="cz-link" data-act="venue" data-id="'+place[0]+'">Proje oluştur</button>');
  if(F.max!=null&&any)b+='<p class="cz-small">Fiyatı katalogda yazmayan ve '+(F.cur==='USD'?'EUR':'USD')+' fiyatlı ürünler bu bütçeye dahil edilmez.</p>';
@@ -526,16 +562,16 @@ function chrome(){
 function go(v,keep){view=v;if(!keep)shown=12;body.innerHTML={home,find,project,compare}[v]();if(v==='find')drawFind();chrome();{const u=$('.cz-use'),a=u&&u.querySelector('[aria-pressed=true]');if(a)u.scrollLeft=Math.max(0,a.offsetLeft-u.offsetLeft-60)}if(!keep)body.scrollTop=0;$('.cz-panel').dataset.view=v}
 function redraw(){const y=body.scrollTop;go(view,true);body.scrollTop=y}
 function route(q){
- q=q.trim();if(!q)return go('find');parts=null;filtersOpen=false;specMode=false;
- const c=q.replace(/\s*karşılaştır\w*\s*/i,'').split(/\s+(?:ile|vs\.?|ve)\s+/i);
- if(/karşılaştır|\bvs\b/i.test(q)&&c.length>1){const d=c.map(x=>modelHits(x)[0]).filter(Boolean);if(d.length>1){cmp=[...new Set(d)].slice(0,3);return go('compare')}}
- const mh=modelHits(q),n=N(q),place=PLACES.find(p=>p[2].test(n));
- if(!mh.length&&place){const f=parse(q.replace(/.*/,x=>x));const rest=parse(n.replace(place[2],' '));
+ q=q.trim();if(!q)return go('find');const ql=fold(q).toLocaleLowerCase('tr');parts=null;filtersOpen=false;specMode=false;
+ const c=ql.replace(/\s*kar[sş][iı]la[sş]t[iı]r\S*\s*/,'').split(/\s+(?:[iı]le|vs\.?|ve)\s+/);
+ if(/kar[sş][iı]la[sş]t[iı]r|\bvs\b/.test(ql)&&c.length>1){const d=c.map(x=>modelHits(x)[0]).filter(Boolean);if(d.length>1){cmp=[...new Set(d)].slice(0,3);return go('compare')}}
+ const mh=modelHits(q),n=parse(q).text,place=PLACES.find(p=>p[2].test(n));
+ if(!mh.length&&place){const rest=parse(n.replace(place[2],' '));
   if(!rest.kind||rest.kind==='speaker'&&!rest.feat.length&&rest.w==null||/acil anons|tahliye/.test(n)||/sistem|seslendirme|muzik/.test(n)&&rest.kind!=='timer'){setVenue(place[0],/acil|tahliye/.test(n)?'emergency':/muzik/.test(n)?'music':'');return}
-  F={...rest,q};return go('find')}
- const ac=q.match(/^(.+?)\s+(?:için\s+|icin\s+)?(?:braket|membran|aksesuar)\w*$/i);
+  if(place[0]==='meeting'&&rest.kind==='mic')rest.kind='desk';F={...rest,q};return go('find')}
+ const ac=ql.match(/^(.+?)\s+(?:için\s+|icin\s+)?(?:braket|membran|aksesuar)\S*$/);
  if(ac&&!mh.length){const d=modelHits(ac[1]).find(x=>x.parts);if(d){parts=d;F={...blank(),q};return go('find')}}
- F=mh.length?{...blank(),q,model:true}:parse(q);go('find');
+ F=mh.length?{...blank(),q,model:true}:smart(q);go('find');
 }
 function setVenue(v,u){P.venue=v;P.use=u||USE0(v);openZone=Object.keys(zones())[0];zoneBrand=zoneSort='';zoneAll=false;save();go('project')}
 function item(id){const[z,...r]=id.split('|');const d=byId.get(r.join('|'));return[z,d,P.items.find(x=>x.zone===z&&x.d===d)]}
@@ -592,7 +628,7 @@ function suggest(i){
  s.hidden=false;
 }
 ov.addEventListener('input',e=>{const i=e.target;if(i.name!=='q'||i.tagName==='TEXTAREA')return;clearTimeout(tm);
- tm=setTimeout(()=>{if(view==='find'){parts=null;const q=i.value.trim(),mh=modelHits(q);F=mh.length?{...blank(),q,model:true}:parse(q);shown=12;drawFind()}else suggest(i)},180)});
+ tm=setTimeout(()=>{if(view==='find'){parts=null;const q=i.value.trim(),mh=modelHits(q);F=mh.length?{...blank(),q,model:true}:smart(q);shown=12;drawFind()}else suggest(i)},180)});
 ov.addEventListener('focusout',()=>setTimeout(()=>{const s=sug();if(s&&!s.parentNode.contains(document.activeElement))s.hidden=true},120));
 ov.addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);const f=e.target.dataset.form,q=e.target.elements.q.value;
  if(f==='spec'){F=parse(q,true);filtersOpen=false;$('.cz-find').classList.remove('open');shown=12;drawFind();return}
