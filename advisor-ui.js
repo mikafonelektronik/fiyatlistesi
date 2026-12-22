@@ -364,6 +364,8 @@ const zr=k=>uygun(P.venue,k);
 const CAMI=[...uygun('mosque','column'),...uygun('mosque','horn'),...ROLE.driver.rows,...ROLE.bell.rows,...uygun('mosque','pulpit'),...ROLE.mic.rows.filter(d=>!/enstruman/.test(d.type)&&!/^(?:IEM 5120|GM-20P|CAM 4)$/.test(d.p.m)),...uygun('mosque','mixamp'),...uygun('mosque','membrane')];
 const MINARE=[...uygun('mosque','horn'),...ROLE.driver.rows,...ROLE.bell.rows,...uygun('mosque','membrane')];
 const YER={cami:['Cami için uygun',new Set(CAMI)],minare:['Minare için uygun',new Set(MINARE)]};
+/* Ana arama da aynı ayıklanmış listeyi kullanır */
+if(window.MikafonSearch)window.MikafonSearch.yer={cami:[...new Set(CAMI)].map(d=>String(d.p.s)),minare:[...new Set(MINARE)].map(d=>String(d.p.s))};
 const zones=()=>P.use==='emergency'?ZONES.emergency:P.venue==='mosque'?ZONES.mosque:P.use==='meeting'?ZONES.meeting:P.use==='live'&&!['wedding','stage'].includes(P.venue)?ZONES.stage:ZONES[P.venue]||ZONES.other;
 
 /* ---------- Durum ---------- */
