@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><base href="/fiyatlistesi/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sayfa bulunamadı | Mikafon</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.ttf') format('truetype')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.ttf') format('truetype')}
+:root{--ink:#0a1a2f;--navy:#0f2a4a;--blue:#1d5fae;--cyan:#19b4e6;--cyan-soft:#d9f3fc;--paper:#f4f2ed;--mute:#5b6a80;--line:#e3dfd5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 15px/1.55 'Poppins','Segoe UI',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.in{width:100%;max-width:1232px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.bar{background:#1b293c;color:#fff}.bar .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.bar img{display:block;height:30px;width:auto}
+.home{height:40px;display:flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;background:var(--cyan);color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(25,180,230,.35)}.home svg{width:18px;height:18px;fill:currentColor}
+.hero{color:#fff;background:var(--navy) radial-gradient(900px 460px at 85% -10%,rgba(25,180,230,.42),transparent 62%);border-radius:0 0 34px 34px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;padding-top:64px;padding-bottom:64px}
+.no{display:block;width:100%;height:auto}
+h1{margin:0 0 10px;font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.02em}
+.hero p{margin:0 0 24px;max-width:46ch;color:#c4d4e8;font-size:17px}
+form{height:58px;display:flex;align-items:center;gap:12px;padding:0 8px 0 18px;border-radius:14px;background:#fff;color:var(--blue)}form:focus-within{box-shadow:0 0 0 3px rgba(25,180,230,.55)}
+form svg{flex:none;width:22px;height:22px;fill:currentColor}input{flex:1;min-width:0;height:42px;padding:0;border:0;outline:0;background:none;color:var(--ink);font:400 16px 'Poppins',Arial,sans-serif;-webkit-appearance:none;appearance:none}input::placeholder{color:#6d7b90}
+form button{height:42px;padding:0 24px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 14px 'Poppins',Arial,sans-serif;cursor:pointer}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.go a{height:48px;display:flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid rgba(159,227,247,.32);border-radius:12px;background:rgba(255,255,255,.07);color:#e4f4fb;font-weight:700;font-size:14px;white-space:nowrap}
+main{flex:1;padding:40px 0 44px}h2{margin:0 0 16px;font-size:22px;line-height:1.3;letter-spacing:-.01em}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gr a{height:60px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14px;line-height:1.3}
+.gr i{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--cyan-soft);color:var(--blue);font-style:normal;font-size:13px}
+.gr .all{background:var(--navy);border-color:var(--navy);color:#fff;justify-content:center;grid-column:span 2}
+.tel{margin:26px 0 0;color:var(--mute)}.tel a{color:var(--blue);font-weight:700;white-space:nowrap}
+@media(hover:hover){.go a:hover{background:rgba(255,255,255,.16);border-color:#9fe3f7}.gr a:hover{border-color:var(--cyan);background:#f5fbfe}.gr .all:hover{background:#173d69}form button:hover{background:#174e90}}
+.cone{transform-origin:360px 165px;animation:thump 3.6s ease-in-out infinite}
+@keyframes thump{0%,24%,100%{transform:scale(1)}6%{transform:scale(1.045)}12%{transform:scale(1)}18%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.cone{animation:none}}
+@media(max-width:860px){.hero{border-radius:0}.hero .in{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:30px;padding-bottom:30px}.no{max-width:330px;margin:0 auto}.hero p{font-size:16px;margin-bottom:20px}main{padding:28px 0 34px}.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.gr .all{grid-column:auto}}
+@media(max-width:560px){.gr{grid-template-columns:minmax(0,1fr);gap:8px}.go{gap:8px}.go a{font-size:13px;padding:0 4px}form button{padding:0 18px}}
+</style></head><body>
+<header class="bar"><div class="in"><a href="index.html" aria-label="Mikafon ana sayfa"><img src="img/logo_white.png" alt="Mikafon"></a><a class="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Ana Sayfa</a></div></header>
+<section class="hero"><div class="in">
+<svg class="no" viewBox="0 0 720 330" role="img" aria-label="404"><defs><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e8fb"/><stop offset="1" stop-color="#19b4e6"/></linearGradient><radialGradient id="k" cx=".42" cy=".38" r=".7"><stop stop-color="#2b5788"/><stop offset=".62" stop-color="#143357"/><stop offset="1" stop-color="#0b2140"/></radialGradient><radialGradient id="t" cx=".38" cy=".32" r=".8"><stop stop-color="#d5f5fe"/><stop offset=".45" stop-color="#4cc8ee"/><stop offset="1" stop-color="#147fb0"/></radialGradient></defs>
+<g fill="url(#n)"><path id="d4" d="M126 40h62v146h34v52h-34v52h-62v-52H8v-50zM126 112 69 186h57z" fill-rule="evenodd"/><path d="M126 40h62v146h34v52h-34v52h-62v-52H8v-50zM126 112 69 186h57z" fill-rule="evenodd" transform="translate(490)"/></g>
+<circle cx="360" cy="165" r="127" fill="url(#n)"/><circle cx="360" cy="165" r="113" fill="#0b2140"/>
+<g fill="#0f2a4a"><circle cx="360" cy="45" r="4.500"/><circle cx="360" cy="285" r="4.500"/><circle cx="240" cy="165" r="4.500"/><circle cx="480" cy="165" r="4.500"/></g>
+<circle cx="360" cy="165" r="104" fill="none" stroke="#2f6299" stroke-width="8"/>
+<g class="cone"><circle cx="360" cy="165" r="96" fill="url(#k)"/><g fill="none" stroke="#5fa3d6" stroke-opacity=".32" stroke-width="2"><circle cx="360" cy="165" r="82"/><circle cx="360" cy="165" r="67"/><circle cx="360" cy="165" r="52"/></g><circle cx="360" cy="165" r="37" fill="url(#t)"/></g></svg>
+<div><h1>Sayfa bulunamadı</h1><p>Bağlantı hatalı ya da sayfa taşınmış olabilir. Aradığınız ürünü yazın, sizi doğru yere götürelim.</p>
+<form action="index.html" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9"/></svg><input type="search" name="q" autocomplete="off" enterkeyhint="search" aria-label="Ürün ara" placeholder="Marka, model veya özellik"><button>Ara</button></form>
+<nav class="go" aria-label="Sayfalar"><a href="index.html">Ana Sayfa</a><a href="index.html#gruplar">Ürün Grupları</a><a href="sertifikalar.html">Sertifikalar</a></nav></div>
+</div></section>
+<main><div class="in"><h2>Ürün gruplarından devam edin</h2><nav class="gr" aria-label="Ürün grupları"><a href="grup-01.html"><i>01</i>Acil Anons ve Genel Seslendirme Sistemleri</a><a href="grup-02.html"><i>02</i>Mikser ve Mikser Amplifikatörler</a><a href="grup-03.html"><i>03</i>Power Amplifikatörler</a><a href="grup-04.html"><i>04</i>Kabin Hoparlörler</a><a href="grup-05.html"><i>05</i>Tavan ve Duvar Hoparlörleri</a><a href="grup-06.html"><i>06</i>Driver ve Çıplak Hoparlörler</a><a href="grup-07.html"><i>07</i>Konferans ve Simultane Sistemleri</a><a href="grup-08.html"><i>08</i>Ses İşlemcileri ve Müzik Kaynakları</a><a href="grup-09.html"><i>09</i>Profesyonel Mikrofonlar</a><a href="grup-10.html"><i>10</i>Profesyonel Işık ve DMX Sistemleri</a><a href="grup-11.html"><i>11</i>Sahne Efekt Makineleri ve Likitler</a><a href="grup-12.html"><i>12</i>Profesyonel Kablo ve Konnektörler</a><a href="grup-13.html"><i>13</i>Stand, Ayak ve Montaj Aparatları</a><a class="all" href="index.html">Tüm ürün fiyat listesi</a></nav>
+<p class="tel">Yardım için: <a href="tel:+908504501863">+90 850 450 18 63</a> veya <a href="mailto:info@mikafon.com.tr">info@mikafon.com.tr</a></p></div></main>
+</body></html>
