@@ -135,7 +135,9 @@ const nf=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n);
 const money=(n,c)=>n==null?'Fiyat sorunuz':nf(n)+' '+(c==='EUR'?'EUR':'USD');
 const fold=x=>String(x??'').normalize('NFC').replace(/[âàá]/g,'a').replace(/[ÂÀÁ]/g,'A').replace(/[îí]/g,'i').replace(/[ÎÍ]/g,'İ').replace(/[ûú]/g,'u').replace(/[ÛÚ]/g,'U').replace(/[’‘`´]/g,"'");
 const N=x=>A.norm(fold(x)),C=x=>A.compact(fold(x));
-const docs=A.unique(A.build(window.CATALOG));
+const allDocs=A.build(window.CATALOG),docs=A.unique(allDocs);
+docs.forEach(d=>{d.gs=[...new Set(allDocs.filter(x=>x.p.s===d.p.s&&x.p.m===d.p.m).map(x=>x.g))]});
+const inG=(d,l)=>d.gs.some(n=>l.includes(n));
 const byId=new Map(docs.map(d=>[d.id,d]));
 docs.forEach((d,n)=>{d.n=n;d.txt=fold(d.txt).replace(/\bmatrix\b/g,'matriks').replace(/\bwi fi\b/g,'wifi').replace(/\bkonektor/g,'konnektor');d.s0=N((d.p.sp||[])[0]||'');d.all=[d.p.m,d.p.b,d.p.c,d.spec,d.p.a].join(' ');
  d.color=((String(d.p.a||'').match(/Renk:\s*([\s\S]*)/i)||[])[1]||'').toLocaleLowerCase('tr')});
@@ -205,7 +207,7 @@ const KIND=[
  ['light','light','Tüm ışık ürünleri',/\bisi[kg]\w*|\bspot\w*|\baydinlatma\w*/,g(10)]
 ].map(([id,fam,label,re,test])=>({id,fam,label,re,test}));
 const K=Object.fromEntries(KIND.map(k=>[k.id,k]));KIND.forEach(k=>k.count=docs.filter(k.test).length);
-const FAMK=id=>{const f=FAM.find(x=>x[0]===id);return{id:'fam:'+id,label:f[1],test:g(...f[2]),fam:id}};
+const FAMK=id=>{const f=FAM.find(x=>x[0]===id);return{id:'fam:'+id,label:f[1],test:d=>inG(d,f[2]),fam:id}};
 const kindOf=id=>!id?null:id.startsWith('fam:')?FAMK(id.slice(4)):K[id];
 const FEAT={v100:['100V hatlı',d=>d.v100,/\b100v\b/],en54:['EN54',d=>/\ben54/.test(d.txt),/\ben54(?: 24| 16| 4)?\b/],outdoor:['Dış mekân / IP korumalı',d=>/\bIP\s*X?\s*\d\d|su geçirmez|neme dayan|nemli alan|açık alan hoparl/i.test(d.all),/\bdis (?:mekan|ortam|cephe)\w*|\bbahce\w*|\bacik alan\w*|\bsu gecirmez\w*|\boutdoor\b|\bavlu\w*/],
  portable:['Şarjlı / taşınabilir',d=>d.g===4&&/\bsarjli|\bakulu|\btasinabilir|\bbatarya/.test(d.txt),/\b(?:sarjli|akulu|bataryali|tasinabilir|mobil|portatif|seyyar(?= hoparlor))\b/],
@@ -395,7 +397,7 @@ function card(d){
 function cards(rows){return '<div class="cz-cards">'+rows.slice(0,shown).map(card).join('')+'</div>'+(rows.length>shown?'<button type="button" class="cz-btn cz-wide" data-act="more">Daha fazla göster ('+(rows.length-shown)+' ürün daha)</button>':'')}
 const info=(x,c='')=>'<div class="cz-info '+c+'">'+ic('info')+'<div>'+x+'</div></div>';
 const opt=(v,l,s)=>'<option value="'+h(v)+'"'+(String(v)===String(s)?' selected':'')+'>'+h(l)+'</option>';
-const famTiles=()=>'<div class="cz-fams">'+FAM.map(([id,l,gs,m])=>{const rows=docs.filter(d=>gs.includes(d.g)),d=rows.find(d=>d.p.m===m&&d.p.img)||rows.find(d=>d.p.img);return '<button type="button" data-act="fam" data-id="'+id+'">'+pic(d,'s')+'<span><b>'+h(l)+'</b><small>'+rows.length+' ürün</small></span></button>'}).join('')+'</div>';
+const famTiles=()=>'<div class="cz-fams">'+FAM.map(([id,l,gs,m])=>{const rows=docs.filter(d=>inG(d,gs)),d=rows.find(d=>d.p.m===m&&d.p.img)||rows.find(d=>d.p.img);return '<button type="button" data-act="fam" data-id="'+id+'">'+pic(d,'s')+'<span><b>'+h(l)+'</b><small>'+rows.length+' ürün</small></span></button>'}).join('')+'</div>';
 
 /* ---------- Proje PDF'i (Listem PDF yöntemi) ---------- */
 function loadPdfLib(){return new Promise((res,rej)=>{if(window.PDFLib)return res();const sc=document.createElement('script');sc.src='vendor/pdf-lib.min.js';sc.onload=()=>res();sc.onerror=()=>rej(new Error('pdf-lib'));document.head.appendChild(sc)})}
@@ -495,7 +497,7 @@ function drawSide(){
  const bb=base('brand'),cb=base('color');const cnt=(rows,f)=>rows.filter(f).length;
  const cols=COLORS.map(c=>[c,cnt(cb,d=>d.color.includes(c.toLocaleLowerCase('tr')))]).filter(c=>c[1]||F.color===c[0]);
  const feats=Object.entries(FEAT).map(([k,v])=>[k,v[0],F.feat.includes(k)?0:cnt(base(k),v[1])]).filter(x=>x[2]||F.feat.includes(x[0]));
- S.innerHTML='<div class="cz-sf"><label for="cz-kind">Ürün tipi</label><select id="cz-kind" data-f="kind"><option value="">Tüm ürünler</option>'+FAM.map(([id,l,gs])=>'<optgroup label="'+h(l)+'">'+opt('fam:'+id,l+', tümü ('+docs.filter(d=>gs.includes(d.g)).length+')',F.kind)+KIND.filter(k=>k.fam===id&&k.count&&!/^Tüm (?:mikrofonlar|anons|ışık|stand)/.test(k.label)).map(k=>opt(k.id,k.label+' ('+k.count+')',F.kind)).join('')+'</optgroup>').join('')+'</select></div>'+
+ S.innerHTML='<div class="cz-sf"><label for="cz-kind">Ürün tipi</label><select id="cz-kind" data-f="kind"><option value="">Tüm ürünler</option>'+FAM.map(([id,l,gs])=>'<optgroup label="'+h(l)+'">'+opt('fam:'+id,l+', tümü ('+docs.filter(d=>inG(d,gs)).length+')',F.kind)+KIND.filter(k=>k.fam===id&&k.count&&!/^Tüm (?:mikrofonlar|anons|ışık|stand)/.test(k.label)).map(k=>opt(k.id,k.label+' ('+k.count+')',F.kind)).join('')+'</optgroup>').join('')+'</select></div>'+
  '<div class="cz-sf"><label for="cz-brand">Marka</label><select id="cz-brand" data-f="brand"><option value="">Tüm markalar</option>'+brands.map(b=>[b,cnt(bb,d=>d.p.b===b)]).filter(b=>b[1]||b[0]===F.brand).map(b=>opt(b[0],b[0]+' ('+b[1]+')',F.brand)).join('')+'</select></div>'+
  '<div class="cz-sf"><label for="cz-max">En yüksek fiyat</label><div class="cz-two"><input id="cz-max" data-f="max" type="number" inputmode="decimal" min="0" placeholder="Sınırsız" value="'+(F.max??'')+'"><select data-f="cur" aria-label="Para birimi">'+opt('USD','USD',F.cur)+opt('EUR','EUR',F.cur)+'</select></div></div>'+
  (feats.length?'<fieldset class="cz-sf"><legend>Özellik</legend>'+feats.map(x=>'<label class="cz-chk"><input type="checkbox" data-f="feat" value="'+x[0]+'"'+(F.feat.includes(x[0])?' checked':'')+'><span>'+h(x[1])+'</span>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</label>').join('')+'</fieldset>':'')+
