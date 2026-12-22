@@ -1,229 +1,351 @@
-/* Mikafon Çözüm Merkezi — katalogla çalışan rehberli arayüz. */
+/* Mikafon Çözüm Merkezi arayüzü. Arama motoru: advisor-engine.js */
 (function(){
 'use strict';
-const A=window.MikafonAdvisor;
-const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=(n,c)=>n==null?'Fiyat sorunuz':new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n)+' '+(c==='EUR'?'EUR':'USD');
-const styles=`
-.mc-launch{position:fixed;right:16px;box-sizing:border-box;height:40px;bottom:18px;z-index:89;display:flex;align-items:center;gap:10px;background:#0f2a4a;color:white;border:1px solid #34618b;border-radius:999px;padding:0 16px;font:700 13px/1 Poppins,Arial;box-shadow:0 8px 25px #0f2a4a35;cursor:pointer}.mc-launch svg{width:20px;height:20px}.mc-launch:hover{background:#1d5fae}
-.mc-overlay{position:fixed;inset:0;background:#08172dbb;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;backdrop-filter:blur(3px)}.mc-overlay.open{display:flex}.mc-panel{width:min(1120px,100%);height:min(810px,93vh);display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#f4f2ed;color:#14243b;font:14px/1.5 Poppins,Arial;box-shadow:0 24px 80px #0006;box-sizing:border-box}.mc-panel *{box-sizing:border-box}.mc-head{background:#0f2a4a;color:white;padding:19px 24px;display:flex;align-items:center;gap:15px}.mc-head img{width:104px;object-fit:contain}.mc-head .mc-title{flex:1;border-left:1px solid #ffffff38;padding-left:16px;font-size:18px;font-weight:700}.mc-head small{display:block;font-weight:400;font-size:11px;color:#c4d9ee}.mc-close{border:1px solid #ffffff40;background:#ffffff12;color:#fff;border-radius:12px;min-width:42px;height:42px;font-size:24px;cursor:pointer}.mc-nav{display:flex;gap:8px;overflow:auto;padding:12px 22px;background:white;border-bottom:1px solid #ddd8cc;flex-shrink:0}.mc-nav button{white-space:nowrap;border:1px solid transparent;background:#f1f3f6;color:#40506a;font:600 12px Poppins,Arial;padding:8px 13px;border-radius:9px;cursor:pointer}.mc-nav button.active{background:#dceefa;color:#0f4878;border-color:#bdd9ed}.mc-body{flex:1;overflow:auto;padding:26px;overscroll-behavior:contain}.mc-body h2{font-size:26px;line-height:1.18;letter-spacing:-.6px;margin:0 0 8px;color:#0f2a4a}.mc-body h3{font-size:17px;margin:0 0 8px;color:#0f2a4a}.mc-body p{margin:6px 0 16px;color:#52627a}.mc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.mc-mode{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:146px;padding:18px;border:1px solid #dfdbd2;border-radius:15px;background:#fff;color:#0f2a4a;cursor:pointer;font:inherit;transition:transform .15s,border .15s}.mc-mode:hover{border-color:#1d5fae;transform:translateY(-2px)}.mc-mode svg{width:25px;height:25px;color:#1d5fae}.mc-mode strong{font-size:15px}.mc-mode span{font-size:12px;color:#5b6a80}.mc-form{background:#fff;border:1px solid #e0dbd0;border-radius:16px;padding:17px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:17px 0}.mc-field{display:flex;flex-direction:column;gap:5px;min-width:0}.mc-field label{font-size:12px;font-weight:700;color:#1c354f}.mc-field input,.mc-field select,.mc-field textarea{width:100%;background:#fff;border:1px solid #cdd5df;border-radius:9px;padding:11px 10px;font:14px Poppins,Arial;color:#152b44;min-height:43px}.mc-field textarea{resize:vertical;min-height:90px}.mc-field input:focus,.mc-field select:focus,.mc-field textarea:focus{outline:2px solid #19b4e6;outline-offset:1px}.mc-wide{grid-column:1/-1}.mc-half{grid-column:span 2}.mc-submit,.mc-secondary{border:0;border-radius:10px;background:#1d5fae;color:#fff;padding:11px 17px;font:700 13px Poppins,Arial;cursor:pointer;min-height:43px}.mc-secondary{background:#eef4fa;color:#124675;border:1px solid #c7d9e8}.mc-submit:hover{background:#12477f}.mc-actions{display:flex;gap:8px;flex-wrap:wrap}.mc-results-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;gap:8px}.mc-results-head h3{margin:0}.mc-results-head span{font-size:12px;color:#52627a}.mc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mc-card{background:#fff;border:1px solid #dedbd2;border-radius:14px;padding:14px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px}.mc-photo{width:88px;height:88px;background:white;border:1px solid #e9e7e2;border-radius:10px;display:flex;align-items:center;justify-content:center}.mc-photo img{max-width:100%;max-height:100%;object-fit:contain}.mc-model{font-size:16px;font-weight:700;color:#0f2a4a;overflow-wrap:anywhere}.mc-sub{font-size:11px;color:#5b6a80;overflow-wrap:anywhere}.mc-price{color:#1d5fae;font-weight:700;margin:5px 0;font-size:15px}.mc-card ul{padding-left:16px;margin:5px 0 10px;font-size:12px;color:#344456}.mc-card li{margin:3px 0}.mc-card .mc-actions a,.mc-card .mc-actions button{background:#f3f7fa;border:1px solid #d4e0ea;border-radius:7px;padding:6px 9px;color:#164a79;font:600 11px Poppins,Arial;text-decoration:none;cursor:pointer}.mc-card button.done{background:#e1f3e8;color:#1d6b36}.mc-info,.mc-empty{background:#fff;border:1px solid #dcd8cf;border-radius:12px;padding:15px;color:#42546d;margin:12px 0;font-size:13px}.mc-info{border-left:4px solid #1d5fae}.mc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.mc-metric{padding:16px;background:#0f2a4a;color:#fff;border-radius:12px}.mc-metric span{font-size:11px;color:#bbd6ed;display:block}.mc-metric b{display:block;font-size:25px;margin-top:5px}.mc-table-wrap{overflow:auto}.mc-table{width:100%;border-collapse:collapse;background:white;border:1px solid #ddd;font-size:12px}.mc-table th,.mc-table td{border:1px solid #e4dfd3;padding:10px;text-align:left;vertical-align:top}.mc-table th{background:#eaf2f8;color:#0f2a4a}.mc-table td{min-width:120px}.mc-foot{padding:10px 22px;background:#fff;border-top:1px solid #e0dbd0;font-size:11px;color:#69768a;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.mc-examples{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.mc-examples button{border:1px solid #d0d8e0;border-radius:8px;background:white;padding:7px 10px;color:#1c4f7b;font:600 11px Poppins,Arial;cursor:pointer}.mc-more{margin:14px auto;display:block}.mc-check{display:flex;align-items:center;gap:7px;font-size:12px}.mc-check input{width:16px;min-height:auto}.mc-body button:focus-visible,.mc-nav button:focus-visible,.mc-close:focus-visible{outline:2px solid #19b4e6;outline-offset:2px}
-@media(max-width:760px){.mc-launch{bottom:88px;right:12px;font-size:12px;padding:0 12px}.mc-overlay{padding:0}.mc-panel{height:100dvh;width:100%;border-radius:0}.mc-head{padding:12px 14px}.mc-head img{width:78px}.mc-head .mc-title{font-size:15px;padding-left:9px}.mc-nav{padding:9px 12px}.mc-body{padding:17px 12px}.mc-body h2{font-size:22px}.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mc-mode{padding:12px;min-height:133px}.mc-mode strong{font-size:13px}.mc-mode span{font-size:11px}.mc-form{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:9px}.mc-field input,.mc-field select,.mc-field textarea{font-size:16px}.mc-cards{grid-template-columns:1fr}.mc-card{grid-template-columns:70px minmax(0,1fr)}.mc-photo{width:70px;height:70px}.mc-metrics{gap:6px}.mc-metric{padding:10px}.mc-metric b{font-size:19px}.mc-metric span{font-size:10px}.mc-foot{padding:7px 12px}.mc-head small{font-size:10px}}
-body .mc-panel{background:#f3f6fa;height:min(840px,94dvh);box-shadow:0 32px 110px #03182c70}
-.mc-panel{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
-body .mc-head{padding:16px 24px;background:linear-gradient(105deg,#0b223c,#154b79)}
-body .mc-nav{background:#fff;border-color:#dde6ef;scrollbar-width:thin}
-body .mc-nav button{background:none;color:#465c73;font-weight:400}
-body .mc-nav button.active{background:#e5f3ff;color:#0c477d;font-weight:700;border-color:transparent}.mc-nav{gap:8px;padding:12px 16px}.mc-nav button{background:#fff!important;border:1px solid #cfdbe7!important;border-radius:8px!important;color:#1d5fae!important;font-weight:600!important;padding:8px 16px!important;box-shadow:0 1px 2px rgba(18,45,71,.06)}.mc-nav button:hover{border-color:#1064ab!important;background:#f0f7fd!important}.mc-nav button.active{background:#1064ab!important;color:#fff!important;border-color:#1064ab!important}
-body .mc-panel[data-view=home] .mc-nav{display:none}
-body .mc-panel[data-view=home] .mc-body{display:flex;flex-direction:column;justify-content:safe center;padding:24px 38px}
-body .mc-body h2{font-size:29px;letter-spacing:-1px}
-body .mc-body p{font-size:13px;margin:0 0 10px}
-body .mc-form,body .mc-card,body .mc-mode{border-color:#dce5ee;box-shadow:0 3px 10px #12365a05}
-body .mc-form[data-form=quick]{display:flex;align-items:center;padding:6px 7px 6px 14px;border-radius:14px;margin:10px 0 3px;flex-shrink:0}
-.mc-form[data-form=quick] .mc-field{flex:1}
-.mc-form[data-form=quick] label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-body .mc-form[data-form=quick] input{border:0;padding:0 4px;height:44px;min-height:0;line-height:44px;outline:none}
-.mc-form[data-form=quick]:focus-within{box-shadow:0 0 0 3px #28b8ee55}
-body .mc-submit{background:#105fa8}
-body .mc-mode{position:relative;min-height:148px;gap:6px;overflow:hidden;padding:18px}
-.mc-mode:after{content:"↗";position:absolute;right:18px;top:15px;font-size:18px;color:#5c7896}
-body .mc-mode svg{color:#126698;background:#e5f5fc;padding:9px;width:40px;height:40px;border-radius:12px}
-body .mc-mode strong{font-size:16px}
-body .mc-mode:hover{border-color:#4aaad4;background:#fafdff}
-body .mc-mode:hover:after{color:#105fa8}
-body .mc-card .mc-actions :is(button,a){font-size:12px;padding:9px 12px}
-body .mc-card .mc-actions button:not(.done){color:white;background:#125c9f}
-body .mc-foot{border-color:#dce5ee}
-body .mc-card ul{font-size:13px}
-.mc-card details summary{cursor:pointer;color:#125c9f;font-size:12px;margin:7px 0}
-body .mc-results-head{scroll-margin-top:12px}
-body .mc-form input,body .mc-form select{font-family:inherit}
+if(!window.MikafonAdvisor||!window.CATALOG||document.querySelector('.cz-launch'))return;
+const st=document.createElement('style');st.id='cz-css';st.textContent=`
+.cz-launch{position:fixed;right:16px;bottom:18px;z-index:89;height:40px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid #34618b;border-radius:999px;background:#0f2a4a;color:#fff;font:700 13px/1 Poppins,Arial;box-shadow:0 8px 25px #0f2a4a35;cursor:pointer}
+.cz-launch svg{width:20px;height:20px}@media(hover:hover){.cz-launch:hover{background:#1d5fae}}
+.cz-ov{--ink:#0a1a2f;--mut:#51617a;--blue:#1064ab;--deep:#0f2a4a;--cy:#19b4e6;--tint:#eaf5fd;--tb:#bfdcf0;--ln:#d9e2ec;position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;background:#08172dbb;backdrop-filter:blur(3px);font:14px/1.5 Poppins,Arial,sans-serif;color:var(--ink)}
+.cz-ov.open{display:flex}.cz-ov *{box-sizing:border-box;min-width:0}.cz-ov [hidden]{display:none!important}
+.cz-ov button,.cz-ov input,.cz-ov select,.cz-ov textarea{font-family:inherit;color:inherit}.cz-ov button{cursor:pointer}
+.cz-ov :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.cz-panel{position:relative;width:min(1200px,100%);height:min(880px,95dvh);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#f3f6fa;box-shadow:0 32px 110px #03182c70}
+.cz-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cz-i.back{transform:rotate(180deg)}
+.cz-head{flex:none;display:flex;align-items:center;gap:16px;padding:14px 24px;color:#fff;background:linear-gradient(105deg,#0b223c,#154b79)}
+.cz-head img{width:104px}.cz-head>div{flex:1;padding-left:16px;border-left:1px solid #ffffff38;font-size:18px;line-height:1.35;font-weight:700}.cz-head small{display:block;font-size:12px;font-weight:400;color:#c4d9ee}
+.cz-close{width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff!important}@media(hover:hover){.cz-close:hover{background:#ffffff2b}}
+.cz-nav{flex:none;display:flex;gap:8px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--ln)}
+.cz-nav button{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border:1px solid #cfdbe7;border-radius:8px;background:#fff;color:#1d5fae;font-size:13px;font-weight:600}
+@media(hover:hover){.cz-nav button:hover{background:var(--tint)}}.cz-nav button[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cz-nav i{min-width:20px;height:20px;padding:0 5px;border-radius:6px;display:grid;place-items:center;background:var(--cy);color:#04243a;font:700 12px/1 Poppins,Arial}
+.cz-body{flex:1;overflow:auto;padding:24px;outline:0;overscroll-behavior:contain}
+.cz-foot{flex:none;display:flex;justify-content:space-between;gap:8px;padding:9px 24px;background:#fff;border-top:1px solid var(--ln);font-size:12px;color:var(--mut)}
+.cz-ov h2,.cz-ov h3,.cz-ov h4,.cz-ov p{margin:0;font-family:inherit;color:var(--ink)}
+.cz-ov h2{font-size:27px;line-height:1.2;letter-spacing:-.6px;font-weight:700}.cz-ov h2+p{margin-top:6px;color:var(--mut)}.cz-ov h3{font-size:18px;line-height:1.3;font-weight:700}
+.cz-h3{margin:26px 0 12px!important}
+.cz-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border:1px solid var(--tb);border-radius:8px;background:#fff;color:var(--blue)!important;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media(hover:hover){.cz-btn:hover{background:var(--tint)}}.cz-btn.p{background:var(--blue);border-color:var(--blue);color:#fff!important}@media(hover:hover){.cz-btn.p:hover{background:#0c5390}}.cz-btn.done{background:#e6f6ee;border-color:#a9dcc1;color:#11663a!important}.cz-wide{width:100%}
+.cz-link{padding:4px 2px;border:0;background:none;color:var(--blue)!important;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* arama */
+.cz-sw{position:relative}.cz-search{height:58px;display:flex;align-items:center;gap:12px;padding:0 8px 0 18px;border:1px solid var(--tb);border-radius:12px;background:#fff;color:var(--blue);box-shadow:0 3px 12px #12365a0d}
+.cz-search:focus-within{border-color:var(--cy);box-shadow:0 0 0 3px #28b8ee44}
+.cz-search input{flex:1;height:44px;padding:0;border:0;outline:0!important;background:none;color:var(--ink);font-size:16px;-webkit-appearance:none;appearance:none}.cz-search .cz-btn{min-width:84px;height:42px}
+.cz-line{display:flex;gap:10px}.cz-line .cz-search{flex:1}.cz-specb{height:58px;border-radius:12px;background:#fff}
+.cz-sug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);padding:8px;border:1px solid var(--tb);border-radius:12px;background:#fff;box-shadow:0 20px 44px #0f2a4a38}
+.cz-sug button{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:8px;background:none;text-align:left}@media(hover:hover){.cz-sug button:hover,.cz-sug button:focus{background:var(--tint)}}
+.cz-sug button>span:not(.cz-pic):not(.cz-ti){flex:1}.cz-sug b{display:block;line-height:1.3}.cz-sug small{color:var(--mut);font-size:12px}.cz-sug strong{color:var(--blue);font-size:13px;white-space:nowrap}
+.cz-sug .all{margin-top:6px;padding:10px 12px;background:var(--tint);color:#1b4f8e;font-weight:600;font-size:13px}.cz-sug kbd{padding:2px 8px;border-radius:6px;background:var(--blue);color:#fff;font:600 12px Poppins,Arial}
+.cz-pic{flex:none;width:132px;height:132px;display:grid;place-items:center;overflow:hidden;padding:6px;border:1px solid #e1e6ec;border-radius:8px;background:#fff}.cz-pic img{max-width:100%;max-height:100%;object-fit:contain}.cz-pic>span{width:100%;height:100%;background-repeat:no-repeat;background-size:800% 800%}.cz-pic.s{width:52px;height:52px;padding:3px}
+/* ana ekran */
+.cz-hero h2+p{margin-bottom:16px}.cz-ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cz-ex button{min-height:36px;padding:0 13px;border:1px solid #cfdbe7;border-radius:8px;background:#fff;color:#23527f;font-size:13px}@media(hover:hover){.cz-ex button:hover{border-color:var(--blue);background:var(--tint)}}
+.cz-tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.cz-task{display:grid;grid-template-columns:52px 1fr;grid-template-rows:1fr auto;gap:14px;padding:18px;border:1px solid var(--tb);border-radius:12px;background:var(--tint);text-align:left}
+@media(hover:hover){.cz-task:hover{border-color:var(--blue);background:#dceffb}}.cz-ti{width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:var(--blue);color:#fff}.cz-ti .cz-i{width:26px;height:26px}
+.cz-task b{display:block;font-size:17px;line-height:1.3}.cz-task small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:#3d506b}
+.cz-task em{grid-column:1/-1;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;background:var(--blue);color:#fff;font:600 13px Poppins,Arial}@media(hover:hover){.cz-task:hover em{background:#0c5390}}.cz-task em .cz-i{width:15px;height:15px}
+.cz-fams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cz-fams.c3{grid-template-columns:repeat(3,1fr)}
+.cz-fams button{min-height:76px;display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:left}@media(hover:hover){.cz-fams button:hover{border-color:var(--blue);background:var(--tint)}}.cz-fams b{display:block;font-size:14px;line-height:1.3}.cz-fams small{font-size:12px;color:var(--mut)}
+#cz-res .cz-fams{grid-template-columns:repeat(3,1fr)}
+/* ürün bul */
+.cz-find{display:grid;grid-template-columns:240px 1fr;gap:20px;margin-top:18px;align-items:start}.cz-find.solo{grid-template-columns:1fr}.cz-find.solo .cz-side{display:none!important}.cz-fd{display:none}
+.cz-side{padding:16px;border:1px solid var(--ln);border-radius:12px;background:#fff}.cz-sf{margin:0 0 16px;padding:0;border:0}.cz-sf:last-child{margin:0}.cz-sf>label:not(.cz-chk),.cz-sf legend{display:block;margin-bottom:6px;padding:0;font-size:13px;font-weight:600}
+.cz-ov select,.cz-sf input[type=number],.cz-spec textarea{width:100%;height:42px;padding:0 12px;border:1px solid #c5d2df;border-radius:8px;background:#fff;font-size:14px}
+.cz-ov select{-webkit-appearance:none;appearance:none;padding-right:34px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231064ab' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/15px}
+.cz-two{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.cz-chk{display:flex;align-items:center;gap:9px;min-height:32px;font-size:14px;cursor:pointer}.cz-chk input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--blue)}.cz-chk small{margin-left:auto;color:var(--mut);font-size:12px}
+.cz-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.cz-seg button{height:36px;border:1px solid #c5d2df;border-radius:8px;background:#fff;font-size:13px}.cz-seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.cz-rh{min-height:40px;display:flex;align-items:center;gap:10px;margin-bottom:10px}.cz-rh h3{flex:1}.cz-rh>span{color:var(--mut);white-space:nowrap}.cz-fb{display:none}
+#cz-res>.cz-btn:first-child{margin-bottom:10px}
+.cz-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-size:13px}.cz-chips>span{color:var(--mut)}
+.cz-chip{height:34px;display:flex;align-items:center;gap:7px;padding:0 9px 0 12px;border:1px solid var(--blue);border-radius:8px;background:var(--tint);color:#0c4a80!important;font-size:13px;font-weight:600}.cz-chip .cz-i{width:13px;height:13px;stroke-width:2.600}@media(hover:hover){.cz-chip:hover{background:#d3eafa}}.cz-chip.off{border:1px dashed #b98a2f;background:#fff7e6;color:#7a5200!important;text-decoration:line-through}
+.cz-info{display:flex;gap:10px;margin-bottom:12px;padding:11px 14px;border:1px solid var(--tb);border-radius:10px;background:var(--tint);font-size:13px;color:#1e3a59}.cz-info .cz-i{margin-top:1px;color:var(--blue)}.cz-info.w{border-color:#ecd3a0;background:#fff8ea;color:#5c4207}.cz-info.w .cz-i{color:#a36b00}
+.cz-small{margin-bottom:12px!important;font-size:12px;color:var(--mut)!important}
+.cz-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.cz-card{display:grid;grid-template-columns:132px 1fr;grid-template-rows:auto 1fr auto auto;gap:12px 14px;padding:16px;border:1px solid var(--ln);border-radius:12px;background:#fff;box-shadow:0 2px 8px #12365a08}
+.cz-card>*:not(.cz-pic):not(.cz-main){grid-column:1/-1}
+.cz-main{display:flex;flex-direction:column;gap:8px;justify-content:center}.cz-tags{display:flex;flex-wrap:wrap;gap:6px}.cz-tags>*{min-height:26px;display:flex;align-items:center;padding:2px 9px;border-radius:6px;font-size:12px;line-height:1.25}.cz-tags b{background:#1d5fae;color:#fff;font-size:11px;letter-spacing:.04em}.cz-tags span{background:#eef4fb;color:#23405f}
+.cz-card h4{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.4px;overflow-wrap:anywhere}.cz-meta{display:flex;flex-wrap:wrap;gap:8px}
+.cz-stock,.cz-price,.cz-ask{height:32px;display:flex;align-items:center;border-radius:8px;white-space:nowrap}.cz-stock{gap:7px;padding:0 10px;border:1px dashed #c5d0dd;background:#fafbfd;font-size:13px}.cz-stock i{font-style:normal;font-size:11px;color:var(--mut)}@media(hover:hover){.cz-stock:hover{border-color:var(--blue)}}
+.cz-price{overflow:hidden;border:1px solid var(--cy)}.cz-price b{height:100%;display:flex;align-items:center;padding:0 10px;background:var(--cy);color:#04243a;font-size:15px}.cz-price i{padding:0 9px;font-style:normal;font-weight:700;font-size:12px;color:#1d5fae}.cz-ask{padding:0 11px;background:#fff1d6;color:#7a4d00;font-size:13px;font-weight:600}
+.cz-facts{margin:0;padding:0;list-style:none;display:grid;gap:4px;align-content:start;color:#26324a}.cz-facts li{display:flex;gap:10px;line-height:1.45;overflow-wrap:anywhere}.cz-facts li::before{content:'';flex:none;width:6px;height:6px;margin-top:.5em;border-radius:50%;background:var(--cy)}
+.cz-more{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.cz-more details{flex:1}.cz-more summary{min-height:32px;line-height:32px;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}.cz-more .cz-chk{font-size:13px;font-weight:600;color:var(--blue)}
+.cz-part{min-height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:1px solid var(--tb);border-radius:8px;background:var(--tint);color:#0c4a80!important;font-size:13px;font-weight:600}.cz-part .cz-i{width:14px;height:14px}
+.cz-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cz-acts>*{min-height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #c4e4f4;border-radius:8px;background:#f5fbfe;color:#2a5f8f!important;font-size:13px;font-weight:600;text-decoration:none}@media(hover:hover){.cz-acts>*:hover{background:#ddf0fb}}.cz-acts .done{background:#e6f6ee;border-color:#a9dcc1;color:#11663a!important}
+.cz-empty{margin-bottom:14px;padding:22px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:center}.cz-empty b{font-size:16px}.cz-empty p{color:var(--mut)}
+.cz-spec{padding:16px;border:1px solid var(--tb);border-radius:12px;background:#fff}.cz-spec label{font-weight:600}.cz-spec textarea{height:auto;margin:8px 0 10px;padding:11px 12px;font-size:16px;line-height:1.5;resize:vertical}.cz-spec div{display:flex;gap:8px}
+/* proje */
+.cz-steps{display:flex;gap:8px;margin:0 0 18px;padding:0;list-style:none}.cz-steps li{flex:1;display:flex;align-items:center;gap:9px;padding-top:10px;border-top:3px solid #cbd7e3;color:var(--mut);font-size:13px;font-weight:600}.cz-steps i{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#dbe4ed;font-style:normal;font-size:12px}.cz-steps .cz-i{width:14px;height:14px;stroke-width:3}.cz-steps .on,.cz-steps .ok{border-color:var(--blue);color:var(--ink)}.cz-steps .on i,.cz-steps .ok i{background:var(--blue);color:#fff}
+.cz-places{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.cz-places button{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;border:1px solid var(--tb);border-radius:10px;background:#fff;font-size:15px;font-weight:600;text-align:left}@media(hover:hover){.cz-places button:hover{border-color:var(--blue);background:var(--tint)}}.cz-places .cz-i{width:15px;height:15px;color:var(--blue)}
+.cz-ph{display:flex;align-items:center;gap:16px}.cz-ph>div{flex:1}
+.cz-use{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.cz-use>span{margin-right:4px;font-size:13px;font-weight:600}.cz-use button{height:38px;padding:0 14px;border:1px solid #c5d2df;border-radius:8px;background:#fff;font-size:13px;font-weight:600}@media(hover:hover){.cz-use button:hover{background:var(--tint)}}.cz-use button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.cz-proj{display:grid;grid-template-columns:1fr 344px;gap:18px;align-items:start}.cz-zones{display:grid;gap:10px}
+.cz-zone{border:1px solid var(--ln);border-radius:12px;background:#fff;overflow:hidden}.cz-zone.has{border-color:#7fb9de}.cz-zone.open{border-color:var(--blue)}
+.cz-zh{width:100%;min-height:74px;display:flex;align-items:center;gap:13px;padding:10px 14px;border:0;background:none;text-align:left}@media(hover:hover){.cz-zh:hover{background:#f5fbfe}}.cz-zh:focus-visible{outline-offset:-3px}.cz-zh>span:not(.cz-pic){flex:1}.cz-zh b{display:block;font-size:15px;line-height:1.3}.cz-zh small{font-size:13px;color:var(--mut)}.cz-zh em{display:flex;align-items:center;gap:5px;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}.cz-zone.has em{color:#11663a;font-weight:600}.cz-zh em .cz-i{width:15px;height:15px}.cz-zh .ch{color:var(--blue)}.cz-zone.open .ch{transform:rotate(180deg)}
+.cz-zb{padding:12px 14px 14px;border-top:1px solid var(--ln);background:#f8fbfd}.cz-zf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.cz-row{display:grid;grid-template-columns:52px 1fr auto 116px;align-items:center;gap:12px;margin-bottom:8px;padding:9px;border:1px solid var(--ln);border-radius:10px;background:#fff}.cz-row.sel{border-color:var(--blue);background:var(--tint)}.cz-row b{display:block;line-height:1.3}.cz-row small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.4;color:var(--mut)}.cz-row a{font-size:12px;font-weight:600;color:var(--blue)}.cz-row strong{font-size:14px;color:#1d5fae;white-space:nowrap}
+.cz-step{height:40px;display:grid;grid-template-columns:36px 1fr 36px;overflow:hidden;border:1px solid #9fc6e2;border-radius:8px;background:#fff}.cz-step button{border:0;background:#eaf5fd;color:var(--blue);font-size:18px;font-weight:600;line-height:1}@media(hover:hover){.cz-step button:hover{background:#cfe7f8}}.cz-step input{width:100%;padding:0;border:0;text-align:center;font-size:15px;font-weight:600;-moz-appearance:textfield;appearance:textfield}.cz-step input::-webkit-inner-spin-button{display:none}
+.cz-sum{position:sticky;top:0;padding:16px;border:1px solid var(--tb);border-radius:12px;background:#fff}.cz-sum h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.cz-sum h3 span{font-size:12px;font-weight:400;color:var(--mut)}.cz-none{padding:20px 14px;border:1px dashed #b9cbdc;border-radius:10px;color:var(--mut);text-align:center;font-size:13px}
+.cz-items{max-height:306px;overflow:auto;display:grid;gap:12px;margin-bottom:12px}.cz-it{display:grid;grid-template-columns:52px 1fr 30px;gap:8px 11px;align-items:center;padding-bottom:12px;border-bottom:1px solid #e6ecf2}.cz-it b{display:block;line-height:1.3}.cz-it small{font-size:12px;color:var(--mut)}.cz-iq{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.cz-iq .cz-step{width:116px;height:36px}
+.cz-x{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--mut)!important}@media(hover:hover){.cz-x:hover{background:#fdeaea;color:#a32020!important}}.cz-x .cz-i{width:15px;height:15px}
+.cz-tot{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin-bottom:12px}.cz-tot>b{display:grid;font-size:22px;line-height:1.3;text-align:right;color:#0c4a80}.cz-tot>span i{display:block;font-style:normal;font-size:12px;color:var(--mut)}.cz-tot small{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.cz-share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cz-bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 24px;background:var(--deep);color:#fff}.cz-bar>span{flex:1}.cz-bar .p{border-color:#fff3}.cz-bar.project{display:none}
+.cz-toast{position:absolute;left:50%;bottom:112px;z-index:9;width:max-content;transform:translateX(-50%);max-width:90%;padding:11px 18px;border-radius:10px;background:#0a1a2f;color:#fff;font-weight:600;font-size:13px;box-shadow:0 10px 30px #0006;text-align:center}
+/* karşılaştır */
+.cz-body h2+p+.cz-sw{margin-top:16px}.cz-tw{margin-top:18px;overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:#fff}
+.cz-t{width:100%;min-width:calc(150px + var(--c)*200px);border-collapse:collapse;table-layout:fixed;font-size:14px}.cz-t th:first-child{width:180px}.cz-t th,.cz-t td{padding:11px 14px;border-bottom:1px solid #e6ecf2;border-left:1px solid #e6ecf2;text-align:left;vertical-align:top;white-space:pre-line;overflow-wrap:anywhere}.cz-t th:first-child{border-left:0}.cz-t tbody th{font-weight:600}.cz-t .d>*{background:var(--tint)}.cz-t td i{color:#6a788d}
+.cz-t thead th{position:relative;vertical-align:bottom;white-space:normal;font-weight:400}.cz-t thead .cz-pic{width:110px;height:110px;margin-bottom:8px}.cz-t thead b{display:block;margin:0 0 10px;font-size:17px;line-height:1.25}.cz-t thead small{color:var(--mut);font-size:12px}.cz-t thead .cz-btn{width:100%;margin-top:6px}.cz-t thead .cz-x{position:absolute;right:8px;top:8px}
+@media(max-width:1020px){.cz-items{max-height:none}.cz-proj{grid-template-columns:1fr}.cz-sum{position:static;scroll-margin-top:12px}.cz-bar.project{display:flex}.cz-find{grid-template-columns:210px 1fr}.cz-cards{grid-template-columns:1fr}.cz-fams{grid-template-columns:repeat(2,1fr)}#cz-res .cz-fams{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
-body .mc-panel{height:100dvh}
-body .mc-head{padding:12px;gap:10px}
-body .mc-head .mc-title small{display:none}
-body .mc-panel[data-view=home] .mc-body{padding:18px 14px}
-body .mc-panel .mc-body h2{font-size:21px}
-body .mc-mode{min-height:118px;padding:12px;gap:5px}
-body .mc-mode strong{font-size:13px}
-body .mc-mode svg{width:32px;height:32px;padding:6px}
-body .mc-examples button:nth-child(n+3){display:none}
-body .mc-grid{margin:9px 0}
-body .mc-form[data-form=quick]{padding:5px;gap:3px}
-body .mc-form[data-form=quick] .mc-submit{padding-inline:12px}
-body .mc-foot{font-size:10px}
-body .mc-foot span:first-child{display:none}
-body .mc-results-head{flex-wrap:wrap}
-body .mc-body .mc-form:not([data-form=quick]) .mc-submit{grid-column:1/-1}
-body .mc-nav{padding:7px;gap:2px}
-body .mc-card{padding:10px;gap:8px}
+ .cz-launch{bottom:88px;right:12px;font-size:12px;padding:0 12px}.cz-ov{padding:0}.cz-panel{height:100dvh;border-radius:0}.cz-head{padding:10px 14px;gap:11px}.cz-head img{width:80px}.cz-head>div{padding-left:11px;font-size:16px}.cz-head small{display:none}
+ .cz-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px}.cz-nav button{position:relative;height:52px;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;font-size:12px;line-height:1.1}.cz-nav span{white-space:nowrap}.cz-nav i{position:absolute;top:4px;right:6px}
+ .cz-body{padding:18px 14px}.cz-foot{padding:7px 14px;justify-content:center}.cz-foot span:first-child{display:none}.cz-ov h2{font-size:23px}
+ .cz-search{height:54px;padding-left:14px;gap:9px}.cz-search .cz-btn{min-width:62px;height:40px;padding:0 12px}.cz-ex{flex-wrap:nowrap;margin-inline:-14px;padding-inline:14px;overflow-x:auto;scrollbar-width:none}.cz-ex button{flex:none;min-height:40px}
+ .cz-line{display:grid}.cz-specb{height:42px;border-radius:8px}
+ .cz-tasks{grid-template-columns:1fr;gap:10px;margin-top:18px}.cz-task{grid-template-columns:46px 1fr 30px;grid-template-rows:auto;align-items:center;gap:12px;padding:14px}.cz-ti{width:46px;height:46px}.cz-task em{grid-column:auto;width:30px;height:30px;overflow:hidden;font-size:0;gap:0}
+ .cz-fams,.cz-fams.c3,#cz-res .cz-fams{grid-template-columns:1fr 1fr;gap:8px}.cz-fams button{gap:9px;padding:9px}.cz-fams b{font-size:13px}.cz-fams .cz-pic{width:44px;height:44px}
+ .cz-find{display:block;margin-top:12px}.cz-side{display:none;margin-bottom:12px}.cz-find.open .cz-side{display:block}.cz-fb,.cz-fd{display:inline-flex}.cz-find.open{display:flex;flex-direction:column-reverse}.cz-find.open>*{width:100%}.cz-find.open{flex-direction:column}
+ .cz-ov select,.cz-sf input[type=number]{height:44px;font-size:16px}.cz-chk{min-height:40px}
+ .cz-card{grid-template-columns:104px 1fr;padding:13px;gap:11px 12px}.cz-card .cz-pic{width:104px;height:104px}.cz-card h4{font-size:18px}.cz-acts>*{min-height:42px}
+ .cz-steps li{font-size:12px;gap:6px;line-height:1.2}.cz-places{grid-template-columns:1fr 1fr;gap:8px}.cz-places button{padding:8px 12px;font-size:14px;line-height:1.3}
+ .cz-ph{align-items:flex-start;flex-direction:column;gap:10px}.cz-use{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:3px 14px;scrollbar-width:none}.cz-use>span{display:none}.cz-use button{flex:none;height:42px}
+ .cz-zh{padding:10px;gap:10px}.cz-zh em{font-size:12px}.cz-zb{padding:10px}.cz-row{grid-template-columns:52px 1fr 116px;gap:8px 10px}.cz-row strong{grid-column:1/3;grid-row:2;align-self:center}.cz-row>div{grid-column:2/-1}.cz-row>.cz-btn,.cz-row>.cz-step{grid-column:3;grid-row:2}
+ .cz-bar{padding:9px 14px}.cz-bar>span{font-size:13px;line-height:1.35}.cz-bar>span b{display:block;font-size:15px}
+ .cz-t{min-width:calc(92px + var(--c)*130px);font-size:13px}.cz-t th:first-child{width:92px;position:sticky;left:0;z-index:1;background:#fff}.cz-t .d th:first-child{background:var(--tint)}.cz-t th,.cz-t td{padding:9px 10px}.cz-t thead .cz-pic{width:84px;height:84px}.cz-t thead b{font-size:15px}.cz-t thead .cz-chk{align-items:flex-start;font-size:12px;line-height:1.3}
 }
-body .mc-mode:after{content:"";width:7px;height:7px;border:solid #7190ad;border-width:2px 2px 0 0;transform:rotate(45deg);top:22px}
-body .mc-body .mc-results-head{padding-top:10px}
+@media(prefers-reduced-motion:reduce){.cz-ov *{transition:none!important;animation:none!important}}
+@media(max-width:380px){.cz-nav button{font-size:11px}}
+.cz-t thead .cz-chk{overflow-wrap:normal}.cz-side{padding-bottom:0}
+@media(max-width:760px){.cz-side{padding-bottom:16px}.cz-t thead th:first-child{padding-inline:7px}.cz-t thead .cz-chk{display:grid;gap:5px;font-size:12px}}
+`;document.head.append(st);
+const A=window.MikafonAdvisor,BASE=window.MC_BASE||'';
+const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n);
+const money=(n,c)=>n==null?'Fiyat sorunuz':nf(n)+' '+(c==='EUR'?'EUR':'USD');
+const N=A.norm,C=A.compact;
+const docs=A.unique(A.build(window.CATALOG));
+const byId=new Map(docs.map(d=>[d.id,d]));
+docs.forEach((d,n)=>{d.n=n;d.s0=N((d.p.sp||[])[0]||'');d.all=[d.p.m,d.p.b,d.p.c,d.spec,d.p.a].join(' ');
+ d.color=((String(d.p.a||'').match(/Renk:\s*([\s\S]*)/i)||[])[1]||'').toLocaleLowerCase('tr')});
 
-.mc-panel .mc-field:has(.mc-choices){position:relative}
-.mc-panel .mc-form[data-form=quick]{position:relative}
-.mc-panel .mc-form[data-form=quick] .mc-field{position:static}
-.mc-panel .mc-choices{position:absolute;z-index:8;top:calc(100% + 5px);left:0;right:0;max-height:min(300px,38dvh);overflow:auto;overscroll-behavior:contain;background:white;border:1px solid #c9dae9;border-radius:12px;box-shadow:0 10px 28px #0a294027;padding:4px}
-.mc-choices .mc-hint{font-size:12px;color:#52677e;padding:6px 10px}
-.mc-choices [role=option]{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:9px;align-items:center;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
-.mc-choices [role=option]:hover,.mc-choices [aria-selected=true]{background:#e8f5ff;color:#094f8a}
-.mc-choices img{height:42px;width:44px;object-fit:contain;background:white;border-radius:6px}
-.mc-choices small{display:block;color:#51657e;font-size:12px}
-@media(max-width:760px){.mc-panel .mc-field:has(.mc-choices) input{font-size:16px}.mc-panel .mc-choices{max-height:32dvh}}
-.mc-panel .mc-versus,.mc-panel .mc-product{background:white;border:1px solid #d7e3ee;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #17355608;margin:8px 0;overflow-wrap:anywhere}
-.mc-versus .mc-table{table-layout:fixed;border:0;font-size:13px;color:#183453}
-.mc-versus .mc-table :is(td,th){border:0;border-bottom:1px solid #e4ecf3;padding:13px 18px;vertical-align:middle;background:white;white-space:pre-line;min-width:0}
-.mc-versus .mc-table tr>:nth-child(3){border-left:1px solid #e4ecf3}
-.mc-versus .mc-table thead th{padding:22px 18px;vertical-align:top}
-.mc-versus .mc-table .mc-summary{background:linear-gradient(140deg,#102a49,#125680);color:white;width:24%;vertical-align:middle}
-.mc-summary small,.mc-cover small{font:600 11px Poppins,Arial;letter-spacing:1px;color:#476883}
-.mc-summary small{color:#8fe3ff}
-.mc-summary strong,.mc-cover strong{display:block;font-size:22px;letter-spacing:-.5px;line-height:1.3;margin:4px 0}
-.mc-summary label{display:flex;gap:7px;align-items:center;font-weight:500;cursor:pointer;margin-top:18px}
-.mc-summary input{accent-color:#079eda;width:18px;height:18px;margin:0}
-.mc-versus:has(input:checked) .mc-same{display:none}
-.mc-versus .mc-table .mc-diff>*{background:#eff8ff}
-.mc-versus .mc-table .mc-diff th{box-shadow:inset 4px 0 #1684cb;color:#075788}
-.mc-na{color:#65788d;font-size:12px}
-.mc-cover{display:flex;align-items:center;gap:16px;min-height:105px}
-.mc-cover img{width:35%;height:110px;object-fit:contain}
-.mc-cover b{color:#056cb0;font-size:18px;font-weight:600}
-.mc-tools{display:flex;gap:8px;padding-top:15px}
-.mc-tools :is(a,button){flex:1;border-radius:10px;font:600 12px Poppins,Arial;text-align:center;cursor:pointer;padding:10px 3px;text-decoration:none;border:1px solid #caddf0;background:#f5faff;color:#104e84}
-.mc-tools button{background:#115f9f;border-color:#115f9f;color:white}.mc-share button{background:#f5faff;border-color:#caddf0;color:#104e84}.mc-foy{padding-top:8px}.mc-share{padding:0 0 12px}
-.mc-tools button.done{background:#107356;border-color:#107356}
-.mc-tools :is(a,button):hover{filter:brightness(.93)}
-.mc-panel .mc-product{display:flex;flex-direction:column;padding:18px;gap:10px;margin:0}
-.mc-product .mc-caption{color:#496480;font-size:12px;border-bottom:1px solid #e3ebf4;padding-bottom:10px}
-.mc-product .mc-tools{margin-top:auto;padding-top:3px}
-.mc-product details,.mc-facts{font-size:13px;color:#354f66}
-.mc-product summary{cursor:pointer;font-weight:600;color:#105f9f}.mc-cards .mc-product{border:1px solid #e3dfd5;border-radius:12px;box-shadow:0 1px 2px rgba(10,26,47,.05),0 10px 30px rgba(10,26,47,.07);padding:16px 18px 14px;box-sizing:border-box}.mc-cards .mc-cover{align-items:flex-start;gap:12px}.mc-cards .mc-cover img{border-radius:8px}.mc-cards .mc-cover>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.mc-cards .mc-cover small{display:inline-flex;align-items:center;background:#1d5fae;color:#fff;font:700 11px/1.2 Poppins,Arial;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:4px 9px}.mc-cards .mc-cover strong{font:700 21px/1.15 Poppins,Arial;color:#0a1a2f}.mc-cards .mc-cover b{display:inline-flex;align-items:center;background:#19b4e6;color:#fff;font:800 19px/1 Poppins,Arial;border-radius:8px;padding:6px 12px}.mc-cards .mc-caption{color:#5b6a80;font-size:13px;border-bottom:1px solid #e3dfd5;padding-bottom:10px}.mc-cards .mc-facts{display:grid;gap:4px;font-size:14px;color:#26324a}.mc-cards .mc-facts span{display:flex;align-items:center;padding-left:0}.mc-cards .mc-facts span::before{content:'';flex:none;width:6px;height:6px;margin-right:10px;border-radius:50%;background:#19b4e6}.mc-cards .mc-tools :is(a,button){height:38px;box-sizing:border-box;border-radius:999px;font:600 12px/1 Poppins,Arial;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}.mc-cards .mc-tools button{background:#fff;border:1px solid #e3dfd5;color:#1d5fae}.mc-cards .mc-tools button:hover,.mc-cards .mc-tools a:hover{border-color:#19b4e6;color:#1d5fae}.mc-cards .mc-tools a{background:#fff;border:1px solid #e3dfd5;color:#1d5fae}.mc-cards .mc-cover{align-items:flex-start;gap:14px}.mc-cards .mc-cover img{width:150px;height:150px;flex:none;object-fit:contain;background:#fff;border:1px solid #e3dfd5;border-radius:8px;padding:8px;box-sizing:border-box}.mc-cards .mc-cover>div{min-width:0;flex:1}.mc-cards .mc-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mc-cards .mc-tools :is(a,button){width:100%}.mc-cards .mc-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.mc-cards .mc-type{display:inline-flex;align-items:center;min-height:26px;box-sizing:border-box;padding:0 9px;border:1px solid #1d5fae;border-radius:6px;background:#eef4fb;color:#0a1a2f;font:400 14px/1.2 Poppins,Arial}.mc-cards .mc-stock{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#faf9f6;border:1px dashed #cfd7e3;border-radius:10px;padding:6px 10px;font:400 14px Poppins,Arial;color:#0a1a2f;cursor:pointer}.mc-cards .mc-stock .k{font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#5b6a80}.mc-cards .mc-price{display:flex;align-items:stretch;height:38px;box-sizing:border-box;border:1px solid #19b4e6;border-radius:8px;overflow:hidden;background:#fff}.mc-cards .mc-price .amt{display:flex;align-items:center;padding:0 12px;font:800 19px/1 Poppins,Arial;background:#19b4e6;color:#fff}.mc-cards .mc-price .cur{display:flex;align-items:center;padding:0 12px;font:700 12px/1 Poppins,Arial;letter-spacing:.08em;color:#19b4e6}
-.mc-cards .mc-cover small,.mc-cards .mc-type{height:26px;box-sizing:border-box;display:inline-flex;align-items:center;line-height:1;padding:0 9px;margin:0}
-.mc-cards .mc-stock{height:26px;box-sizing:border-box;padding:0 10px;display:inline-flex;align-items:center}
-.mc-cards .mc-price{height:30px}
-.mc-cards .mc-price .amt{font-size:17px}
-.mc-cards .mc-price .cur{font-size:11px}
-.mc-cards .mc-tools:not(.mc-foy) a{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
-.mc-cards .mc-tools:not(.mc-foy) button{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
-.mc-cards .mc-foy a:first-child{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
-.mc-cards .mc-foy a:last-child{background:#f5fbfe;border-color:#c4e4f4;color:#2a5f8f}
-.mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock,.mc-cards .mc-price,.mc-cards .mc-tools :is(a,button){height:32px;box-sizing:border-box;border-radius:8px}
-.mc-cards .mc-cover small,.mc-cards .mc-type,.mc-cards .mc-stock{padding-top:0;padding-bottom:0}
-[data-form=project]{align-items:start}.mc-panel select{-webkit-appearance:none;appearance:none;height:46px;box-sizing:border-box;padding-right:44px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d5fae' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:15px 15px}
-.mc-purpose select{box-shadow:inset 0 0 0 1px #1d5fae;background-color:#f5fbfe;font-weight:600;-webkit-appearance:none;appearance:none;height:46px;box-sizing:border-box;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d5fae' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;background-size:16px 16px}.mc-purpose-note{display:block;margin-top:6px;color:#4a5d72;font-size:12px;line-height:1.4}
-.mc-facts{display:grid;gap:4px}
-.mc-cards details>div{font:400 14px/1.35 Poppins,Arial;color:#26324a;display:flex;align-items:center;padding:4px 0 0 0}.mc-cards details>div::before{content:'';flex:none;width:6px;height:6px;margin-right:10px;border-radius:50%;background:#19b4e6}
-.mc-panel .mc-results-head{margin:12px 0}
-@media(max-width:800px){
-.mc-versus .mc-table,.mc-versus .mc-table :is(thead,tbody){display:block;width:100%}
-.mc-versus .mc-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.mc-versus .mc-table tr>:first-child{grid-column:1/-1;width:100%;font-size:12px;padding:7px 10px}
-.mc-versus .mc-table :is(td,th),.mc-versus .mc-table thead th{padding:10px;font-size:12px}
-.mc-versus .mc-summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.mc-summary small{display:none}
-.mc-summary label{margin:0;font-size:11px}
-.mc-versus .mc-cover{display:block;text-align:center}
-.mc-versus .mc-cover img{display:block;width:100%;height:82px;margin-bottom:6px}
-.mc-versus .mc-tools{flex-direction:column;padding-top:8px;gap:4px}
-.mc-versus .mc-tools :is(a,button){font-size:11px;padding:8px 0}
-.mc-summary strong,.mc-cover strong,.mc-cover b{font-size:16px}
-.mc-versus .mc-table .mc-diff td{background:#fff}
+/* ---------- Ürün tipleri: her ürün en az bir aileye bağlıdır ---------- */
+const FAM=[['spk','Hoparlör',[4,5,6],'MD022'],['amp','Amfi, mikser ve işlemci',[2,3,8],'DC200'],['mic','Mikrofon',[9],'VCL-600'],['pa','Acil anons ve seslendirme',[1],'EVA C-V4'],['conf','Konferans ve simultane',[7],'MC9160-1'],['light','Işık ve sahne efekti',[10,11],'BEM 10R'],['cable','Kablo ve konnektör',[12],'PC-MIC-XMXF/20'],['stand','Stand ve montaj',[13],'']];
+const t=(d,k)=>A.types(d,k),g=(...n)=>d=>n.includes(d.g),s0=re=>d=>re.test(d.s0);
+const and=(a,b)=>d=>a(d)&&b(d);
+const isAmp=d=>[2,3].includes(d.g)&&d.type.includes('amplifikator')||d.g===1&&/amplifikator/.test(d.s0);
+/* [id, aile, ad, sorgudaki karşılığı, katalog ölçütü] — özelden genele sıralı */
+const KIND=[
+ ['membrane','spk','Yedek membran',/\bmembran\w*|\bdiyafram\w*/,d=>t(d,'membrane')],
+ ['cable','cable','Kablo',/\bkablo(?:su|lar|lari)?\b/,d=>d.g===12&&(/kablo/.test(d.type)||/kablo/.test(d.s0))&&d.type!=='konnektorler'],
+ ['stage','cable','Stage box',/\bstage ?box\w*|\bsahne kutusu\b/,d=>d.type==='stage boxlar'],
+ ['conn','cable','Konnektör',/\bkonnektor\w*|\bfis(?:i|ler)?\b/,d=>d.type==='konnektorler'],
+ ['micstand','stand','Mikrofon ayağı',/\bmikrofon (?:stand|ayag|ayak|sehpa)\w*/,d=>d.type==='mikrofon ayaklari'],
+ ['spkstand','stand','Hoparlör sehpası ve askısı',/\b(?:hoparlor|kabin|sutun) (?:stand|ayag|ayak|sehpa|aski)\w*/,d=>d.type==='sehpa'],
+ ['note','stand','Nota sehpası',/\bnota\b(?: sehpa\w*)?/,d=>d.type==='nota sehpasi'],
+ ['bracket','spk','Sütun braketi ve aksesuarı',/\bbraket\w*|\bmontaj aparat\w*|\baski aparat\w*/,d=>d.type==='slim array sutun aksesuari'],
+ ['stand','stand','Tüm stand ve ayaklar',/\bstand\w*|\bsehpa\w*|\bayak\w*|\bayagi\b/,g(13)],
+ ['simul','conf','Simultane çeviri',/\bsimultane\w*(?: (?:tercume|ceviri)\w*)?|\btercuman\w*|\bceviri sistem\w*/,d=>d.type==='simultane'],
+ ['pamic','pa','Anons mikrofonu',/\banons mikrofon\w*/,d=>d.g===1&&/mikrofon/.test(d.s0)&&!/uyari|dugme|algilama/.test(d.s0)],
+ ['lav','mic','Yaka mikrofonu',/\byaka\w*(?: mikrofon)?/,d=>d.g===9&&/\byaka\b/.test(d.txt)],
+ ['desk','mic','Masa, kürsü ve gooseneck mikrofon',/\b(?:masa|kursu|gooseneck|konferans|toplanti|gise|mihrap)\w*(?: tipi)? mikrofon\w*|\bgooseneck\b/,d=>[1,7,9].includes(d.g)&&/mikrofon/.test(d.txt)&&/\bkursu|gooseneck|\bmasa\b|\bmasa tipi|\bgise|konusmaci mikrofon/.test(d.s0+' '+N(d.spec))&&!/uyari/.test(d.s0)],
+ ['hand','mic','Kablosuz el mikrofonu',/\bel (?:tipi )?mikrofon\w*/,d=>d.g===9&&d.type==='kablosuz'&&/\bel\b/.test(d.s0)],
+ ['wireless','mic','Kablosuz mikrofon',/\bkablosuz(?: mikrofon\w*)?/,d=>d.g===9&&d.type.startsWith('kablosuz')],
+ ['inst','mic','Enstrüman mikrofonu',/\b(?:enstruman|davul|keman)\w*(?: mikrofon\w*)?/,d=>d.g===9&&/enstruman/.test(d.type)],
+ ['wired','mic','Kablolu mikrofon',/\bkablolu(?: mikrofon\w*)?|\bvokal mikrofon\w*/,d=>d.g===9&&d.type.startsWith('kablolu')],
+ ['mic','mic','Tüm mikrofonlar',/\bmikrofon\w*/,g(9)],
+ ['timer','pa','Zil ve zaman saati',/\b(?:(?:okul|ders) )?zil\w*(?: (?:saat|sistem)\w*)?|\bzaman saat\w*/,d=>d.g===1&&/\bzil/.test(N(d.spec))],
+ ['volume','pa','Ses kontrol ve kanal seçici',/\bses kontrol\w*|\bvolum\w*|\bkanal secici\b/,d=>d.g===1&&/ses kontrol|kanal secici/.test(d.s0)],
+ ['battery','pa','Akü',/\baku\w*/,d=>d.g===1&&/\baku/.test(d.s0)],
+ ['ip','pa','IP ses ve decoder',/\bdecoder\w*|\bip (?:ses|anons)\w*|\btcp ip\b/,d=>d.g===1&&/^tcp ip/.test(d.type)],
+ ['pa','pa','Tüm anons ürünleri',/\b(?:acil )?anons\w*|\btahliye\w*|\bacil durum\w*/,g(1)],
+ ['conf','conf','Konferans sistemi',/\bkonferans\w*|\bdelege\w*|\bbaskan\b|\btoplanti sistem\w*/,and(g(7),d=>d.type!=='simultane')],
+ ['mixamp','amp','Mikser amfi',/\bmikser amplifikator\w*|\bmikserli amplifikator\w*|\bpower mikser\w*/,d=>d.type==='mikser amplifikator'],
+ ['power','amp','Power amfi',/\b(?:power|guc) amplifikator\w*/,d=>d.g===3||d.g===1&&/power amplifikator|serisi amplifikator/.test(d.s0)],
+ ['amp','amp','Tüm amfiler',/\bamplifikator\w*/,isAmp],
+ ['dmixer','amp','Dijital mikser',/\bdijital mikser\w*/,d=>d.type==='dijital mikser'],
+ ['amixer','amp','Analog mikser',/\banalog mikser\w*/,d=>d.type==='analog mikser'],
+ ['mixer','amp','Tüm mikserler',/\bmikser\w*/,d=>d.g===2&&!d.type.includes('amplifikator')||d.g===1&&/mikser/.test(d.s0)],
+ ['dsp','amp','Ses işlemcisi',/\bdsp\b(?: \w*islemci\w*| prosesor\w*)?|\bprosesor\w*|\bislemci\w*|\bmatriks\b|\bfeedback\b/,d=>d.g===8&&/dsp|matriks/.test(d.type)],
+ ['media','amp','Müzik kaynağı',/\bmedya oynatici\w*|\bradyo\w*|\bmuzik (?:calar|kaynag)\w*/,d=>d.g===8&&d.type==='medya oynatici'],
+ ['ceiling','spk','Tavan hoparlörü',/\btavan(?: tipi)?(?: hoparlor)?/,d=>t(d,'ceiling')],
+ ['wall','spk','Duvar hoparlörü',/\bduvar(?: tipi)?(?: hoparlor)?/,d=>t(d,'wall')],
+ ['column','spk','Sütun hoparlör',/\bsutun(?: hoparlor)?|\bslim array\b/,d=>t(d,'column')],
+ ['bell','spk','Horn kasası ve borusu',/\bhorn kasa\w*|\bhoparlor boru\w*|\bhuni\w*|\bboru\b/,d=>t(d,'bell')],
+ ['horn','spk','Borulu (horn) hoparlör',/\bhorn\w*(?: hoparlor)?|\bborulu(?: hoparlor)?/,d=>t(d,'horn')],
+ ['driver','spk','Driver ünitesi',/\bdriver\w*(?: unite\w*)?/,d=>t(d,'driver')],
+ ['marine','spk','Neme dayanıklı hoparlör',/\b(?:marin|havuz|hamam|spa|tekne|nemli alan)\w*(?: hoparlor)?/,d=>d.g===5&&/\bneme\b|\bnemli\b/.test(d.s0)],
+ ['array','spk','Line array',/\bline ?array(?: hoparlor)?/,d=>d.g===4&&d.type.startsWith('line array')],
+ ['sub','spk','Subwoofer',/\bsub ?woofer\w*|\bsub ?bas\w*|\bsub\b|\bbas hoparlor/,d=>d.g===4&&d.type.startsWith('subwoofer')],
+ ['monitor','spk','Sahne ve stüdyo monitörü',/\bmonitor\w*(?: hoparlor)?|\bstudyo hoparlor\w*/,d=>d.g===4&&/monitor|studyo/.test(d.type)],
+ ['cabinet','spk','Kabin hoparlör',/\bkabin\b(?: hoparlor)?/,d=>d.g===4&&(d.type.includes('kabin')||d.type==='2 yollu hoparlor')],
+ ['raw','spk','Çıplak hoparlör ve tiz',/\bciplak(?: hoparlor)?|\btweeter\w*|\btiz\b/,d=>d.g===6&&/ciplak/.test(d.type)],
+ ['speaker','spk','Tüm hoparlörler',/\bhoparlor\w*/,d=>t(d,'speaker')&&d.type!=='gitar hoparloru'||d.type==='projektor hoparlor'],
+ ['moving','light','Moving head',/\bmoving(?: head)?\w*|\brobot isik\w*/,d=>/moving head/.test(d.type)],
+ ['theatre','light','Tiyatro spotu',/\btiyatro\w*(?: spot\w*)?|\bfresnel\b|\bprofil spot\w*/,d=>d.type==='tiyatro spot'],
+ ['efx','light','Par, strobe ve retro efekt',/\b(?:led )?par\b|\bstrobe\w*|\bretro\b(?: efekt\w*)?|\bblinder\w*/,d=>d.g===10&&/par|efekt|strobe/.test(d.type)],
+ ['dmx','light','DMX kontrol',/\bdmx\b(?: \w*kontrol\w*)?/,d=>d.type==='dmx kontrol'],
+ ['clamp','light','Kelepçe ve güvenlik halatı',/\bkelepce\w*|\btruss\b|\bguvenlik halat\w*/,d=>/kelepce|halat/.test(d.type)],
+ ['fluid','light','Sis, köpük ve kar likiti',/\b(?:sis|duman|kopuk|kar|hazer)\b|\blikit\w*/,g(11)],
+ ['light','light','Tüm ışık ürünleri',/\bisi[kg]\w*|\bspot\w*|\baydinlatma\w*/,g(10)]
+].map(([id,fam,label,re,test])=>({id,fam,label,re,test}));
+const K=Object.fromEntries(KIND.map(k=>[k.id,k]));KIND.forEach(k=>k.count=docs.filter(k.test).length);
+const FAMK=id=>{const f=FAM.find(x=>x[0]===id);return{id:'fam:'+id,label:f[1],test:g(...f[2]),fam:id}};
+const kindOf=id=>!id?null:id.startsWith('fam:')?FAMK(id.slice(4)):K[id];
+const FEAT={v100:['100V hatlı',d=>d.v100,/\b100v\b/],en54:['EN54',d=>/\ben54/.test(d.txt),/\ben54(?: 24| 16| 4)?\b/],outdoor:['Dış mekân / IP korumalı',d=>/\bIP\s*X?\s*\d\d|su geçirmez|neme dayan|nemli alan|açık alan hoparl/i.test(d.all),/\bdis (?:mekan|ortam|cephe)\w*|\bbahce\w*|\bacik alan\w*|\bsu gecirmez\w*|\boutdoor\b|\bavlu\w*/],
+ active:['Aktif',d=>/\baktif\b/.test(d.txt),/\baktif\b/],passive:['Pasif',d=>/\bpasif\b/.test(d.txt),/\bpasif\b/],bt:['Bluetooth',d=>/bluetooth|\bbt\b/.test(d.txt)&&!/opsiyonel bluetooth/.test(d.txt),/\bbluetooth\w*|\bbt\b/]};
+const COLORS=['Siyah','Beyaz','Gri'];
+const brands=[...new Set(docs.map(d=>d.p.b))].sort((a,b)=>a.localeCompare(b,'tr'));
+const STOP=new Set('ve veya ile icin bir bana lazim gerekli oner onerir misin goster bul ariyorum istiyorum istiyoruz olan olsun urun urunu urunler urunleri model modeli modeller hangi hangisi ne nedir var mi mu en az cok fazla adet tane tipi tip tur turu sistem sistemi sistemleri set seti fiyat fiyati fiyatli uygun iyi kaliteli profesyonel sertifikali sertifikasi hatli guc gucu gucunde renk renkli marka markali unite unitesi kadar alti altinda ses olmalidir olacaktir ozellikli da de seri serisi renkte'.split(' '));
+
+const blank=()=>({q:'',kind:'',brand:'',color:'',max:null,cur:'USD',sort:'',w:null,wmin:false,ohm:null,inch:null,ip:null,ch:null,len:null,feat:[],words:[]});
+/* Serbest metni ölçütlere çevirir. spec=true: şartname metni; tanınmayan kelimeler filtre olmaz. */
+function parse(raw,spec){
+ const F=blank();F.q=raw;let s=String(raw),m;
+ m=s.match(/([\d.,]*\d)\s*(USD|EURO|EUR|\$|€|dolar|avro)/i);
+ if(m){F.max=A.price(m[1]);F.cur=/^(usd|\$|dolar)$/i.test(m[2])?'USD':'EUR';s=s.replace(m[0],' ')}
+ m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:"|”|''|inç|inch|inc)(?![a-zçğıöşü])/i);
+ if(m){F.inch=m[1].replace(',','.');s=s.replace(m[0],' ')}
+ m=s.match(/\bIP\s*-?X?\s*(\d\d)\b/i);if(m){F.ip=m[1];s=s.replace(m[0],' ')}
+ let n=' '+N(s).replace(/\banfi\w*|\bampli\b|\bamfisi\b/g,'amplifikator').replace(/\bhoparlor\w+/g,'hoparlor').replace(/\bmikrafon\w*/g,'mikrofon').replace(/\bmikrofon(?:lar|lari|u)\b/g,'mikrofon')+' ';
+ const take=re=>{const x=n.match(re);if(!x)return null;n=n.replace(x[0],' ');return x};
+ if(take(/\b(?:en )?(?:ucuz|ekonomik|hesapli)\w*/))F.sort='price';
+ for(const k in FEAT)if(take(FEAT[k][2]))F.feat.push(k);
+ m=take(/\b(en az|minimum|min|asgari)? ?(\d+(?:\.\d+)?)w\b/);if(m){F.w=+m[2];F.wmin=!!m[1]}
+ m=take(/\b(\d+(?:\.\d+)?)ohm\b/);if(m)F.ohm=m[1];
+ m=take(/\b(\d+) kanal\w*/);if(m)F.ch=+m[1];
+ m=take(/\b(siyah|beyaz|gri)\w*/);if(m)F.color=m[1][0].toUpperCase()+m[1].slice(1);
+ for(const b of brands.slice().sort((a,b)=>b.length-a.length)){const x=' '+N(b)+' ';if(N(b)&&n.includes(x)){F.brand=b;n=n.replace(x,' ');break}}
+ for(const k of KIND){const x=n.match(k.re);if(x){F.kind=k.id;n=n.replace(x[0],k.id==='pa'||k.id==='conf'?' ':' ');break}}
+ if(F.kind==='cable'){m=take(/\b(\d+(?:\.\d+)?) ?m(?:etre\w*)?\b/);if(m)F.len=m[1]}
+ const orig=w=>String(raw).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||w;F.names={};
+ F.rest=n.trim().split(/\s+/).filter(w=>w&&!STOP.has(w)&&w.length>1);
+ F.rest.forEach(w=>F.names[w]=orig(w));if(!spec)F.words=F.rest;
+ return F;
 }
-@media(min-width:761px){.mc-panel [data-form=project]{grid-template-columns:repeat(6,minmax(0,1fr))}.mc-panel [data-form=project] .mc-half{grid-column:span 2}.mc-panel [data-form=project] .mc-field:has(#mc-install){grid-column:span 2}.mc-panel [data-form=project] .mc-field:has(#mc-maker){grid-column:span 2}.mc-panel [data-form=project] .mc-field:has(#mc-imp){grid-column:span 2}.mc-panel [data-form=project] .mc-field:has(#mc-max){grid-column:span 3}.mc-panel [data-form=project] .mc-field:has(#mc-currency){grid-column:span 2}}
-@media(min-width:761px){
-.mc-panel [data-form=project]:has(#mc-imp:disabled) .mc-field:has(#mc-count){grid-column:span 2}
-.mc-panel [data-form=project]:has(#mc-imp:disabled) .mc-field:has(#mc-max){grid-column:span 4}
+const wordHit=(d,w)=>d.txt.split(' ').some(x=>x===w||w.length>=3&&x.startsWith(w))||w.length>=2&&d.model.includes(C(w));
+/* Etkin ölçütler: [anahtar, etiket, sınama, kaldır] */
+function criteria(F){
+ const L=[],k=kindOf(F.kind);
+ if(k)L.push(['kind',k.label,k.test,()=>F.kind='']);
+ if(F.brand)L.push(['brand',F.brand,d=>d.p.b===F.brand,()=>F.brand='']);
+ F.feat.forEach(x=>L.push([x,FEAT[x][0],FEAT[x][1],()=>F.feat=F.feat.filter(y=>y!==x)]));
+ if(F.w!=null)L.push(['w',F.wmin?'En az '+nf(F.w)+'W':nf(F.w)+'W',d=>{const a=d.v100&&d.tapWatts.length&&!isAmp(d)?[...d.tapWatts,...d.watts]:d.watts;return F.wmin?a.some(x=>x>=F.w):a.includes(F.w)},()=>{F.w=null;F.wmin=false}]);
+ if(F.ohm)L.push(['ohm',F.ohm+'Ω',d=>new RegExp('(^| )'+F.ohm.replace('.','\\.')+'ohm( |$)').test(d.txt),()=>F.ohm=null]);
+ if(F.inch)L.push(['inch',F.inch.replace('.',',')+'"',d=>new RegExp('(^|[^\\d.,])'+F.inch.replace('.','[.,]')+'\\s*(?:"|”|\'\')').test(d.spec),()=>F.inch=null]);
+ if(F.ip)L.push(['ip','IP'+F.ip,d=>new RegExp('\\bIP\\s*X?\\s*'+F.ip,'i').test(d.all),()=>F.ip=null]);
+ if(F.ch)L.push(['ch',F.ch+' kanal',d=>new RegExp('(^| )'+F.ch+' (?:kanal|x \\d+w|ch\\b)').test(d.txt),()=>F.ch=null]);
+ if(F.len)L.push(['len',F.len.replace('.',',')+' metre',d=>new RegExp('(^|[^\\d.,x×])'+F.len.replace('.','[.,]')+'\\s*m(?![a-zçğıöşü²])','i').test(d.spec),()=>F.len=null]);
+ if(F.color)L.push(['color',F.color,d=>d.color.includes(F.color.toLocaleLowerCase('tr')),()=>F.color='']);
+ if(F.max!=null)L.push(['max','En çok '+money(F.max,F.cur),d=>d.price!=null&&d.currency===F.cur&&d.price<=F.max,()=>F.max=null]);
+ F.words.forEach(w=>L.push(['word:'+w,(F.names||{})[w]||w,d=>wordHit(d,w),()=>F.words=F.words.filter(y=>y!==w)]));
+ return L;
 }
-.mc-panel .mk-zones:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mc-panel .mk-zones button,.mc-panel .mk-part{cursor:pointer;border:1px solid #cfdfed;background:#f5faff;color:#10365c;border-radius:12px;padding:12px;text-align:left;font:600 13px Poppins,Arial}
-.mc-panel .mk-zones button[aria-pressed=true]{background:#103e69;color:white;border-color:#103e69}
-.mk-zones small{display:block;font-size:11px;font-weight:400;margin-bottom:4px}
-.mk-zones b{margin-left:3px;color:#0864a1;background:#e2f4ff;border-radius:6px;padding:1px 5px}
-.mc-panel .mk-part{color:#07558c;padding:9px 12px}
-@media(max-width:760px){.mc-panel .mk-zones:not([hidden]){grid-template-columns:1fr 1fr}.mc-panel .mk-zones button{padding:9px;font-size:12px}}
-`;
-const icons={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',power:'<path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/>',accessory:'<path d="m9 7-3 3a4 4 0 0 0 6 6l3-3m0 4 3-3a4 4 0 0 0-6-6l-3 3"/>',compare:'<path d="M20 8H5M9 4L5 8l4 4"/><path d="M4 16h15M15 12l4 4-4 4"/>',spec:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 2 2 5-5M8 15h8"/>',project:'<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>'};
-const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.find)+'</svg>';
-const lineCalculatorEnabled=false;
-const modes=[['find','Ürün bul','Model, stok kodu, marka, teknik özellik ve fiyatla ara.'],['project','Proje oluştur','Hoparlör ve amfi maliyetini birlikte hesapla.'],['power','100V hat hesabı','Hoparlör yükünü hesapla, kapasitesi yeterli adayları gör.'],['accessory','Aksesuar bul','Modele göre seri ve montaj bilgilerini gör.'],['compare','Ürün karşılaştır','İki modelin özelliklerini yan yana incele.'],['spec','Şartname sorgula','Teknik kriterlere göre adayları incele.']].filter(([id])=>lineCalculatorEnabled||id!=='power');
-if(!lineCalculatorEnabled)modes.find(m=>m[0]==='project')[2]='Mekâna, ürün grubuna ve bütçeye göre seçenekleri incele.';
-function mount(){
-if(!A||!window.CATALOG||document.querySelector('.mc-launch'))return;
-const docs=A.build(window.CATALOG), byId=new Map(docs.map(d=>[d.id,d])), brands=[...new Set(docs.map(d=>d.p.b))].sort((a,b)=>a.localeCompare(b,'tr'));let current='home',shown=12,lastRows=[],previousFocus=null,bodyOverflow='',draft='',moreContext=null;
-const st=document.createElement('style');st.textContent=styles;document.head.append(st);
-const launch=document.createElement('button');launch.type='button';launch.className='mc-launch';launch.innerHTML="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Mika\"><defs><linearGradient id=\"mcMikaBlue\" x2=\"0.4\" y2=\"1\"><stop stop-color=\"#71efff\"/><stop offset=\"1\" stop-color=\"#159ef2\"/></linearGradient></defs><path d=\"M50 24V12\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><circle cx=\"50\" cy=\"9\" r=\"7\" fill=\"#ffd573\"/><rect x=\"3\" y=\"42\" width=\"94\" height=\"26\" rx=\"10\" fill=\"#36caff\"/><rect x=\"12\" y=\"22\" width=\"76\" height=\"66\" rx=\"25\" fill=\"url(#mcMikaBlue)\"/><rect x=\"19\" y=\"31\" width=\"62\" height=\"45\" rx=\"17\" fill=\"#09223e\"/><path d=\"M29 53Q36 41 43 53M57 53Q64 41 71 53\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M45 62Q50 68 55 62\" stroke=\"#36caff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></svg>"+' Çözüm Merkezi';document.body.append(launch);
-const ov=document.createElement('div');ov.className='mc-overlay';ov.innerHTML='<section class="mc-panel" role="dialog" aria-modal="true" aria-label="Mikafon Çözüm Merkezi"><header class="mc-head"><img src="img/logo_white.png" alt="Mikafon"><div class="mc-title">Çözüm Merkezi<small>Ürün seçimi ve proje araçları</small></div><button class="mc-close" aria-label="Kapat" type="button">×</button></header><nav class="mc-nav" aria-label="Çözüm araçları"></nav><main class="mc-body"></main><footer class="mc-foot"><span>'+docs.length+' ürün kaydı</span><span>Teknik seçimleri üretici belgeleriyle doğrulayın.</span></footer></section>';document.body.append(ov);
-const body=ov.querySelector('.mc-body'),nav=ov.querySelector('.mc-nav');
-const field=(name,label,control,cls='')=>'<div class="mc-field '+cls+'"><label for="mc-'+name+'">'+h(label)+'</label>'+control+'</div>';
-const input=(name,placeholder='',type='text',value='',attr='')=>'<input id="mc-'+name+'" name="'+name+'" type="'+type+'" placeholder="'+h(placeholder)+'" value="'+h(value)+'" '+attr+'>';
-const select=(name,values,sel='')=>'<select id="mc-'+name+'" name="'+name+'">'+values.map(([v,l])=>'<option value="'+h(v)+'" '+(String(v)===String(sel)?'selected':'')+'>'+h(l)+'</option>').join('')+'</select>';
-const category=[['','Tüm ürünler'],['driver','Driver ünitesi'],['horn','Borulu hoparlör'],['bell','Horn kasası / boru'],['membrane','Yedek membran'],['pulpit','Kürsü mikrofonu'],['mic','Mikrofon'],['ceiling','Tavan hoparlörü'],['wall','Duvar hoparlörü'],['column','Sütun hoparlörü'],['speaker','Hoparlör'],['amp','Amplifikatör'],['mixer','Mikser'],['light','Işık'],['cable','Kablo'],['connector','Konnektör'],['conference','Konferans'],['alert','Anons'],['accessory','Aksesuar']];
-const brandOptions=[['','Tüm markalar'],...brands.map(b=>[b,b])], currencies=[['USD','USD'],['EUR','EUR']];
-const examples=['100V 6W tavan hoparlörü','Kablosuz mikrofon','Toplantı salonu sistemi','Restoran tavan hoparlörü','EN54 acil anons'].filter(x=>lineCalculatorEnabled||A.intent(x).mode!=='power');
-function formGet(f,n){return f.elements[n]?.value||''}
-function result(){return body.querySelector('#mc-result')}
-function heading(k){const x=modes.find(m=>m[0]===k);return '<h2>'+h(x[1])+'</h2><p>'+h(x[2])+'</p>'}
-function setMode(k,values={}){ov.querySelector('.mc-panel').dataset.view=k;current=k;shown=12;lastRows=[];moreContext=null;nav.innerHTML=[['home','Ana ekran'],...modes.map(m=>[m[0],m[1]])].map(([id,title])=>'<button type="button" data-mode="'+id+'" class="'+(id===k?'active':'')+'">'+h(title)+'</button>').join('');body.scrollTop=0;nav.querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
-if(k==='home'){body.innerHTML='<h2>Ne yapmak istiyorsunuz?</h2><p>Bir araç seçin veya aradığınız ürünü yazın.</p><form class="mc-form" data-form="quick">'+field('quick','İhtiyacınız',input('quick','Örn. 6W tavan hoparlörü','search',draft),'mc-wide')+'<button class="mc-submit mc-wide">Başla</button></form><div class="mc-examples">'+examples.map(x=>'<button type="button" data-example="'+h(x)+'">'+h(x)+'</button>').join('')+'</div><div class="mc-grid">'+modes.map(([id,t,desc])=>'<button class="mc-mode" data-mode="'+id+'" type="button">'+icon(id)+'<strong>'+h(t)+'</strong><span>'+h(desc)+'</span></button>').join('')+'</div>';picker(body.querySelector('#mc-quick'));return}
-if(k==='find'||k==='spec'){body.innerHTML=heading(k)+'<form class="mc-form" data-form="'+k+'">'+field('query',k==='spec'?'Teknik gereksinimler':'Arama',k==='spec'?'<textarea id="mc-query" name="query" placeholder="Örn. 100V 6W EN54-24 tavan hoparlörü">'+h(values.query||'')+'</textarea>':input('query','Model, stok kodu veya ihtiyaç','search',values.query||''),'mc-wide')+field('category','Ürün tipi',select('category',category,values.category))+field('brand','Marka',select('brand',brandOptions,values.brand))+field('max','Azami ürün fiyatı',input('max','Sınırsız','number',values.max??'','min="0" step="0.01"'))+field('currency','Para birimi',select('currency',currencies,values.currency||'USD'))+field('group','Katalog grubu',select('group',[['','Tümü'],...window.CATALOG.groups.map(g=>[g.n,g.title])]),'mc-half')+field('sort','Sıralama',select('sort',[['match','Katalog sırası / uygunluk'],['price','En düşük fiyat']]),'mc-half')+'<button class="mc-submit mc-wide">Uygun ürünleri göster</button></form><div id="mc-result" aria-live="polite"></div>';picker(body.querySelector('#mc-query'));if(values.run)run(body.querySelector('form'));return}
-if(lineCalculatorEnabled&&k==='power'){body.innerHTML=heading(k)+'<form class="mc-form" data-form="power">'+field('count','Hoparlör adedi',input('count','20','number',values.count||'','min="1" step="1" required'))+field('tap','Hoparlör başına 100V tap gücü (W)',input('tap','6','number',values.tap||'','min="0.1" step="0.1" required'))+field('reserve','Ek kapasite (%)',input('reserve','20','number','20','min="0" max="100" required'))+field('max','Amfi için azami fiyat',input('max','Sınırsız','number','','min="0" step="0.01"'))+field('currency','Para birimi',select('currency',currencies))+'<button class="mc-submit mc-half">Hesapla ve adayları göster</button></form><div class="mc-info">Yalnızca 100V çıkışı ve tekil RMS güç değeri katalogda açıkça belirtilen amplifikatörler listelenir. Çok kanallı konfigürasyonlar, gerçek tap ayarı, kablo kayıpları ve acil anons uygunluğu ayrıca doğrulanmalıdır.</div><div id="mc-result" aria-live="polite"></div>';if(values.run)run(body.querySelector('form'));return}
-if(k==='project'){body.innerHTML=heading(k)+'<form class="mc-form" data-form="project">'+field('venue','Kullanım alanı',select('venue',[['restaurant','Restoran / kafe'],['shop','Mağaza'],['hotel','Otel'],['office','Ofis'],['school','Okul'],['stage','Sahne'],...places.slice(0,-6).map(([id,label])=>[id,label]),['other','Diğer']],values.venue),'mc-half')+field('area','Alan (m²)',input('area','200','number',values.area||'','min="1" step="1"'),'mc-half')+field('use','Sistem amacı',select('use',[['music','Fon müziği / genel seslendirme'],['speech','Konuşma / normal anons'],['meeting','Toplantı / konferans'],['live','Canlı sahne'],['emergency','Acil anons']],values.use)+'<small class="mc-purpose-note" id="mc-use-note">'+h(USE_NOTE[values.use||'music']||'')+'</small>','mc-half mc-purpose')+field('install','Hoparlör tipi',select('install',[['ceiling','Tavan'],['wall','Duvar'],['speaker','Diğer / kabin']]),'mc-half')+field('count','Planlanan hoparlör adedi',input('count','Henüz belli değil','number','','min="1" step="1"'))+(lineCalculatorEnabled?field('tap','100V tap gücü (W)',input('tap','Henüz belli değil','number','','min="0.1" step="0.1"')):'')+field('max',lineCalculatorEnabled?'Toplam ekipman bütçesi':'Hoparlör bütçesi',input('max','Sınırsız','number','','min="0" step="0.01"'))+field('currency','Para birimi',select('currency',currencies))+'<button class="mc-submit mc-wide">Proje ön değerlendirmesi</button></form><div id="mc-result" aria-live="polite"></div>';project(body.querySelector('form'),values);return}
-if(k==='accessory'||k==='compare'){
- const pair=k==='compare';
- const entry=(n,label,v,ph)=>field(n,label,input(n,ph,'text',v||'','autocomplete="off" spellcheck="false" required'),pair?'mc-half':'mc-wide');
- body.innerHTML=heading(k)+'<form class="mc-form" data-form="'+k+'">'+entry('a',pair?'Birinci ürün':'Ürün ara',values.a||values.model,'Model, stok kodu veya ürün tipi…')+(pair?entry('b','İkinci ürün',values.b,'Örn. OUT veya TAV'):'')+'<button class="mc-submit mc-wide">'+(pair?'Karşılaştır':'Aksesuarları göster')+'</button></form><div id="mc-result" aria-live="polite"></div>';
- body.querySelectorAll('input').forEach(picker);
- if(values.run)run(body.querySelector('form'))
+function modelHits(q){
+ const c=C(q);if(!c)return[];
+ const e=A.exact(docs,q);if(e.length)return e;
+ if(/^\d{4,}$/.test(c))return docs.filter(d=>d.codes.some(x=>x.startsWith(c)));
+ if(c.length<2)return[];
+ const st=docs.filter(d=>d.model.startsWith(c));
+ return st.length?st:/\d/.test(c)&&c.length>=3&&!/^\d+w$/.test(c)?docs.filter(d=>d.model.includes(c)):[];
 }
+function sortRows(rows,F){
+ const by={price:(a,b)=>a.currency.localeCompare(b.currency)*-1||(a.price??1e12)-(b.price??1e12),desc:(a,b)=>a.currency.localeCompare(b.currency)*-1||(b.price??-1)-(a.price??-1),name:(a,b)=>a.p.m.localeCompare(b.p.m,'tr',{numeric:true})}[F.sort];
+ if(!by&&['amp','power'].includes(F.kind)&&!F.wmin)return rows.slice().sort((a,b)=>Number(a.g===1)-Number(b.g===1));
+ return by?rows.slice().sort(by):F.wmin&&F.w!=null?rows.slice().sort((a,b)=>Math.min(...a.watts.filter(x=>x>=F.w))-Math.min(...b.watts.filter(x=>x>=F.w))):rows;
 }
-function specs(d){
- const map=new Map();
- function put(k,v){if(v)map.set(k,map.has(k)?map.get(k)+'\n'+v:v)}
- put('Ürün tipi',d.p.c);
- for(const line of d.p.sp||[]){
-  const t=line.trim();if(!t||A.norm(t)===A.norm(d.p.c))continue;
-  const label=t.match(/^([^:]{2,42}):\s*(.+)$/);
-  const driver=t.match(/^(\d+(?:[.,]\d+)?"(?:\s*&\s*\d+(?:[.,]\d+)?")*)\s*(.*)$/);
-  if(label)put(label[1],label[2]);
-  else if(driver&&/hoparlor/.test(d.type)){
-   put('Sürücü çapı',driver[1]);
-   const band=driver[2].match(/^([\d.,]+\s*k?Hz\s*[-–]\s*[\d.,]+\s*k?Hz)(?:,?\s*(.*))?$/i);
-   if(band){put('Frekans aralığı',band[1]);put('Ses seviyesi',band[2])}
-   else put('Diğer teknik bilgiler',driver[2]);
-  }else if(/\d\s*W\b/i.test(t)&&/\b100V\b/i.test(t))put('Güç ve hat',t);
-  else if(/gövde|ızgara/i.test(t))put('Gövde',t);
-  else put('Teknik bilgiler',t);
+/* Arama. Sonuç yoksa hangi ölçütün engellediğini bulur ve açıkça söyler. */
+function search(F){
+ let L=criteria(F),rows=docs.filter(d=>L.every(c=>c[2](d))),note='';
+ if(rows.length||!L.length)return{rows:sortRows(rows,F),L,note};
+ if(F.w!=null&&!F.wmin&&['amp','mixamp','power'].includes(F.kind)){
+  const G={...F,wmin:true},M=criteria(G),r=docs.filter(d=>M.every(c=>c[2](d)));
+  if(r.length)return{rows:sortRows(r,G),L,note:nf(F.w)+'W değerinde amfi yok. '+nf(F.w)+'W üzerindekiler, en yakından başlayarak gösteriliyor.'};
  }
- if(d.p.a)put(/^Renk:/i.test(d.p.a)?'Renk':'Ek bilgiler',d.p.a.replace(/^Renk:\s*/i,''));
- put('Stok kodu',String(d.p.s));
- return map;
+ const order=L.map((c,i)=>i).filter(i=>L[i][0]!=='kind').sort((a,b)=>Number(L[b][0].startsWith('word:'))-Number(L[a][0].startsWith('word:')));
+ const tryDrop=ix=>docs.filter(d=>L.every((c,i)=>ix.includes(i)||c[2](d)));
+ const say=ix=>'“'+ix.map(i=>L[i][1]).join('” ve “')+'” ölçütüne uyan ürün yok. '+(L.length>ix.length?'Bu ölçüt olmadan bulunanlar:':'');
+ if(L.length>1){
+  for(const i of order){const r=tryDrop([i]);if(r.length)return{rows:sortRows(r,F),L,note:say([i]),relaxed:[i]}}
+  const words=order.filter(i=>L[i][0].startsWith('word:'));
+  if(words.length>1&&words.length<L.length){const r=tryDrop(words);if(r.length)return{rows:sortRows(r,F),L,note:say(words),relaxed:words}}
+ }
+ return{rows:[],L,note:''};
 }
-const FOY_EXCEPT={'15950448':'15950448_esco-d4250ip.pdf','47310402':'47310402_mer-d-an-sp240.pdf','47310600':'47310600_m-stral-04.pdf','47326365':'47326365_sc-tr-bun.pdf'};
-function foyFile(d){
- const s=d.p.s;
- return FOY_EXCEPT[s]||(s+'_'+String(d.p.m).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf');
+function lookup(q){const m=modelHits(q);if(m.length)return{F:{...blank(),q},rows:m,L:[],model:true};const F=parse(q);return{F,...search(F)}}
+
+/* ---------- Mekânlar ---------- */
+const PLACES=[['mosque','Cami / mescit',/\b(?:cami|mescit|mescid|minare|ezan)\w*/],['restaurant','Restoran / kafe',/\b(?:restoran|restaurant|kafe|cafe)\w*/],['shop','Mağaza',/\bmagaza\w*/],['hotel','Otel',/\botel\w*/],['office','Ofis',/\bofis\w*/],['meeting','Toplantı / konferans salonu',/\b(?:toplanti|konferans) (?:salon|oda)\w*/],['school','Okul',/\bokul\w*/],['campus','Üniversite / kampüs',/\b(?:universite|kampus)\w*/],['hospital','Hastane',/\bhastane\w*/],['clinic','Klinik / sağlık merkezi',/\b(?:poliklinik|klinik|saglik merkezi)\w*/],['factory','Fabrika / atölye',/\b(?:fabrika|atolye)\w*/],['warehouse','Depo / lojistik',/\b(?:depo|lojistik)\w*/],['mall','AVM',/\b(?:avm|alisveris merkezi)\w*/],['gym','Spor salonu',/\b(?:spor salon|fitness)\w*/],['wedding','Düğün salonu',/\bdugun(?: salon)?\w*/],['stage','Sahne / konser',/\b(?:sahne|konser)\w*/],['residence','Konut sitesi',/\bkonut site\w*/],['other','Diğer',/$^/]];
+const USES=[['music','Fon müziği'],['speech','Konuşma ve anons'],['meeting','Toplantı ve konferans'],['live','Canlı sahne'],['emergency','Acil anons (EN54)']];
+const USE0=v=>v==='stage'||v==='wedding'?'live':v==='meeting'?'meeting':['mosque','hospital','school','clinic','factory','warehouse','campus','residence'].includes(v)?'speech':'music';
+const ROLE={ceiling:K.ceiling,wall:K.wall,column:K.column,horn:K.horn,driver:K.driver,bell:K.bell,membrane:K.membrane,cabinet:K.cabinet,sub:K.sub,array:K.array,monitor:{label:'Sahne monitörü',test:d=>d.type==='monitor hoparlor'},projector:{label:'Projektör hoparlör',test:d=>d.type==='projektor hoparlor'},pulpit:{label:'Kürsü ve masa mikrofonu',test:d=>d.g===9&&K.desk.test(d)},wireless:K.wireless,wiredmic:{label:'Kablolu mikrofon',test:d=>d.p.c==='Kablolu'},mic:K.mic,mixamp:K.mixamp,amp:{label:'Power amfi',test:d=>d.g===3},desk:{label:'Ses mikseri',test:d=>d.g===2&&!d.type.includes('amplifikator')},dsp:{label:'DSP işlemci',test:d=>d.type==='dsp prosesor'},matrix:{label:'Matriks işlemci',test:d=>d.g===8&&d.type.includes('matriks')},media:K.media,conference:{label:'Konferans sistemi',test:K.conf.test},pa:{label:'Anons ekipmanı',test:d=>d.g===1&&/genel acil anons|tcp ip/.test(d.type)&&!/\baku|amplifikator/.test(d.s0)},timer:K.timer,light:{label:'Sahne ışığı',test:d=>d.g===10&&/moving head|led par|tiyatro spot/.test(d.type)},
+ e_ctrl:{label:'Kontrol ünitesi',test:d=>d.g===1&&/en54/.test(d.txt)&&/kontrol modulu|bolge arttirici/.test(d.s0)},e_mic:{label:'Anons mikrofonu',test:d=>d.g===1&&/en54/.test(d.txt)&&/anons mikrofon/.test(d.s0)},e_amp:{label:'Amplifikatör',test:d=>d.g===1&&/en54/.test(d.txt)&&/amplifikator/.test(d.s0)},e_spk:{label:'Hoparlör',test:d=>[4,5].includes(d.g)&&/en54/.test(d.txt)&&t(d,'speaker')},e_bat:{label:'Akü ve şarj',test:d=>d.g===1&&/en54/.test(d.txt)&&/\baku|batarya/.test(d.s0)}};
+Object.values(ROLE).forEach(r=>r.rows=docs.filter(r.test));
+const ZONES={
+ mosque:{column:'Cami içi',pulpit:'Kürsü / mihrap',mixamp:'Ses merkezi',horn:'Minare / avlu',driver:'Minare (mevcut boru için)',membrane:'Yedek parça'},
+ hospital:{ceiling:'Bekleme salonu ve koridor',wall:'Poliklinik girişi',pulpit:'Danışma',mixamp:'Ses merkezi',pa:'Genel anons',matrix:'Katlar ve bölgeler'},
+ clinic:{ceiling:'Bekleme alanı',wall:'Hasta kabul',pulpit:'Danışma',mixamp:'Ses merkezi',media:'Fon müziği'},
+ factory:{horn:'Üretim alanı',wall:'Yemekhane',ceiling:'İdari ofis',pulpit:'Güvenlik noktası',mixamp:'Ses merkezi',timer:'Vardiya saatleri',pa:'Vardiya anonsu'},
+ warehouse:{horn:'Yükleme alanı',wall:'Sevkiyat ofisi',pulpit:'Kontrol masası',mixamp:'Ses merkezi',timer:'Mesai saatleri',pa:'Depo anonsu'},
+ school:{wall:'Derslik',ceiling:'Öğretmenler odası ve koridor',horn:'Okul bahçesi',timer:'Ders zili',pulpit:'Müdürlük anonsu',mixamp:'Ses merkezi',wireless:'Tören ve etkinlik',wiredmic:'Kürsü / sunum'},
+ campus:{column:'Amfi / derslik',pulpit:'Ders kürsüsü',conference:'Senato salonu',wireless:'Seminer',horn:'Kampüs meydanı',mixamp:'Ses merkezi',matrix:'Bina yönetimi'},
+ gym:{wall:'Antrenman alanı',cabinet:'Grup dersleri',sub:'Bas desteği',wireless:'Eğitmen',mixamp:'Ses merkezi',media:'Müzik yayını'},
+ meeting:{conference:'Katılımcı masaları',pulpit:'Konuşmacı kürsüsü',wireless:'Soru / cevap',column:'Salon önü',ceiling:'Oturma alanı',mixamp:'Ses merkezi',dsp:'Ses işleme'},
+ wedding:{cabinet:'Ana salon',sub:'Dans pisti',wireless:'Sunucu / vokal',monitor:'Orkestra',desk:'Ses masası',amp:'Güç katı',light:'Sahne aydınlatması'},
+ stage:{cabinet:'Ana ses',array:'Seyirci alanı',sub:'Alt frekanslar',monitor:'Sanatçı',wireless:'Vokal / sunucu',desk:'Ses masası',amp:'Güç katı',light:'Sahne aydınlatması'},
+ mall:{ceiling:'Mağaza geçişleri',column:'Atrium',wall:'Yemek katı',mixamp:'Ses merkezi',pa:'Genel anons',matrix:'Katlar ve bölgeler',media:'Fon müziği'},
+ residence:{wall:'Sosyal tesis',ceiling:'Bina girişi',horn:'Ortak açık alan',pulpit:'Güvenlik noktası',mixamp:'Yönetim ofisi',pa:'Site anonsu'},
+ office:{ceiling:'Açık ofis',conference:'Toplantı odası',wall:'Ortak alan',pulpit:'Resepsiyon',mixamp:'Ses merkezi',media:'Fon müziği'},
+ hotel:{ceiling:'Lobi ve koridorlar',wall:'Restoran',column:'Balo salonu',conference:'Toplantı salonu',mixamp:'Ses merkezi',media:'Fon müziği',pulpit:'Resepsiyon'},
+ restaurant:{ceiling:'Yemek alanı',wall:'Oturma bölümü / teras',mixamp:'Ses merkezi',media:'Fon müziği',cabinet:'Canlı müzik',wireless:'Vokal'},
+ shop:{ceiling:'Satış alanı',wall:'Teşhir bölümü',mixamp:'Ses merkezi',media:'Fon müziği',pulpit:'Kasa / danışma'},
+ other:{ceiling:'Tavan montajı',wall:'Duvar montajı',column:'Konuşma alanı',cabinet:'Salon',mic:'Konuşmacı',mixamp:'Ses merkezi',media:'Müzik yayını'},
+ emergency:{e_ctrl:'Merkez',e_mic:'Danışma / güvenlik',e_amp:'Güç katı',e_spk:'Bölgeler',e_bat:'Yedek besleme'}
+};
+const zones=()=>P.use==='emergency'?ZONES.emergency:P.use==='meeting'?ZONES.meeting:P.use==='live'&&!['wedding','stage'].includes(P.venue)?ZONES.stage:ZONES[P.venue]||ZONES.other;
+
+/* ---------- Durum ---------- */
+let view='home',F=blank(),specMode=false,shown=12,openZone='',zoneBrand='',zoneSort='',zoneAll=false,parts=null,onlyDiff=false,filtersOpen=false;
+let P={venue:'',use:'',items:[]},cmp=[];
+try{const s=JSON.parse(localStorage.getItem('mk-cozum')||'null');if(s){P={venue:s.v||'',use:s.u||'',items:(s.i||[]).map(x=>({d:docs.find(d=>String(d.p.s)===x[0]&&d.p.m===x[1]),q:x[2],zone:x[3]})).filter(x=>x.d)}}}catch{}
+const save=()=>{try{localStorage.setItem('mk-cozum',JSON.stringify({v:P.venue,u:P.use,i:P.items.map(x=>[String(x.d.p.s),x.d.p.m,x.q,x.zone])}))}catch{}};
+
+/* ---------- Parçalar ---------- */
+const I={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',project:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',compare:'<path d="M20 8H5m0 0 3.500-3.500M5 8l3.500 3.500M4 16h15m0 0-3.500-3.500M19 16l-3.500 3.500"/>',home:'<path d="M4 11 12 4l8 7v9h-5v-5H9v5H4z"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/>',check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',down:'<path d="m6 9.500 6 6 6-6"/>',go:'<path d="m9 5 7 7-7 7"/>',spec:'<path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h3"/>'};
+const ic=(k,c='')=>'<svg class="cz-i '+c+'" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
+function pic(d,c=''){
+ if(window.MC_SPRITE){const s=window.MC_SPRITE[String(d.p.img||'').split('?')[0]];return '<span class="cz-pic '+c+'">'+(s?'<span style="background-image:url('+s[0]+');background-position:'+s[1]+'% '+s[2]+'%"></span>':'')+'</span>'}
+ return '<span class="cz-pic '+c+'">'+(d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'')+'</span>';
 }
-function actions(d){
- const foy='datasheet-pdf/'+foyFile(d);
- return '<div class="mc-tools"><a href="grup-'+String(d.g).padStart(2,'0')+'.html?urun=p'+d.i+'#p'+d.i+'" target="_blank" rel="noopener">Ürüne git</a><button type="button" data-add="'+d.id+'">Listeme ekle</button></div><div class="mc-tools mc-foy"><a href="'+h(foy)+'" target="_blank" rel="noopener">Föyü aç</a><a href="'+h(foy)+'" download>Föyü indir</a></div>';
+const FOY={'15950448':'15950448_esco-d4250ip.pdf','47310402':'47310402_mer-d-an-sp240.pdf','47310600':'47310600_m-stral-04.pdf','47326365':'47326365_sc-tr-bun.pdf'};
+const foy=d=>BASE+'datasheet-pdf/'+(FOY[d.p.s]||d.p.s+'_'+String(d.p.m).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf');
+const page=d=>BASE+'grup-'+String(d.g).padStart(2,'0')+'.html?urun=p'+d.i+'#p'+d.i;
+const lines=d=>[...(d.p.sp||[]),d.p.a].filter(x=>x&&N(x)!==N(d.p.c));
+const partsOf=d=>A.accessories(docs.filter(x=>x===d||x.model!==d.model),d.p.m).rows;
+docs.forEach(d=>d.parts=(t(d,'driver')||N(d.p.b)==='zenith audio')?partsOf(d).length:0);
+function priceTag(d){return d.price==null?'<span class="cz-ask">Fiyat sorunuz</span>':'<span class="cz-price"><b>'+nf(d.price)+'</b><i>'+d.currency+'</i></span>'}
+function card(d){
+ const L=lines(d),on=cmp.includes(d);
+ return '<article class="cz-card">'+pic(d)+'<div class="cz-main"><div class="cz-tags"><b>'+h(d.p.b)+'</b><span>'+h(d.p.c)+'</span></div><h4>'+h(d.p.m)+'</h4><div class="cz-meta"><button type="button" class="cz-stock" data-act="stock" data-id="'+d.id+'" aria-label="Stok kodunu kopyala"><i>Stok kodu</i><span>'+h(d.p.s)+'</span></button>'+priceTag(d)+'</div></div>'+
+ '<ul class="cz-facts">'+L.slice(0,3).map(x=>'<li>'+h(x)+'</li>').join('')+'</ul>'+
+ '<div class="cz-more">'+(L.length>3?'<details><summary>Tüm özellikler</summary><ul class="cz-facts">'+L.slice(3).map(x=>'<li>'+h(x)+'</li>').join('')+'</ul></details>':'<span></span>')+'<label class="cz-chk"><input type="checkbox" data-act="cmp" data-id="'+d.id+'"'+(on?' checked':'')+'>Karşılaştır</label></div>'+
+ (d.parts?'<button type="button" class="cz-part" data-act="parts" data-id="'+d.id+'">'+(t(d,'driver')?'Yedek membranını gör':'Uyumlu braketleri gör')+' ('+d.parts+')'+ic('go')+'</button>':'')+
+ '<div class="cz-acts"><button type="button" data-act="add" data-id="'+d.id+'">Listeme ekle</button><a href="'+h(page(d))+'" target="_blank" rel="noopener">Ürüne git</a><a href="'+h(foy(d))+'" target="_blank" rel="noopener">Föyü aç</a><a href="'+h(foy(d))+'" download target="_blank" rel="noopener">Föyü indir</a></div></article>';
 }
-function shareBar(rows){
- const shown=rows.slice(0,20);
- const lines=shown.map(d=>d.p.c+' · '+d.p.m+' · '+d.p.s+(d.price!=null?' · '+money(d.price,d.currency):'')).join('\n')+(rows.length>shown.length?'\n… ve '+(rows.length-shown.length)+' ürün daha':'');
- const text='Mikafon ürün listesi\n'+lines;
- const enc=encodeURIComponent(text);
- return '<div class="mc-tools mc-share"><a href="https://wa.me/?text='+enc+'" target="_blank" rel="noopener">WhatsApp ile paylaş</a><a href="mailto:?subject='+encodeURIComponent('Mikafon ürün listesi')+'&body='+enc+'">E-posta gönder</a><button type="button" data-listcopy="'+enc+'">Listeyi kopyala</button><button type="button" data-pdf="1">PDF olarak kaydet</button><button type="button" data-pack="'+rows.map(d=>d.id).join(',')+'" data-count="1">Tümünü listeme ekle</button></div>';
-}
+function cards(rows){return '<div class="cz-cards">'+rows.slice(0,shown).map(card).join('')+'</div>'+(rows.length>shown?'<button type="button" class="cz-btn cz-wide" data-act="more">Daha fazla göster ('+(rows.length-shown)+' ürün daha)</button>':'')}
+const info=(x,c='')=>'<div class="cz-info '+c+'">'+ic('info')+'<div>'+x+'</div></div>';
+const opt=(v,l,s)=>'<option value="'+h(v)+'"'+(String(v)===String(s)?' selected':'')+'>'+h(l)+'</option>';
+const famTiles=()=>'<div class="cz-fams">'+FAM.map(([id,l,gs,m])=>{const rows=docs.filter(d=>gs.includes(d.g)),d=rows.find(d=>d.p.m===m&&d.p.img)||rows.find(d=>d.p.img);return '<button type="button" data-act="fam" data-id="'+id+'">'+pic(d,'s')+'<span><b>'+h(l)+'</b><small>'+rows.length+' ürün</small></span></button>'}).join('')+'</div>';
+
+/* ---------- Proje PDF'i (Listem PDF yöntemi) ---------- */
 function loadPdfLib(){return new Promise((res,rej)=>{if(window.PDFLib)return res();const sc=document.createElement('script');sc.src='vendor/pdf-lib.min.js';sc.onload=()=>res();sc.onerror=()=>rej(new Error('pdf-lib'));document.head.appendChild(sc)})}
 function loadMkFont(url,w){const f=new FontFace('MKPoppins','url('+url+')',{weight:w});return f.load().then(x=>{document.fonts.add(x);return x})}
 function loadMkImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('img'));im.src=src})}
 function mkBytes(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
-async function listPdf(rows,btn){
+async function listPdf(rows,btn,title){
  const label=btn?btn.textContent:'';const st=t=>{if(btn)btn.textContent=t};
  st('PDF hazırlanıyor…');
  try{
-  const items=rows.slice(0,200);
+  const items=rows.map(x=>x.d);
   await loadPdfLib();
   await Promise.all([loadMkFont('fonts/Poppins-Regular.ttf','400'),loadMkFont('fonts/Poppins-Bold.ttf','700')]);
   const lh=await loadMkImg('lh/antetli2x.jpg');
@@ -238,11 +360,11 @@ async function listPdf(rows,btn){
   const fit=(s,max)=>{s=String(s);if(ctx.measureText(s).width<=max)return s;while(s.length>1&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…'};
   const wrap=(s,max,n)=>{const w=String(s||'').split(/\s+/).filter(Boolean),L=[];let c='';w.forEach(x=>{const t=c?c+' '+x:x;if(ctx.measureText(t).width<=max||!c)c=t;else{L.push(c);c=x}});if(c)L.push(c);const k=L.slice(0,n);if(L.length>n){let last=k[n-1];while(last.includes(' ')&&ctx.measureText(last+'…').width>max)last=last.slice(0,last.lastIndexOf(' '));k[n-1]=last+'…'}return k};
   const rule=yy=>{ctx.fillStyle='#e1e5ec';ctx.fillRect(M,yy,RIGHT-M,2)};
-  const newPage=first=>{cv=document.createElement('canvas');cv.width=PW*S;cv.height=PH*S;ctx=cv.getContext('2d');ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.drawImage(lh,0,0,PW,PH);y=TOP_Y;if(first){setF('400',18,'#5b6a80');txt('Tarih: '+today+' · '+items.length+' ürün',RIGHT,y-26,'right');setF('700',16,'#5b6a80');txt('ÜRÜN',TX,y+16);txt('ADET',COL_Q,y+16,'center');txt('BİRİM FİYAT',COL_U,y+16,'center');txt('TUTAR',COL_T,y+16,'right');rule(y+24);y+=34}};
+  const newPage=first=>{cv=document.createElement('canvas');cv.width=PW*S;cv.height=PH*S;ctx=cv.getContext('2d');ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.drawImage(lh,0,0,PW,PH);y=TOP_Y;if(first){y+=30;setF('400',18,'#5b6a80');txt('Tarih: '+today+' · '+items.length+' ürün',RIGHT,y-26,'right');setF('700',22,'#0a1a2f');txt(title,M,y-26);setF('700',16,'#5b6a80');txt('ÜRÜN',TX,y+16);txt('ADET',COL_Q,y+16,'center');txt('BİRİM FİYAT',COL_U,y+16,'center');txt('TUTAR',COL_T,y+16,'right');rule(y+24);y+=34}};
   const finish=()=>{pages.push(cv.toDataURL('image/jpeg',0.92))};
   const ensure=h=>{if(y+h>BOT_Y){finish();newPage(false)}};
   newPage(true);
-  items.forEach(d=>{
+  rows.forEach(({d,q})=>{
    ensure(ROW_H);
    const cy=y+8+THUMB/2;
    ctx.fillStyle='#fff';ctx.fillRect(M,y+8,THUMB,THUMB);
@@ -251,321 +373,239 @@ async function listPdf(rows,btn){
    setF('700',22,'#0a1a2f');txt(fit(String(d.p.m),nameMax),TX,y+34);
    setF('700',14,'#1d5fae');txt(fit(String(d.p.b||''),nameMax),TX,y+56);
    setF('400',14,'#5b6a80');txt(fit((d.p.sp||[])[0]||'',nameMax),TX,y+76);
-   setF('400',22,'#0a1a2f');txt('1',COL_Q,cy+8,'center');
-   if(d.price!=null){setF('700',18,'#0a1a2f');txt(money(d.price,d.currency),COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt(money(d.price,d.currency),COL_T,cy+8,'right')}
+   setF('400',22,'#0a1a2f');txt(String(q),COL_Q,cy+8,'center');
+   if(d.price!=null){setF('700',18,'#0a1a2f');txt(money(d.price,d.currency),COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt(money(d.price*q,d.currency),COL_T,cy+8,'right')}
    else{setF('700',16,'#9a5a00');txt('Fiyat sorunuz',COL_U,cy+8,'center');setF('700',22,'#0a1a2f');txt('—',COL_T,cy+8,'right')}
    y+=ROW_H;rule(y-10);
   });
+  const tt=totalText(),tl=tt.p.length?tt.p:['Fiyat sorunuz'];ensure(40+tl.length*34+(tt.ask?28:0));y+=30;
+  tl.forEach((v,i)=>{setF('700',26,'#1d5fae');txt(v,COL_T,y,'right');if(!i){const w=ctx.measureText(v).width;setF('700',18,'#0a1a2f');txt('Toplam (KDV hariç)',COL_T-w-22,y,'right')}y+=34});
+  if(tt.ask){setF('400',16,'#9a5a00');txt(tt.ask+' ürünün fiyatı sorulacak, toplama dahil değil.',RIGHT,y,'right')}
   finish();
   const doc=await PL.PDFDocument.create();
   for(const u of pages){const img=await doc.embedJpg(mkBytes(u));const pg=doc.addPage([595.28,841.89]);pg.drawImage(img,{x:0,y:0,width:595.28,height:841.89})}
   const bytes=await doc.save();
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-  const a=document.createElement('a');a.href=url;a.download='Mikafon-Urun-Listesi.pdf';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='Mikafon-Proje-Listesi.pdf';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   st(label);
  }catch(err){console.error('pdf',err);st('PDF oluşturulamadı');setTimeout(()=>st(label),2500)}
 }
 
-function cover(d){
- return '<div class="mc-cover">'+(d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'')+'<div><small>'+h(d.p.b)+'</small><strong>'+h(d.p.m)+'</strong><b>'+h(money(d.price,d.currency))+'</b></div></div>';
+
+/* ---------- Ekranlar ---------- */
+const EX=['6W tavan hoparlörü','240W amfi','Dış mekân hoparlörü','Kablosuz yaka mikrofonu','Restoran müzik sistemi'];
+function searchForm(id,v,ph){return '<form class="cz-search" data-form="'+id+'" role="search">'+ic('find')+'<input id="cz-'+id+'" name="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Ürün ara" placeholder="'+h(ph)+'" value="'+h(v)+'"><button class="cz-btn p">Ara</button></form>'}
+function home(){
+ const task=(k,t,s,go)=>'<button type="button" class="cz-task" data-act="go" data-id="'+k+'"><span class="cz-ti">'+ic(k)+'</span><span><b>'+t+'</b><small>'+s+'</small></span><em>'+go+ic('go')+'</em></button>';
+ return '<div class="cz-hero"><h2>Ne arıyorsunuz?</h2><p>Ürünü, modeli, stok kodunu veya mekânı yazın.</p><div class="cz-sw">'+searchForm('home','','Örn. 6W tavan hoparlörü')+'<div class="cz-sug" hidden></div></div><div class="cz-ex">'+EX.map(x=>'<button type="button" data-act="ex" data-id="'+h(x)+'">'+h(x)+'</button>').join('')+'</div></div>'+
+ '<div class="cz-tasks">'+task('find','Ürün bul','Tip, marka, güç ve fiyata göre süzün.','Ürünlere bak')+task('project','Proje oluştur','Mekânı seçin, bölge bölge ürün ekleyin, toplamı görün.',P.items.length?'Projeye devam et ('+P.items.length+')':'Projeye başla')+task('compare','Ürün karşılaştır','En çok üç ürünü yan yana inceleyin.',cmp.length?'Karşılaştırmaya dön ('+cmp.length+')':'Karşılaştır')+'</div>'+
+ '<h3 class="cz-h3">Ürün ailesine göre bakın</h3>'+famTiles();
 }
-function comparison(a,b){
- const x=specs(a),y=specs(b);
- const keys=[...new Set([...x.keys(),...y.keys()])].sort((i,j)=>Number(x.get(i)===y.get(i))-Number(x.get(j)===y.get(j)));
- const delta=a.price!=null&&b.price!=null&&a.currency===b.currency?Math.abs(a.price-b.price):null;
- const summary=delta==null?'Fiyat karşılaştırması yapılamıyor':delta===0?'Fiyatlar eşit':h(money(delta,a.currency))+' fark';
- const hero=d=>'<th scope="col">'+cover(d)+actions(d)+'</th>';
- const val=v=>v?h(v):'<span class="mc-na">Belirtilmemiş</span>';
- return '<div class="mc-versus"><table class="mc-table"><thead><tr><th class="mc-summary"><small>FİYAT KARŞILAŞTIRMASI</small><strong>'+summary+'</strong><label><input type="checkbox"> Yalnızca farklar</label></th>'+hero(a)+hero(b)+'</tr></thead><tbody>'+
- keys.map(k=>'<tr class="'+(x.get(k)===y.get(k)?'mc-same':'mc-diff')+'"><th scope="row">'+h(k)+'</th><td>'+val(x.get(k))+'</td><td>'+val(y.get(k))+'</td></tr>').join('')+'</tbody></table></div>';
+function find(){
+ return '<div class="cz-sw">'+(specMode?'<form class="cz-spec" data-form="spec"><label for="cz-spec">Şartname maddesini yapıştırın</label><textarea id="cz-spec" name="q" rows="3" placeholder="Örn. Tavan hoparlörü 100V hatlı, 6W, EN54-24 sertifikalı ve beyaz renkte olmalıdır.">'+h(F.q)+'</textarea><div><button class="cz-btn p">Ölçütleri oku</button><button type="button" class="cz-btn" data-act="spec">Normal arama</button></div></form>':'<div class="cz-line">'+searchForm('find',F.q,'Model, stok kodu veya ihtiyaç')+'<button type="button" class="cz-btn cz-specb" data-act="spec">'+ic('spec')+'Şartname yapıştır</button></div>')+'</div><div class="cz-find'+(filtersOpen?' open':'')+'"><aside class="cz-side" id="cz-side"></aside><section id="cz-res" aria-live="polite"></section></div>';
 }
-function card(d,extra=''){
- const details=[...(d.p.sp||[]),d.p.a].filter(t=>t&&A.norm(t)!==A.norm(d.p.c));
- const m=money(d.price,d.currency),k=m.lastIndexOf(' ');const head='<div class="mc-cover">'+(d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'')+'<div><div class="mc-top"><small>'+h(d.p.b)+'</small><span class="mc-type">'+h(d.p.c)+'</span></div><strong>'+h(d.p.m)+'</strong>'+'<button class="mc-stock" type="button" data-stock="'+h(d.p.s)+'" aria-label="Stok kodunu kopyala"><span class="k">Stok kodu</span><span>'+h(d.p.s)+'</span></button>'+(d.price!=null?'<span class="mc-price"><span class="amt">'+h(money(d.price,d.currency).slice(0,money(d.price,d.currency).lastIndexOf(' ')))+'</span><span class="cur">'+h(money(d.price,d.currency).slice(money(d.price,d.currency).lastIndexOf(' ')+1))+'</span></span>':'<span class="stag">Fiyat sorunuz</span>')+'</div></div>';return '<article class="mc-product">'+head+extra+
- '<div class="mc-facts">'+details.slice(0,3).map(t=>'<span>'+h(t)+'</span>').join('')+'</div>'+
- (details.length>3?'<details><summary>Tüm özellikler</summary>'+details.slice(3).map(t=>'<div>'+h(t)+'</div>').join('')+'</details>':'')+(current!=='accessory'&&A.types(d,'driver')&&A.accessories(products,d.p.m).rows.length?'<button class="mk-part" type="button" data-part="'+h(d.p.m)+'">Membran adayını incele →</button>':'')+actions(d)+'</article>';
+function drawFind(keepSide){
+ const R=ov.querySelector('#cz-res');if(!R)return;
+ if(parts){const rows=partsOf(parts),x=A.accessories(docs.filter(y=>y===parts||y.model!==parts.model),parts.p.m);ov.querySelector('.cz-find').classList.add('solo');
+  R.innerHTML='<button type="button" class="cz-btn" data-act="back">'+ic('go','back')+'Sonuçlara dön</button><div class="cz-rh"><h3>'+h(parts.p.m)+' için '+(x.part?'yedek membran':'uyumlu braketler')+'</h3><span>'+rows.length+' ürün</span></div>'+info(h(x.series))+cards(rows);return}
+ ov.querySelector('.cz-find').classList.remove('solo');
+ const mh=F.model?modelHits(F.q):null,S=mh?{rows:sortRows(mh,F),L:[],note:''}:search(F),any=S.L.length||mh;
+ if(!keepSide)drawSide();
+ const chips=S.L.map((c,i)=>'<button type="button" class="cz-chip'+(S.relaxed&&S.relaxed.includes(i)?' off':'')+'" data-act="drop" data-id="'+i+'" aria-label="'+h(c[1])+' ölçütünü kaldır">'+h(c[1])+ic('x')+'</button>').join('');
+ const place=F.q&&!specMode?PLACES.find(p=>p[2].test(N(F.q))):null;
+ let b='';
+ if(any)b+='<div class="cz-rh"><h3>'+(mh?'“'+h(F.q)+'” ile eşleşen modeller':S.note?'En yakın ürünler':'Bulunan ürünler')+'</h3><span>'+S.rows.length+' ürün</span><button type="button" class="cz-btn cz-fb" data-act="filters" aria-expanded="'+filtersOpen+'">'+ic('filter')+'Filtrele</button></div>';
+ if(chips)b+='<div class="cz-chips"><span>Aranan:</span>'+chips+(S.L.length>1?'<button type="button" class="cz-link" data-act="clear">Tümünü temizle</button>':'')+'</div>';
+ if(specMode&&F.q)b+=info(S.L.length?'Metinden yalnızca yukarıdaki ölçütler okundu. Diğer maddeleri ve sertifika belgelerini ürün föyünden ayrıca doğrulayın.':'Bu metinde katalogla eşleşen bir ölçüt bulunamadı. Ürün tipini, gücü veya sertifikayı yazmayı deneyin.');
+ if(S.note)b+=info(h(S.note),'w');
+ if(place&&any)b+=info('Bu ürünleri '+h(place[1].toLocaleLowerCase('tr'))+' projesi için mi arıyorsunuz? <button type="button" class="cz-link" data-act="venue" data-id="'+place[0]+'">Proje oluştur</button>');
+ if(F.max!=null&&any)b+='<p class="cz-small">Fiyatı katalogda yazmayan ve '+(F.cur==='USD'?'EUR':'USD')+' fiyatlı ürünler bu bütçeye dahil edilmez.</p>';
+ if(!any)b+=(F.q&&!specMode?'':'<div class="cz-rh"><h3>Ürün ailesi seçin</h3></div>')+famTiles();
+ else if(S.rows.length)b+=cards(S.rows);
+ else b+='<div class="cz-empty"><b>Katalogda eşleşen ürün yok</b><p>Yazımı kontrol edin, yukarıdaki ölçütlerden birini kaldırın veya bir ürün ailesi seçin.</p></div>'+famTiles();
+ R.innerHTML=b;
+}
+function drawSide(){
+ const S=ov.querySelector('#cz-side');if(!S)return;
+ const L=F.model?[]:criteria(F),base=key=>docs.filter(d=>L.every(c=>c[0]===key||c[2](d)));
+ const kb=F.kind?kindOf(F.kind).fam:'';
+ const bb=base('brand'),cb=base('color');const cnt=(rows,f)=>rows.filter(f).length;
+ const cols=COLORS.map(c=>[c,cnt(cb,d=>d.color.includes(c.toLocaleLowerCase('tr')))]).filter(c=>c[1]||F.color===c[0]);
+ const feats=Object.entries(FEAT).map(([k,v])=>[k,v[0],F.feat.includes(k)?0:cnt(base(k),v[1])]).filter(x=>x[2]||F.feat.includes(x[0]));
+ S.innerHTML='<div class="cz-sf"><label for="cz-kind">Ürün tipi</label><select id="cz-kind" data-f="kind"><option value="">Tüm ürünler</option>'+FAM.map(([id,l,gs])=>'<optgroup label="'+h(l)+'">'+opt('fam:'+id,l+', tümü ('+docs.filter(d=>gs.includes(d.g)).length+')',F.kind)+KIND.filter(k=>k.fam===id&&k.count&&!/^Tüm (?:mikrofonlar|anons|ışık|stand)/.test(k.label)).map(k=>opt(k.id,k.label+' ('+k.count+')',F.kind)).join('')+'</optgroup>').join('')+'</select></div>'+
+ '<div class="cz-sf"><label for="cz-brand">Marka</label><select id="cz-brand" data-f="brand"><option value="">Tüm markalar</option>'+brands.map(b=>[b,cnt(bb,d=>d.p.b===b)]).filter(b=>b[1]||b[0]===F.brand).map(b=>opt(b[0],b[0]+' ('+b[1]+')',F.brand)).join('')+'</select></div>'+
+ '<div class="cz-sf"><label for="cz-max">En yüksek fiyat</label><div class="cz-two"><input id="cz-max" data-f="max" type="number" inputmode="decimal" min="0" placeholder="Sınırsız" value="'+(F.max??'')+'"><select data-f="cur" aria-label="Para birimi">'+opt('USD','USD',F.cur)+opt('EUR','EUR',F.cur)+'</select></div></div>'+
+ (feats.length?'<fieldset class="cz-sf"><legend>Özellik</legend>'+feats.map(x=>'<label class="cz-chk"><input type="checkbox" data-f="feat" value="'+x[0]+'"'+(F.feat.includes(x[0])?' checked':'')+'><span>'+h(x[1])+'</span>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</label>').join('')+'</fieldset>':'')+
+ (cols.length?'<fieldset class="cz-sf"><legend>Renk</legend><div class="cz-seg">'+cols.map(c=>'<button type="button" data-act="color" data-id="'+c[0]+'" aria-pressed="'+(F.color===c[0])+'">'+c[0]+'</button>').join('')+'</div></fieldset>':'')+
+ '<div class="cz-sf"><label for="cz-sort">Sıralama</label><select id="cz-sort" data-f="sort">'+opt('','Katalog sırası',F.sort)+opt('price','Önce en ucuz',F.sort)+opt('desc','Önce en pahalı',F.sort)+opt('name','Modele göre A-Z',F.sort)+'</select></div><button type="button" class="cz-btn p cz-wide cz-fd" data-act="fdone">Ürünleri göster</button>';
+}
+const vName=()=>PLACES.find(p=>p[0]===P.venue)?.[1]||'';
+function step(id,q){return '<span class="cz-step"><button type="button" data-act="dec" data-id="'+id+'" aria-label="Azalt">−</button><input type="number" inputmode="numeric" min="1" max="9999" value="'+q+'" data-f="qty" data-id="'+id+'" aria-label="Adet"><button type="button" data-act="inc" data-id="'+id+'" aria-label="Artır">+</button></span>'}
+function project(){
+ const st=P.venue?2:1;
+ const steps='<ol class="cz-steps"><li class="'+(st===1?'on':'ok')+'"><i>'+(st>1?ic('check'):'1')+'</i>Mekân</li><li class="'+(st===2?'on':'')+'"><i>2</i>Ürünler</li><li class="'+(P.items.length&&st===2?'on':'')+'"><i>3</i>Özet ve paylaşım</li></ol>';
+ if(st===1)return steps+'<h2>Proje nerede kurulacak?</h2><p>Mekânı seçin, o mekânda gereken bölümleri hazır getirelim.</p><div class="cz-places">'+PLACES.map(p=>'<button type="button" data-act="venue" data-id="'+p[0]+'">'+h(p[1])+ic('go')+'</button>').join('')+'</div>';
+ return steps+'<div class="cz-ph"><div><h2>'+h(vName())+' projesi</h2><p>Her bölüm için ürün seçin. Gerekmeyen bölümü boş bırakın.</p></div><button type="button" class="cz-btn" data-act="venue0">Mekânı değiştir</button></div><div class="cz-use" role="group" aria-label="Sistem amacı"><span>Sistem amacı</span>'+USES.map(u=>'<button type="button" data-act="use" data-id="'+u[0]+'" aria-pressed="'+(P.use===u[0])+'">'+h(u[1])+'</button>').join('')+'</div>'+
+ (P.use==='emergency'?info('Acil anons için otomatik sistem önerisi yapılmaz. Aşağıda, katalogda EN54 ibaresi bulunan ürünler listelenir. Birlikte uygunluk ve bina gereksinimleri için uzman proje onayı gerekir.','w'):'')+
+ '<div class="cz-proj"><section class="cz-zones">'+Object.entries(zones()).filter(z=>ROLE[z[0]].rows.length).map(zone).join('')+'</section><aside class="cz-sum" id="cz-sum">'+summary()+'</aside></div>';
+}
+function zone([k,label]){
+ const r=ROLE[k],its=P.items.filter(x=>x.zone===k),on=openZone===k;
+ let b='<div class="cz-zone'+(on?' open':'')+(its.length?' has':'')+'" data-zone="'+k+'"><button type="button" class="cz-zh" data-act="zone" data-id="'+k+'" aria-expanded="'+on+'">'+pic(its[0]?.d||r.rows.find(d=>d.p.img)||r.rows[0],'s')+'<span><b>'+h(label)+'</b><small>'+h(r.label)+'</small></span><em>'+(its.length?ic('check')+its.reduce((a,x)=>a+x.q,0)+' adet seçildi':r.rows.length+' seçenek')+'</em>'+ic('down','ch')+'</button>';
+ if(on){
+  const bs=[...new Set(r.rows.map(d=>d.p.b))].sort();let rows=r.rows.filter(d=>!zoneBrand||d.p.b===zoneBrand);rows=sortRows(rows,{sort:zoneSort});const lim=zoneAll?rows.length:6;
+  b+='<div class="cz-zb"><div class="cz-zf"><select data-f="zbrand" aria-label="Marka"><option value="">Tüm markalar</option>'+bs.map(x=>opt(x,x,zoneBrand)).join('')+'</select><select data-f="zsort" aria-label="Sıralama">'+opt('','Katalog sırası',zoneSort)+opt('price','Önce en ucuz',zoneSort)+'</select></div>'+rows.slice(0,lim).map(d=>{const it=its.find(x=>x.d===d);return '<div class="cz-row'+(it?' sel':'')+'">'+pic(d,'s')+'<div><b>'+h(d.p.m)+'</b><small>'+h(d.p.b)+' · '+h((d.p.sp||[]).slice(0,3).filter(x=>N(x)!==N(d.p.c)).join(', '))+'</small><a href="'+h(foy(d))+'" target="_blank" rel="noopener">Föyü aç</a></div><strong>'+h(money(d.price,d.currency))+'</strong>'+(it?step(k+'|'+d.id,it.q):'<button type="button" class="cz-btn" data-act="pick" data-id="'+k+'|'+d.id+'">Ekle</button>')+'</div>'}).join('')+(rows.length>lim?'<button type="button" class="cz-btn cz-wide" data-act="zall">Tümünü göster ('+rows.length+' ürün)</button>':'')+'</div>';
+ }
+ return b+'</div>';
+}
+const spkr=d=>[4,5].includes(d.g)&&!/aksesuar/.test(d.type)&&!t(d,'bell');
+function checks(){
+ const s=P.items.map(x=>x.d).filter(spkr),am=P.items.map(x=>x.d).filter(isAmp),out=[];
+ const pas=s.filter(d=>!/\baktif\b|sarjli/.test(d.txt));
+ if(pas.length&&!am.length)out.push('Pasif hoparlör seçtiniz ama amfi seçmediniz.');
+ if(am.length&&!s.length&&P.use!=='emergency')out.push('Amfi seçtiniz ama hoparlör seçmediniz.');
+ const line=pas.filter(d=>d.v100&&!/\bohm\b|\d+ohm\b/.test(d.txt));
+ if(line.length&&am.length&&!am.some(d=>d.v100))out.push(line[0].p.m+' 100V hatlı. Seçtiğiniz amfide katalogda 100V çıkışı yazmıyor.');
+ if(P.items.some(x=>t(x.d,'driver'))&&!P.items.some(x=>t(x.d,'bell')))out.push('Driver tek başına hoparlör değildir. Boru bağlantı ölçüsünü kontrol edin.');
+ if(P.use==='emergency'){const x=[...new Set(P.items.map(x=>x.d).filter(d=>!/en54/.test(d.txt)).map(d=>d.p.m))];if(x.length)out.push(x.join(', ')+': katalogda EN54 ibaresi yok.')}
+ return out;
+}
+function totals(){const T={USD:0,EUR:0};let ask=0;P.items.forEach(x=>{if(x.d.price==null)ask+=1;else T[x.d.currency]+=x.d.price*x.q});return{T,ask}}
+function totalText(){const{T,ask}=totals();const p=['USD','EUR'].filter(c=>T[c]>0).map(c=>money(T[c],c));return{p,ask}}
+function shareText(){const{p,ask}=totalText();return 'Mikafon proje listesi: '+vName()+'\n'+P.items.map(x=>x.q+' adet '+x.d.p.m+' ('+x.d.p.b+', '+x.d.p.s+'): '+(x.d.price==null?'Fiyat sorunuz':money(x.d.price*x.q,x.d.currency))).join('\n')+(p.length?'\nToplam: '+p.join(' + ')+' (KDV hariç)':'')+(ask?'\nFiyatı sorulacak ürün: '+ask:'')}
+function summary(){
+ if(!P.items.length)return '<h3>Proje özeti</h3><div class="cz-none">Henüz ürün eklemediniz. Bir bölüm açıp “Ekle” düğmesine basın.</div>';
+ const{p,ask}=totalText(),tx=encodeURIComponent(shareText()),Z=zones();
+ return '<h3>Proje özeti <span>'+P.items.length+' ürün, '+P.items.reduce((a,x)=>a+x.q,0)+' adet</span></h3><div class="cz-items">'+P.items.map(x=>{const id=x.zone+'|'+x.d.id;return '<div class="cz-it">'+pic(x.d,'s')+'<div><b>'+h(x.d.p.m)+'</b><small>'+h(Z[x.zone]||ROLE[x.zone]?.label||'')+'</small></div><button type="button" class="cz-x" data-act="rm" data-id="'+id+'" aria-label="'+h(x.d.p.m)+' ürününü çıkar">'+ic('x')+'</button><div class="cz-iq">'+step(id,x.q)+'<strong>'+(x.d.price==null?'Fiyat sorunuz':money(x.d.price*x.q,x.d.currency))+'</strong></div></div>'}).join('')+'</div>'+
+ '<div class="cz-tot"><span>Toplam<i>KDV hariç</i></span><b>'+(p.length?p.map(x=>'<span>'+x+'</span>').join(''):'Fiyat sorunuz')+'</b>'+(ask?'<small>'+ask+' ürünün fiyatı sorulacak, toplama dahil değil.</small>':'')+'</div>'+
+ checks().map(x=>info(h(x),'w')).join('')+
+ '<button type="button" class="cz-btn p cz-wide" data-act="pack">Tümünü listeme ekle</button><div class="cz-share"><a class="cz-btn" href="https://wa.me/?text='+tx+'" target="_blank" rel="noopener">WhatsApp</a><a class="cz-btn" href="mailto:?subject='+encodeURIComponent('Mikafon proje listesi')+'&body='+tx+'">E-posta</a><button type="button" class="cz-btn" data-act="copy">Kopyala</button><button type="button" class="cz-btn" data-act="pdf">PDF kaydet</button></div><button type="button" class="cz-link" data-act="reset">Projeyi sıfırla</button>';
+}
+/* Karşılaştırma satırları: katalog satırlarını başlıklarına ayırır, tanımadığını olduğu gibi bırakır */
+function specs(d){
+ const m=new Map(),put=(k,v)=>{if(v)m.set(k,m.has(k)?m.get(k)+'\n'+v:v)};
+ put('Fiyat',money(d.price,d.currency));put('Ürün tipi',d.p.c);
+ for(const l of d.p.sp||[]){const x=l.trim();if(!x||N(x)===N(d.p.c))continue;
+  const lab=x.match(/^([^:]{2,42}):\s*(.+)$/),dr=x.match(/^((?:\d+\s*x\s*)?\d+(?:[.,]\d+)?"(?:\s*&\s*(?:\d+\s*x\s*)?\d+(?:[.,]\d+)?")*)\s*(.*)$/);
+  if(lab){const k=lab[1].trim();put(/^(RMS )?gücü?$/i.test(k)||/^RMS/i.test(k)?'Güç ve hat':k,lab[2])}
+  else if(dr&&/hoparlor|subwoofer/.test(d.type)){put('Sürücü çapı',dr[1]);const b=dr[2].match(/^([\d.,]+\s*k?Hz\s*[-–]\s*[\d.,]+\s*k?Hz)\s*,?\s*(.*)$/i);if(b){put('Frekans aralığı',b[1]);put('Ses seviyesi',b[2])}else put('Diğer bilgiler',dr[2])}
+  else if(/\d\s*W\b/i.test(x)&&/V\b|Ω|RMS/i.test(x)||/^[\d.,/x\s]+W\b/i.test(x)||/100V/i.test(x))put('Güç ve hat',x);
+  else if(/gövde|ızgara/i.test(x))put('Gövde',x);else put('Diğer bilgiler',x)}
+ if(d.p.a)put(/^Renk:/i.test(d.p.a)?'Renk':'Ek bilgiler',d.p.a.replace(/^Renk:\s*/i,''));
+ put('Stok kodu',String(d.p.s));return m}
+function compare(){
+ const max=3,full=cmp.length>=max;
+ let b='<h2>Ürün karşılaştır</h2><p>'+(cmp.length<2?'İki veya üç ürün seçin. Ürün kartlarındaki “Karşılaştır” kutusu da buraya ekler.':'Farklı olan satırlar mavi zeminle işaretlidir.')+'</p>'+
+ (full?'':'<div class="cz-sw">'+searchForm('cmp','','Model, stok kodu veya ürün tipi yazın')+'<div class="cz-sug" hidden></div></div>');
+ if(cmp.length){
+  const M=cmp.map(specs),keys=[...new Set(M.flatMap(m=>[...m.keys()]))],diff=k=>cmp.length>1&&new Set(M.map(m=>m.get(k)||'')).size>1;
+  const ks=keys.filter(k=>k!=='Stok kodu').concat('Stok kodu').filter(k=>!onlyDiff||diff(k));
+  b+='<div class="cz-tw"><table class="cz-t" style="--c:'+cmp.length+'"><thead><tr><th>'+(cmp.length>1?'<label class="cz-chk"><input type="checkbox" data-act="diff"'+(onlyDiff?' checked':'')+'>Yalnızca farklar</label>':'')+'</th>'+cmp.map(d=>'<th scope="col"><button type="button" class="cz-x" data-act="uncmp" data-id="'+d.id+'" aria-label="'+h(d.p.m)+' ürününü çıkar">'+ic('x')+'</button>'+pic(d)+'<small>'+h(d.p.b)+'</small><b>'+h(d.p.m)+'</b><button type="button" class="cz-btn" data-act="add" data-id="'+d.id+'">Listeme ekle</button><a class="cz-btn" href="'+h(foy(d))+'" target="_blank" rel="noopener">Föyü aç</a></th>').join('')+'</tr></thead><tbody>'+ks.map(k=>'<tr'+(diff(k)?' class="d"':'')+'><th scope="row">'+h(k)+'</th>'+M.map(m=>'<td>'+(m.has(k)?h(m.get(k)):'<i>Belirtilmemiş</i>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }
+ if(!full){
+  const same=cmp.length?docs.filter(d=>!cmp.includes(d)&&d.g===cmp[0].g&&d.p.c===cmp[0].p.c).sort((a,b)=>Math.abs((a.price??1e9)-(cmp[0].price??0))-Math.abs((b.price??1e9)-(cmp[0].price??0))).slice(0,6):['TAV6T','PROJECT 6T','DC100','DC200','VCL-600','OUT-200T'].map(m=>docs.find(d=>d.p.m===m)).filter(Boolean);
+  if(same.length)b+='<h3 class="cz-h3">'+(cmp.length?'Aynı tipte, fiyatı yakın ürünler':'Örnek ürünlerle deneyin')+'</h3><div class="cz-fams c3">'+same.map(d=>'<button type="button" data-act="addcmp" data-id="'+d.id+'">'+pic(d,'s')+'<span><b>'+h(d.p.m)+'</b><small>'+h(d.p.c)+' · '+h(money(d.price,d.currency))+'</small></span></button>').join('')+'</div>';
+ }
+ return b;
 }
 
-function listHTML(rows,title='Uygun ürünler',extra=null){lastRows=rows;moreContext={title,extra};return '<div class="mc-results-head"><h3>'+h(title)+'</h3><span>'+rows.length+' sonuç</span></div>'+(rows.length?'<div class="mc-cards">'+rows.slice(0,shown).map(d=>card(d,extra?extra(d):'')).join('')+'</div>'+(rows.length>shown?'<button class="mc-secondary mc-more" data-more type="button">Daha fazla göster ('+(rows.length-shown)+')</button>':''):'<div class="mc-empty">Tüm kriterleri karşılayan ürün bulunamadı. Kriterlerden birini değiştirin; uygun olmayan ürünler otomatik olarak önerilmez.</div>')}
-const USE_NOTE={music:'Arka plan müziği; düşük seviye, genelde az hoparlör.',speech:'Günlük konuşma ve normal anonslar için.',meeting:'Toplantı ve konferans: katılımcı masaları, kürsü ve tavan hoparlörü.',live:'Sahne ve performans; daha yüksek güç gerekebilir.',emergency:'Acil anons: otomatik paket oluşturulmaz, EN54 adayları listelenir ve uzman onayı gerekir.'};
-const roles={
- driver:['Driver ünitesi','Minare / dış ses','Mevcut boru için bağlantı ölçüsü, empedans ve güç değerlerini kontrol edin. Driver tek başına komple hoparlör değildir.'],
- horn:['Borulu hoparlör','Minare / avlu','Komple horn modelleri. Dış mekân koruması ve yönlülük bilgilerini ürün belgesinden doğrulayın.'],
- bell:['Horn kasası / boru','Minare / parça','Bunlar ayrı parçalardır. Driver bağlantı ölçüsünü ve montaj tipini teyit edin.'],
- membrane:['Yedek membran','Bakım / onarım','Mevcut driver modelini ve empedansı kontrol edin. Driver kartındaki membran bağlantısı ile ilgili parçayı inceleyebilirsiniz.'],
- column:['Sütun hoparlör','İç mekân','Kapsama açısını ve konuşma anlaşılabilirliğini mekânın akustiğiyle birlikte değerlendirin.'],
- pulpit:['Kürsü mikrofonu','Kürsü / mihrap','Kürsü ve gooseneck mikrofonlar. Bağlantı ve besleme türünü kontrol edin.'],wiredmic:['Kablolu mikrofon','Öğretmen / sunum','Kablolu mikrofonlar. Kablo bağlantısı, ses girişi ve kullanım yerine göre uygunluğu kontrol edin.'],
- mixamp:['Mikser amfi','Ses sistemi','Giriş, çıkış ve bölge gereksinimlerini karşılaştırın. Otomatik güç eşleştirmesi yapılmaz.'],
- wall:['Duvar hoparlörü','İç mekân'],ceiling:['Tavan hoparlörü','İç mekân'],cabinet:['Kabin hoparlörü','Salon'],projector:['Projektör hoparlör','Geçiş alanları'],mic:['Mikrofon','Konuşma'],mixer:['Mikser','Ses sistemi'],amp:['Amplifikatör','Ses sistemi'],conference:['Konferans sistemi','Toplantı'],alert:['Anons sistemi','Genel anons']
+/* ---------- Panel ---------- */
+const mika='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="czM" x2=".4" y2="1"><stop stop-color="#71efff"/><stop offset="1" stop-color="#159ef2"/></linearGradient></defs><path d="M50 24V12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="9" r="7" fill="#ffd573"/><rect x="3" y="42" width="94" height="26" rx="10" fill="#36caff"/><rect x="12" y="22" width="76" height="66" rx="25" fill="url(#czM)"/><rect x="19" y="31" width="62" height="45" rx="17" fill="#09223e"/><path d="M29 53Q36 41 43 53M57 53Q64 41 71 53" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M45 62Q50 68 55 62" stroke="#36caff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const launch=document.createElement('button');launch.type='button';launch.className='cz-launch mc-launch';launch.innerHTML=mika+'Çözüm Merkezi';document.body.append(launch);
+const ov=document.createElement('div');ov.className='cz-ov';ov.innerHTML='<section class="cz-panel" role="dialog" aria-modal="true" aria-label="Mikafon Çözüm Merkezi"><header class="cz-head"><img src="'+(window.MC_LOGO||'img/logo_white.png')+'" alt="Mikafon"><div>Çözüm Merkezi<small>Ürün seçimi ve proje araçları</small></div><button type="button" class="cz-close" data-act="close" aria-label="Kapat">'+ic('x')+'</button></header><nav class="cz-nav" aria-label="Bölümler"></nav><main class="cz-body" tabindex="-1"></main><div class="cz-bar" hidden></div><footer class="cz-foot"><span>'+window.CATALOG.groups.reduce((a,x)=>a+x.items.length,0)+' ürün kaydı</span><span>Teknik seçimleri üretici belgeleriyle doğrulayın.</span></footer><div class="cz-toast" role="status" hidden></div></section>';document.body.append(ov);
+const $=s=>ov.querySelector(s),body=$('.cz-body');let prev=null,ovf='',tt;
+function toast(x){const e=$('.cz-toast');e.textContent=x;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+function chrome(){
+ $('.cz-nav').innerHTML=[['home','Ana ekran',0],['find','Ürün bul',0],['project','Proje oluştur',P.items.length],['compare','Karşılaştır',cmp.length]].map(x=>'<button type="button" data-act="go" data-id="'+x[0]+'"'+(x[0]===view?' aria-current="page"':'')+'>'+ic(x[0])+'<span>'+x[1]+'</span>'+(x[2]?'<i>'+x[2]+'</i>':'')+'</button>').join('');
+ const bar=$('.cz-bar');let b='';
+ if(view==='find'&&cmp.length)b='<span><b>'+cmp.length+' ürün</b> karşılaştırmada'+(cmp.length<2?', bir tane daha seçin':'')+'</span><button type="button" class="cz-btn" data-act="cmp0">Temizle</button><button type="button" class="cz-btn p" data-act="go" data-id="compare">Karşılaştır</button>';
+ else if(view==='project'&&P.venue&&P.items.length){const{p}=totalText();b='<span><b>'+(p.join(' + ')||'Fiyat sorunuz')+'</b> '+P.items.length+' ürün</span><button type="button" class="cz-btn p" data-act="tosum">Özeti gör</button>'}
+ bar.className='cz-bar '+view;bar.innerHTML=b;bar.hidden=!b;
+}
+function go(v,keep){view=v;if(!keep)shown=12;body.innerHTML={home,find,project,compare}[v]();if(v==='find')drawFind();chrome();{const u=$('.cz-use'),a=u&&u.querySelector('[aria-pressed=true]');if(a)u.scrollLeft=Math.max(0,a.offsetLeft-u.offsetLeft-60)}if(!keep)body.scrollTop=0;$('.cz-panel').dataset.view=v}
+function redraw(){const y=body.scrollTop;go(view,true);body.scrollTop=y}
+function route(q){
+ q=q.trim();if(!q)return go('find');parts=null;filtersOpen=false;specMode=false;
+ const c=q.replace(/\s*karşılaştır\w*\s*/i,'').split(/\s+(?:ile|vs\.?|ve)\s+/i);
+ if(/karşılaştır|\bvs\b/i.test(q)&&c.length>1){const d=c.map(x=>modelHits(x)[0]).filter(Boolean);if(d.length>1){cmp=[...new Set(d)].slice(0,3);return go('compare')}}
+ const mh=modelHits(q),n=N(q),place=PLACES.find(p=>p[2].test(n));
+ if(!mh.length&&place){const f=parse(q.replace(/.*/,x=>x));const rest=parse(n.replace(place[2],' '));
+  if(!rest.kind||rest.kind==='speaker'&&!rest.feat.length&&rest.w==null||/acil anons|tahliye/.test(n)||/sistem|seslendirme|muzik/.test(n)&&rest.kind!=='timer'){setVenue(place[0],/acil|tahliye/.test(n)?'emergency':/muzik/.test(n)?'music':'');return}
+  F={...rest,q};return go('find')}
+ const ac=q.match(/^(.+?)\s+(?:için\s+|icin\s+)?(?:braket|membran|aksesuar)\w*$/i);
+ if(ac&&!mh.length){const d=modelHits(ac[1]).find(x=>x.parts);if(d){parts=d;F={...blank(),q};return go('find')}}
+ F=mh.length?{...blank(),q,model:true}:parse(q);go('find');
+}
+function setVenue(v,u){P.venue=v;P.use=u||USE0(v);openZone=Object.keys(zones())[0];zoneBrand=zoneSort='';zoneAll=false;save();go('project')}
+function item(id){const[z,...r]=id.split('|');const d=byId.get(r.join('|'));return[z,d,P.items.find(x=>x.zone===z&&x.d===d)]}
+function setQty(id,q){const x=item(id)[2];if(!x)return;if(q<1)P.items=P.items.filter(y=>y!==x);else x.q=Math.min(9999,Math.floor(q));save();redraw()}
+function fav(d,q){if(!window.mkFavAdd)return false;try{window.mkFavAdd({k:d.p.s||d.p.m,g:d.g,i:d.i,...(q?{q}:{})});return true}catch{return false}}
+const copy=(x,ok)=>{try{navigator.clipboard.writeText(x).then(()=>toast(ok),()=>toast('Kopyalanamadı'))}catch{toast('Kopyalanamadı')}};
+function toggleCmp(d,on){if(on&&!cmp.includes(d)){if(cmp.length>=3){toast('En çok üç ürün karşılaştırılabilir');return false}cmp.push(d)}else if(!on)cmp=cmp.filter(x=>x!==d);return true}
+const ACT={
+ close,go:id=>{if(id==='find'&&view!=='find'){F=blank();parts=null;specMode=false}go(id)},ex:route,fam:id=>{F=blank();F.kind='fam:'+id;parts=null;specMode=false;go('find')},
+ stock:id=>copy(String(byId.get(id).p.s),'Stok kodu kopyalandı'),more:()=>{shown+=12;const y=body.scrollTop;drawFind(true);body.scrollTop=y},
+ parts:id=>{parts=byId.get(id);drawFind();body.scrollTop=0},back:()=>{parts=null;if(modelHits(F.q).length)F.model=true;else if(F.q&&!criteria(F).length)F={...blank()};drawFind()},
+ drop:id=>{criteria(F)[+id][3]();F.q='';const i=$('#cz-find');if(i)i.value='';shown=12;drawFind()},clear:()=>{F=blank();shown=12;go('find')},
+ filters:()=>{filtersOpen=!filtersOpen;$('.cz-find').classList.toggle('open',filtersOpen);$('.cz-fb')?.setAttribute('aria-expanded',filtersOpen)},spec:()=>{specMode=!specMode;F=blank();parts=null;go('find');$(specMode?'#cz-spec':'#cz-find')?.focus()},
+ fdone:()=>{ACT.filters();body.scrollTop=0},
+ color:id=>{touch();F.color=F.color===id?'':id;drawFind()},
+ venue:id=>setVenue(id),venue0:()=>{P.venue='';go('project')},use:id=>{P.use=id;openZone=Object.keys(zones())[0];zoneBrand=zoneSort='';zoneAll=false;save();redraw()},
+ zone:id=>{const was=openZone===id;openZone=was?'':id;zoneBrand=zoneSort='';zoneAll=false;redraw();if(!was){const e=$('[data-zone="'+id+'"]'),r=e.getBoundingClientRect(),b=body.getBoundingClientRect();if(r.top<b.top||r.top>b.bottom-240)body.scrollTop+=r.top-b.top-12}},zall:()=>{zoneAll=true;redraw()},
+ pick:id=>{const[z,d]=item(id);P.items.push({d,q:1,zone:z});save();redraw()},inc:id=>setQty(id,item(id)[2].q+1),dec:id=>setQty(id,item(id)[2].q-1),rm:id=>setQty(id,0),
+ tosum:()=>$('#cz-sum').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),
+ reset:()=>{const old=P.items;P.items=[];save();redraw();toast(old.length+' ürün projeden çıkarıldı')},
+ pack:()=>{const m=new Map();P.items.forEach(x=>m.set(x.d,(m.get(x.d)||0)+x.q));let old=[];try{old=JSON.parse(localStorage.getItem('mk-fav')||'[]').map(x=>String(x.k))}catch{}
+  const L=[...m],nw=L.filter(([d])=>!old.includes(String(d.p.s||d.p.m))),had=L.length-nw.length,ok=nw.map(([d,q])=>fav(d,q)).every(Boolean);
+  toast(!ok?'Listeye eklenemedi':(nw.length?nw.length+' ürün Listem’e eklendi':'')+(had?(nw.length?', ':'')+had+' ürün zaten listenizdeydi, adedi değişmedi':''))},copy:()=>copy(shareText(),'Proje listesi kopyalandı'),
+ pdf:()=>{listPdf(P.items.slice(),$('[data-act=pdf]'),vName()+' projesi')},
+ cmp0:()=>{cmp=[];redraw()},uncmp:id=>{toggleCmp(byId.get(id),false);redraw()},addcmp:id=>{toggleCmp(byId.get(id),true);go('compare')}
 };
-const projectGroups={
- media:['Medya oynatıcı',d=>d.g===8&&d.type==='medya oynatici'],
- matrix:['Matriks işlemci',d=>d.g===8&&d.type.includes('matriks')],
- dsp:['DSP işlemci',d=>d.g===8&&d.type==='dsp prosesor'],
- wireless:['Kablosuz mikrofon',d=>d.g===9&&d.type==='kablosuz'],wiredmic:['Kablolu mikrofon',d=>d.p.c==='Kablolu'&&d.g===9],
- sub:['Subwoofer',d=>d.g===4&&d.type.startsWith('subwoofer')],
- monitor:['Sahne monitörü',d=>d.g===4&&d.type==='monitor hoparlor'],
- array:['Line array',d=>d.g===4&&d.type.startsWith('line array')],
- timer:['Zaman saati',d=>d.g===1&&d.type.includes('zaman saati')],
- desk:['Ses mikseri',d=>d.g===2&&d.type.includes('mikser')&&!d.type.includes('amplifikator')],
- light:['Sahne ışığı',d=>d.g===10&&/moving head|led par|tiyatro spot/.test(d.type)],
- pa:['Anons ekipmanı',d=>d.g===1&&/genel acil anons|tcp ip/.test(d.type)]
-};
-for(const [key,[title]] of Object.entries(projectGroups))roles[key]=[title];
-const groupRows=Object.fromEntries(Object.keys(roles).map(k=>[k,A.unique(docs).filter(projectGroups[k]?.[1]||((d)=>A.types(d,k)))]));
-const profiles={
- mosque:{driver:'Minare / dış ses',horn:'Minare / avlu',bell:'Minare / parça',membrane:'Bakım / onarım',column:'İç mekân',pulpit:'Kürsü / mihrap',mixamp:'Ses sistemi',wall:'İç mekân'},
- hospital:{ceiling:'Bekleme salonu',projector:'Koridor',wall:'Poliklinik girişi',pulpit:'Danışma',pa:'Genel anons',matrix:'Katlar / bölgeler',mixamp:'Ses merkezi',conference:'Toplantı salonu'},
- clinic:{ceiling:'Bekleme alanı',wall:'Hasta kabul',pulpit:'Danışma',projector:'Geçiş alanı',mixamp:'Ses merkezi',media:'Fon müziği',matrix:'Bölge yönetimi',pa:'Hasta çağrı anonsu'},
- factory:{horn:'Üretim alanı',projector:'Geçiş yolları',wall:'Yemekhane',ceiling:'İdari ofis',pulpit:'Güvenlik noktası',pa:'Vardiya anonsu',timer:'Vardiya saatleri',matrix:'Üretim bölümleri'},
- warehouse:{projector:'Raf koridorları',horn:'Yükleme alanı',wall:'Sevkiyat ofisi',pulpit:'Kontrol masası',pa:'Depo anonsu',matrix:'Depo bölgeleri',mixamp:'Ses merkezi',timer:'Mesai saatleri'},
- school:{wall:'Derslik',ceiling:'Öğretmenler odası',projector:'Koridor',horn:'Okul bahçesi',timer:'Ders saatleri',pulpit:'Müdürlük',pa:'Okul anonsu',wireless:'Tören / etkinlik',wiredmic:'Öğretmen / sunum'},
- campus:{column:'Amfi / derslik',pulpit:'Ders kürsüsü',conference:'Senato salonu',wireless:'Seminer',projector:'Koridor',horn:'Kampüs meydanı',pa:'Kampüs anonsu',matrix:'Bina yönetimi'},
- gym:{wall:'Antrenman alanı',cabinet:'Grup dersleri',column:'Tribün',wireless:'Eğitmen',sub:'Bas desteği',desk:'Ses kontrolü',media:'Müzik yayını',ceiling:'Soyunma alanı'},
- meeting:{conference:'Katılımcı masaları',pulpit:'Konuşmacı kürsüsü',wireless:'Soru / cevap',column:'Salon önü',ceiling:'Oturma alanı',desk:'Ses kontrolü',dsp:'Ses işleme',amp:'Güç katı'},
- wedding:{cabinet:'Ana salon',sub:'Dans pisti',wireless:'Sunucu / vokal',monitor:'Orkestra',desk:'Ses masası',light:'Sahne aydınlatması',amp:'Güç katı',ceiling:'Fuaye'},
- stage:{cabinet:'Ana ses',array:'Seyirci alanı',monitor:'Sanatçı',sub:'Alt frekanslar',wireless:'Vokal / sunucu',desk:'Ses masası',dsp:'Ses işleme',light:'Sahne aydınlatması'},
- mall:{ceiling:'Mağaza geçişleri',projector:'Koridor',column:'Atrium',wall:'Yemek katı',pa:'Genel anons',matrix:'Katlar / bölgeler',media:'Fon müziği',wireless:'Etkinlik alanı'},
- residence:{wall:'Sosyal tesis',ceiling:'Bina girişi',horn:'Ortak açık alan',projector:'Otopark',pulpit:'Güvenlik noktası',pa:'Site anonsu',matrix:'Bloklar',mixamp:'Yönetim ofisi'},
- office:{ceiling:'Açık ofis',conference:'Toplantı odası',wall:'Ortak alan',pulpit:'Resepsiyon',wireless:'Sunum',media:'Fon müziği',matrix:'Katlar / bölümler',mixamp:'Ses merkezi'},
- hotel:{ceiling:'Lobi',projector:'Kat koridorları',wall:'Restoran',column:'Balo salonu',conference:'Toplantı salonu',media:'Fon müziği',matrix:'Ortak alanlar',pulpit:'Resepsiyon'},
- restaurant:{ceiling:'Yemek alanı',wall:'Oturma bölümü',media:'Fon müziği',mixamp:'Ses merkezi',matrix:'Salon / bölümler',cabinet:'Canlı müzik',wireless:'Vokal',desk:'Ses masası'},
- shop:{ceiling:'Satış alanı',wall:'Teşhir bölümü',media:'Fon müziği',mixamp:'Ses merkezi',pulpit:'Kasa / danışma',pa:'Mağaza anonsu',matrix:'Katlar / bölümler',wireless:'Ürün tanıtımı'},
- other:{ceiling:'Tavan montajı',wall:'Duvar montajı',column:'Konuşma alanı',cabinet:'Salon',mic:'Konuşmacı',mixamp:'Ses merkezi',media:'Müzik yayını',pa:'Genel anons'}
-};
-function project(f,initial){
- const el=f.elements, venue=()=>el.venue.value;
- const wrap=name=>el[name].closest('.mc-field');
- const extra=document.createElement('div');
- extra.className='mc-wide mk-zones';wrap('install').before(extra);
- wrap('count').insertAdjacentHTML('beforebegin',field('maker','Marka',select('maker',[['','Tümü']]))+field('imp','Empedans',select('imp',[['','Tümü'],['8','8 Ω'],['16','16 Ω']])));
- wrap('install').querySelector('label').textContent='Ürün grubu';
- wrap('count').querySelector('label').textContent='Adet';
- wrap('max').querySelector('label').textContent='Seçilen grup için toplam bütçe';
- f.querySelector('.mc-submit').textContent='Ürünleri göster';
- function refresh(){
-  const role=el.install.value,special=el.use.value==='emergency';
-  const pool=groupRows[role];
-  const prev=el.maker.value;
-  el.maker.innerHTML='<option value="">Tüm markalar</option>'+[...new Set(pool.map(d=>d.p.b))].sort().map(b=>'<option>'+h(b)+'</option>').join('');
-  if(pool.some(d=>d.p.b===prev))el.maker.value=prev;
-  const z=['driver','horn','membrane'].includes(role);
-  if(!z)el.imp.value='';
-  for(const name of ['install','maker','imp','count']){
-   const off=special||name==='imp'&&!z;
-   wrap(name).style.display=off?'none':'';
-   el[name].disabled=off;
-  }
-  extra.hidden=special;
-  extra.style.display=special?'none':'';
-  extra.innerHTML=Object.entries(activeZones()).map(([k,zone])=>'<button type="button" aria-pressed="'+(role===k)+'" data-role="'+k+'"><small>'+h(zone)+'</small>'+h(roles[k][0])+' <b>'+groupRows[k].length+'</b></button>').join('');
-  f.querySelector('.mc-submit').textContent=special?'Proje bilgisini göster':'Ürünleri göster';
-  preview();
- }
- function preview(){
-  result().replaceChildren();
-  if(f.checkValidity())perform(f);
- }
- function activeZones(){
-  if(el.use.value==='meeting')return profiles.meeting;return el.use.value==='live'&&!['wedding','stage'].includes(venue())?profiles.stage:profiles[venue()];
- }
- function options(){
-  const order=Object.keys(activeZones());
-  el.install.innerHTML=[...new Set([...order,...Object.keys(roles)])].filter(k=>groupRows[k].length).map(k=>'<option value="'+k+'">'+h(roles[k][0])+'</option>').join('');
- }
- function configure(first){
-  el.use.value=first&&initial.use?initial.use:venue()==='stage'?'live':['mosque','hospital','school','clinic','factory','meeting','warehouse','campus','residence'].includes(venue())?'speech':'music';
-  options();if(first&&initial.role&&groupRows[initial.role])el.install.value=initial.role;
-  el.maker.value='';el.imp.value='';
-  refresh();
- }
- extra.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-role]');if(!btn)return;
-  el.install.value=btn.dataset.role;el.imp.value='';refresh();extra.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
- });
- f.addEventListener('change',e=>{
-  if(e.target===el.venue)configure(false);
-  else if(e.target===el.use){options();el.imp.value='';el.maker.value='';refresh()}
-  else if(e.target===el.install){el.imp.value='';refresh()}
-  else preview();
- });
- configure(true);
+function touch(){if(F.model){F=blank();const i=$('#cz-find');if(i)i.value=''}}
+ov.addEventListener('click',e=>{
+ if(e.target===ov)return close();
+ const b=e.target.closest('[data-act]');if(!b||b.type==='checkbox')return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='add'){const ok=fav(byId.get(id));b.textContent=ok?'Listede ✓':'Eklenemedi';b.classList.toggle('done',ok);return}
+ const key=b.closest('.cz-body,.cz-nav,.cz-bar')&&['inc','dec','use','zone','color'].includes(a)?'[data-act="'+a+'"][data-id="'+CSS.escape(id)+'"]':'';
+ const inSum=!!b.closest('#cz-sum');ACT[a](id);if(key)$((inSum?'#cz-sum ':'')+key)?.focus({preventScroll:true});
+});
+ov.addEventListener('change',e=>{
+ const x=e.target;
+ if(x.dataset.act==='cmp'){if(!toggleCmp(byId.get(x.dataset.id),x.checked))x.checked=false;chrome();return}
+ if(x.dataset.act==='diff'){onlyDiff=x.checked;redraw();return}
+ const f=x.dataset.f;if(!f)return;
+ if(f==='qty')return setQty(x.dataset.id,Number(x.value)||1);
+ if(f==='zbrand'||f==='zsort'){if(f==='zbrand')zoneBrand=x.value;else zoneSort=x.value;redraw();$('[data-f='+f+']')?.focus({preventScroll:true});return}
+ if(f==='sort'){F.sort=x.value;drawFind(true);return}
+ touch();parts=null;shown=12;
+ if(f==='feat')F.feat=x.checked?[...F.feat,x.value]:F.feat.filter(y=>y!==x.value);
+ else if(f==='max')F.max=x.value===''||+x.value<0?null:+x.value;else F[f]=x.value;
+ const sel='[data-f="'+f+'"]'+(f==='feat'?'[value="'+x.value+'"]':'');drawFind();$(sel)?.focus({preventScroll:true});
+});
+let tm;const sug=()=>$('.cz-sug');
+function suggest(i){
+ const s=sug();if(!s)return;const q=i.value.trim();if(q.length<2){s.hidden=true;return}
+ const r=lookup(q),rows=r.note?[]:r.rows;const pl=view==='home'&&!r.model&&PLACES.find(p=>p[2].test(N(q)));
+ if(!rows.length&&!pl){s.hidden=true;return}
+ s.innerHTML=(pl?'<button type="button" class="pl" data-act="venue" data-id="'+pl[0]+'"><span class="cz-ti">'+ic('project')+'</span><span><b>'+h(pl[1])+' projesi oluştur</b><small>Bölümler hazır gelir, ürünleri siz seçersiniz</small></span></button>':'')+rows.filter(d=>view!=='compare'||!cmp.includes(d)).slice(0,pl?4:5).map(d=>'<button type="button" data-act="'+(view==='compare'?'addcmp':'ex')+'" data-id="'+h(view==='compare'?d.id:String(d.p.s))+'">'+pic(d,'s')+'<span><b>'+h(d.p.m)+'</b><small>'+h(d.p.b)+' · '+h(d.p.c)+'</small></span><strong>'+h(money(d.price,d.currency))+'</strong></button>').join('')+(view==='home'&&rows.length>1?'<button type="button" class="all" data-act="ex" data-id="'+h(q)+'"><span>Tüm '+rows.length+' sonucu gör</span><kbd>Enter ↵</kbd></button>':'');
+ s.hidden=false;
 }
-function projectRows(f,max,cur,summary){
- const role=f.elements.install.value, brand=f.elements.maker.value,imp=f.elements.imp.value,qty=Number(f.elements.count.value)||1;
- const rows=groupRows[role].filter(d=>(!brand||brand===d.p.b)&&(!imp||d.txt.split(' ').includes(imp+'ohm'))&&(max==null||d.currency===cur&&d.price!=null&&d.price*qty<=max));
- if(f.elements.venue.value==='mosque'&&['horn','driver','bell','membrane'].includes(role))rows.sort((a,b)=>Number(b.brand==='sammi')-Number(a.brand==='sammi'));
- const note=roles[role][2]||'Ürün grubu üzerinden ön seçim yapılır. Alan bilgisi tek başına ürün adedini veya uygunluğu belirlemez.';
- const details=d=>qty>1&&d.price!=null?'<strong>'+qty+' adet · '+h(money(qty*d.price,d.currency))+'</strong>':'';
- result().innerHTML=summary+'<div class="mc-info">'+h(note)+'</div>'+(rows.length?shareBar(rows):'')+'<div id="mc-list">'+listHTML(rows,roles[role][0],details)+'</div>';
-}
-
-const places=[
- ['mosque','Cami / mescit',/\b(?:cami|mescit|mescid)\w*/],
- ['hospital','Hastane',/\bhastane\w*/],
- ['clinic','Klinik / sağlık merkezi',/\b(?:poliklinik|klinik|saglik merkezi)\w*/],
- ['factory','Fabrika / atölye',/\b(?:fabrika|atolye)\w*/],
- ['warehouse','Depo / lojistik merkezi',/\b(?:depo|lojistik merkezi)\w*/],
- ['mall','AVM / alışveriş merkezi',/\b(?:avm|alisveris merkezi)\w*/],
- ['gym','Spor salonu',/\b(?:spor salon|fitness)\w*/],
- ['meeting','Toplantı / konferans salonu',/\b(?:toplanti|konferans) salon\w*/],
- ['wedding','Düğün salonu',/\bdugun salon\w*/],
- ['campus','Üniversite / kampüs',/\b(?:universite|kampus)\w*/],
- ['residence','Konut sitesi',/\bkonut site\w*/],
- ['restaurant','Restoran / kafe',/\b(?:restoran|restaurant|kafe)\w*/],
- ['shop','Mağaza',/\bmagaza\w*/],
- ['hotel','Otel',/\botel\w*/],
- ['school','Okul',/\bokul\w*/],
- ['office','Ofis',/\bofis\w*/],['stage','Sahne',/\bsahne\w*/]
-];
-function projectIntent(q){
- const base=A.intent(q);
- if(!['find','project'].includes(base.mode))return base;
- const n=A.norm(q.replace(/²/g,'2'));
- if(/acil anons|tahliye/.test(n)&&/cami|mescit|minare/.test(n))return {mode:'project',venue:'mosque',use:'emergency'};
- const parsed=A.query(q,docs);
- if(/\b(?:driver|horn|bell|membrane)\b/.test(parsed.category))return {mode:'find'};
- if(/\b(?:cami\w*|mescit\w*|minare\w*|ezan\w*|mihrap\w*)\b/.test(n)&&!/acil anons|tahliye/.test(n)){
-  if(parsed.brand||parsed.tech.w.length||parsed.tech.ohm.length||/\b(?:nsu|su)\d/.test(n))return {mode:'find'};
-  const role=/mikrofon|kursu|mihrap/.test(n)?'pulpit':/amplifikator/.test(n)?'mixamp':/tavan/.test(n)?'ceiling':/duvar/.test(n)?'wall':/sutun|ic mekan|ic ses|cami ici/.test(n)?'column':/avlu|borulu/.test(n)?'horn':'driver';
-  return {mode:'project',venue:'mosque',role,use:'speech',area:Number(n.match(/(\d+)\s*(?:metrekare|m2)\b/)?.[1])||''};
- }
- const place=places.find(row=>row[2].test(n));
- if(!place||(!/seslendirme|anons|sistem|muzik|proje|hoparlor/.test(n)&&n.replace(place[2],'').replace(/\b(?:icin|bir)\b|\d+\s*(?:metrekare|m2)/g,'').trim()))return base;
- return {mode:'project',venue:place[0],area:Number(n.match(/(\d+)\s*(?:metrekare|m2)\b/)?.[1])||'',use:/acil anons|tahliye/.test(n)?'emergency':/anons|konusma/.test(n)?'speech':/muzik/.test(n)?'music':undefined};
-}
-function route(q){draft=q;const i=projectIntent(q);if(lineCalculatorEnabled&&i.mode==='power')setMode('power',{...i,run:true});else if(i.mode==='accessory'||i.mode==='compare')setMode(i.mode,{...i,run:true});else if(i.mode==='project')setMode('project',i);else setMode('find',{query:q,run:true})}
-const products=A.unique(docs);
-function resolveProduct(el){
- const item=byId.get(el.dataset.item);
- return item&&el.value===item.p.m?[item]:A.exact(products,el.value);
-}
-function suggestions(value,other){
- if(value&&['driver','membrane','bell','horn','mosque'].includes(A.query(value,docs).category))return A.find(docs,value).rows.filter(d=>d!==other);
- const key=A.compact(value),terms=A.norm(value).split(' ').filter(Boolean);
- if(!key&&!other)return [];
- const ranked=[];
- for(const d of products){
-  if(d===other)continue;
-  const codes=d.codes.filter(x=>/\d/.test(x));
-  let rank=0;
-  if(!key)rank=d.type===other.type?1:0;
-  else if(d.model===key||codes.includes(key))rank=100;
-  else if(d.model.startsWith(key))rank=90;
-  else if(codes.some(c=>c.startsWith(key)))rank=80;
-  else if(key.length>=2&&d.model.includes(key))rank=70;
-  else if(key.length>=3&&codes.some(c=>c.includes(key)))rank=60;
-  else if(key.length>=3&&terms.every(t=>[d.type,d.brand,d.model].some(x=>x.includes(t))))rank=40;
-  if(rank)ranked.push({d,rank:rank+(other&&d.type===other.type?3:0)});
- }
- return ranked.sort((a,b)=>b.rank-a.rank||a.d.p.m.localeCompare(b.d.p.m,'tr',{numeric:true})).map(x=>x.d);
-}
-function searchRows(q,options,data=A.find(docs,q,options)){
- if(!q||data.exact||['driver','membrane','bell','horn','mosque'].includes(data.query.category))return data.rows;
- const partial=suggestions(q,null).filter(d=>A.testCriteria(d,options).every(t=>t.ok));
- const rows=partial.some(d=>d.model.startsWith(A.compact(q)))?partial:A.unique([...partial,...data.rows]);
- if(options.sort==='price'||options.max!=null||data.query.max!=null)rows.sort((a,b)=>a.currency.localeCompare(b.currency)||(a.price??Infinity)-(b.price??Infinity));
- return rows;
-}
-function filters(f){
- const value=k=>formGet(f,k);
- return {category:value('category'),brand:value('brand'),group:value('group'),sort:value('sort'),max:value('max')===''?null:Number(value('max')),currency:value('currency')||'USD'};
-}
-function picker(el){
- const free=['quick','query'].includes(el.name);
- el.autocomplete='off';
- const form=el.form,box=document.createElement('div');
- box.id=el.id+'-choices';box.className='mc-choices';box.hidden=true;box.setAttribute('role','listbox');
- el.after(box);el.setAttribute('role','combobox');el.setAttribute('aria-controls',box.id);
- el.setAttribute('aria-autocomplete','list');el.setAttribute('aria-expanded','false');
- let rows=[],active=-1;
- function hide(){box.hidden=true;el.setAttribute('aria-expanded','false');el.removeAttribute('aria-activedescendant');active=-1}
- function show(){
-  hide();
-  const peer=form.elements[el.name==='a'?'b':'a'];
-  const match=peer?resolveProduct(peer):[];
-  const other=match.length===1?match[0]:null;
-  const q=el.value.trim();
-  if(!q&&!other)return;
-  if(free&&(!A.compact(q)||el.name==='quick'&&projectIntent(q).mode!=='find'))return;
-  rows=free?searchRows(q,filters(form)):suggestions(q,other);
-  if(free&&!rows.length)return;
-  if(!q&&!rows.length)return;
-  const title=!q?'Benzer ürünler':rows.length?rows.length+' ürün':'Eşleşme yok. Modelin bir bölümünü veya stok kodunu deneyin.';
-  box.innerHTML='<div class="mc-hint">'+h(title)+'</div>'+rows.map((d,i)=>
-   '<div role="option" aria-selected="false" id="'+box.id+'-'+i+'" data-index="'+i+'">'+
-   (d.p.img?'<img loading="lazy" alt="" src="img/'+h(d.p.img)+'">':'<span></span>')+
-   '<span><strong>'+h(d.p.m)+'</strong><small>'+h(d.p.c)+' · '+h(d.p.s)+'</small></span></div>').join('');
-  box.hidden=false;box.scrollTop=0;el.setAttribute('aria-expanded','true');
- }
- function choose(i){
-  const d=rows[i];if(!d)return;
-  el.value=d.p.m;el.dataset.item=d.id;hide();result()?.replaceChildren();
-  if(free){
-   if(A.exact(products,d.p.m).length>1)el.value=d.p.s;
-   el.blur();form.requestSubmit();
-  }else if(form.dataset.form==='accessory')form.requestSubmit();
-  else if(el.name==='a'&&!form.elements.b.value)form.elements.b.focus();
- }
- el.addEventListener('focus',show);
- el.addEventListener('click',()=>{if(box.hidden)show()});
- el.addEventListener('input',()=>{delete el.dataset.item;result()?.replaceChildren();show()});
- el.addEventListener('blur',hide);
- box.addEventListener('mousedown',e=>e.preventDefault());
- box.addEventListener('click',e=>{const opt=e.target.closest('[data-index]');if(opt)choose(+opt.dataset.index)});
- el.addEventListener('keydown',e=>{
-  if(e.isComposing)return;
-  if(e.key==='Escape'&&!box.hidden){e.stopPropagation();e.preventDefault();hide();return}
-  if(['ArrowDown','ArrowUp'].includes(e.key)&&!(el.tagName==='TEXTAREA'&&el.value.includes('\n')&&active<0)){
-   if(box.hidden)show();if(box.hidden||!rows.length)return;
-   e.preventDefault();
-   if(active>=0)box.children[active+1].setAttribute('aria-selected','false');
-   active=e.key==='ArrowDown'?(active+1)%rows.length:active<=0?rows.length-1:active-1;
-   const opt=box.children[active+1];opt.setAttribute('aria-selected','true');
-   el.setAttribute('aria-activedescendant',opt.id);opt.scrollIntoView({block:'nearest'});
-  }else if(e.key==='Enter'&&!box.hidden&&rows.length&&(!free||active>=0)){
-   e.preventDefault();choose(active<0?0:active);
-  }
- });
- form.addEventListener('submit',hide);
- el.showChoices=show;
-}
-
-function run(f){
- if(['compare','accessory'].includes(f.dataset.form)){
-  for(const el of f.querySelectorAll('input')){
-   if(resolveProduct(el).length!==1){
-    const matches=suggestions(el.value,null);
-    if(matches.length===1){el.value=matches[0].p.m;el.dataset.item=matches[0].id}
-    else{el.focus();el.showChoices();return}
-   }
-   el.blur();
-  }
- }
- perform(f);if(f.dataset.form!=='quick')result()?.scrollIntoView({block:'start'})}
-function perform(f){let k=f.dataset.form;if(k==='quick'){route(formGet(f,'quick').trim());return}let r=result();let max=formGet(f,'max')===''?null:Number(formGet(f,'max')),cur=formGet(f,'currency')||'USD';shown=12;
-if(k==='find'||k==='spec'){let q=formGet(f,'query').trim(),options={category:formGet(f,'category'),brand:formGet(f,'brand'),group:formGet(f,'group'),sort:formGet(f,'sort'),max,currency:max===null?undefined:cur};if(k==='spec'&&!q){r.innerHTML='<div class="mc-empty">Teknik gereksinimlerinizi yazın.</div>';return}let data=A.find(docs,q,options);data.rows=searchRows(q,options,data);if(data.query.max!=null&&!data.query.tech.w.length&&!data.query.tech.v100&&!data.query.category&&!data.query.brand&&!data.query.words.length&&!options.category&&!options.group&&!options.brand){r.innerHTML='<div class="mc-info">Bütçenizi anladım. Hangi ürünü arıyorsunuz? Yukarıdan ürün tipini seçin; yalnızca bütçe içinde kalan ürünleri göstereceğim.</div>';return}r.innerHTML=(k==='spec'?'<div class="mc-info">Katalog metnindeki açık ifadeler üzerinden eşleşme yapılır. Sertifika belgelerini ve teknik şartnamenin tamamını ayrıca doğrulayın.</div>':'')+'<div id="mc-list">'+listHTML(data.rows,data.exact?'Tam model / stok eşleşmesi':'Uygun ürünler',k==='spec'?d=>'<div class="mc-sub">'+h(A.testCriteria(d,{...options,query:data.query}).filter(x=>x.ok).map(x=>x.name).join(' · '))+'</div>':null)+'</div>';return}
-if(lineCalculatorEnabled&&k==='power'){let p=A.power(docs,formGet(f,'count'),formGet(f,'tap'),formGet(f,'reserve'),max,cur);if(!p){r.innerHTML='<div class="mc-empty">Geçerli adet, watt ve kapasite payı girin.</div>';return}r.innerHTML='<div class="mc-metrics"><div class="mc-metric"><span>100V hat yükü</span><b>'+p.total.toLocaleString('tr-TR')+' W</b></div><div class="mc-metric"><span>Ek kapasite</span><b>%'+p.reserve+'</b></div><div class="mc-metric"><span>Hedef en az güç</span><b>'+Math.ceil(p.minimum)+' W</b></div></div><div id="mc-list">'+listHTML(p.rows.map(x=>x.d),'100V amplifikatör adayları',d=>'<div class="mc-sub">Katalog RMS gücü: '+p.rows.find(x=>x.d===d).cap+' W</div>')+'</div>';return}
-if(k==='project'){let use=formGet(f,'use'),count=Number(formGet(f,'count')),tap=Number(formGet(f,'tap')),install=formGet(f,'install');const area=Number(formGet(f,'area')),place=f.elements.venue.selectedOptions[0].textContent;
-const summary='<div class="mc-info">'+h(place)+(area?' · '+area+' m²':'')+' · '+h(f.elements.use.selectedOptions[0].textContent)+(area&&count&&['ceiling','wall','column','cabinet'].includes(install)?' · Hoparlör başına '+(area/count).toLocaleString('tr-TR',{maximumFractionDigits:1})+' m² (aritmetik ortalama, kapsama tahmini değildir)':'')+'</div>';
-if(use==='emergency'){const en=products.filter(d=>/en54/i.test([d.p.m,d.p.c,(d.p.sp||[]).join(' '),d.p.a].join(' ')));r.innerHTML=summary+'<div class="mc-info">Acil anons sistemi: Otomatik paket oluşturulmuyor. Aşağıdaki ürünler katalogda EN54 olarak işaretli adaylardır; birlikte uygunluk, binaya özgü gereksinimler ve uzman proje onayı gerekir. <button type="button" class="mc-secondary" data-mode="spec">Şartname sorgula</button></div><div id="mc-list">'+listHTML(en,'EN54 sertifikalı adaylar')+'</div>';return}
-projectRows(f,max,cur,summary);return}
-if(k==='accessory'){const selected=resolveProduct(f.elements.a)[0];let x=A.accessories(products.filter(d=>d===selected||d.model!==selected.model),selected.p.m);if(x.found.length!==1){r.innerHTML='<div class="mc-empty">Tek bir kesin model bulunamadı. Model veya stok kodunu seçin.</div>';return}r.innerHTML='<div class="mc-results-head"><h3>Seçilen ürün</h3></div>'+'<div class="mc-cards" style="grid-template-columns:1fr">'+card(x.found[0])+'</div>'+(x.notes?'<div class="mc-info">Katalog ek bilgisi: '+h(x.notes)+'</div>':'')+'<div class="mc-info">'+h(x.series||'Bu model için ayrı bir aksesuar eşleşmesi katalogda doğrulanamadı.')+'</div><div id="mc-list">'+(x.rows.length?listHTML(x.rows,x.part?'Katalogdaki membran adayı':'Katalogda belirtilen seri braketleri'):'')+'</div>';return}
-if(k==='compare'){let aa=resolveProduct(f.elements.a),bb=resolveProduct(f.elements.b);if(aa.length===1&&aa[0]===bb[0]){r.innerHTML='<div class="mc-empty">Karşılaştırmak için iki farklı model seçin.</div>';return}if(aa.length!==1||bb.length!==1){r.innerHTML='<div class="mc-empty">İki kesin ve tekil model / stok kodu seçin.</div>';return}let [a,b]=[aa[0],bb[0]];r.innerHTML=comparison(a,b);return}
-}
-
-function open(){previousFocus=document.activeElement;bodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';ov.classList.add('open');if(!body.innerHTML)setMode('home');ov.querySelector('.mc-close').focus()}
-function close(){ov.querySelector('input:focus,textarea:focus')?.blur();ov.classList.remove('open');document.body.style.overflow=bodyOverflow;previousFocus?.focus()}
-function addItem(item){
- try{
- window.mkFavAdd(item);
- const found=JSON.parse(localStorage.getItem('mk-fav')||'[]').find(x=>x.k===item.k);
- return !!found&&(!item.q||Number(found.q||1)===item.q);
- }catch{return false}
-}
-launch.addEventListener('click',open);ov.querySelector('.mc-close').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov){close();return}let b=e.target.closest('button');if(!b)return;if(b.dataset.stock){try{navigator.clipboard.writeText(b.dataset.stock)}catch{}return}if(b.dataset.listcopy){try{navigator.clipboard.writeText(decodeURIComponent(b.dataset.listcopy));b.textContent='Kopyalandı';}catch{}return}if(b.dataset.pdf){listPdf(lastRows,b);return}if(b.dataset.pack){const ok=b.dataset.pack.split(',').map((key,i)=>{const d=byId.get(key);return addItem({k:d.p.s||d.p.m,g:d.g,i:d.i,q:i?1:Number(b.dataset.count)})}).every(Boolean);b.textContent=ok?'Paket listede ✓':'Listeyi ve mevcut adetleri kontrol edin';return}if(b.dataset.part)setMode('accessory',{a:b.dataset.part,run:true});else if(b.dataset.mode)setMode(b.dataset.mode);else if(b.dataset.example)route(b.dataset.example);else if(b.dataset.add){let d=byId.get(b.dataset.add);if(d&&window.mkFavAdd){if(!addItem({k:d.p.s||d.p.m,g:d.g,i:d.i})){b.textContent='Kaydedilemedi';return}b.textContent='Listede ✓';b.classList.add('done')}}else if(b.hasAttribute('data-more')){let y=body.scrollTop;shown+=12;let l=body.querySelector('#mc-list');if(l&&moreContext)l.innerHTML=listHTML(lastRows,moreContext.title,moreContext.extra);body.scrollTop=y}});
-ov.addEventListener('submit',e=>{e.preventDefault();run(e.target)});ov.addEventListener('change',e=>{if(e.target.name==='use'){const n=ov.querySelector('#mc-use-note');if(n)n.textContent=USE_NOTE[e.target.value]||''}});document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){let list=[...ov.querySelectorAll('button:not([disabled]),input,select,textarea,a[href]')].filter(x=>x.offsetWidth||x.offsetHeight);if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0]?.focus()}}});
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+ov.addEventListener('input',e=>{const i=e.target;if(i.name!=='q'||i.tagName==='TEXTAREA')return;clearTimeout(tm);
+ tm=setTimeout(()=>{if(view==='find'){parts=null;const q=i.value.trim(),mh=modelHits(q);F=mh.length?{...blank(),q,model:true}:parse(q);shown=12;drawFind()}else suggest(i)},180)});
+ov.addEventListener('focusout',()=>setTimeout(()=>{const s=sug();if(s&&!s.parentNode.contains(document.activeElement))s.hidden=true},120));
+ov.addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);const f=e.target.dataset.form,q=e.target.elements.q.value;
+ if(f==='spec'){F=parse(q,true);filtersOpen=false;$('.cz-find').classList.remove('open');shown=12;drawFind();return}
+ if(f==='cmp'){const r=lookup(q).rows.filter(d=>!cmp.includes(d));if(r.length){toggleCmp(r[0],true);go('compare');$('#cz-cmp')?.focus()}else toast('Eşleşen ürün yok');return}
+ if(f==='find')e.target.elements.q.blur();route(q)});
+ov.addEventListener('keydown',e=>{
+ const s=sug();
+ if(['ArrowDown','ArrowUp'].includes(e.key)&&s&&!s.hidden&&s.parentNode.contains(e.target)){e.preventDefault();const L=[s.parentNode.querySelector('input'),...s.querySelectorAll('button')],i=L.indexOf(document.activeElement);L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus();return}
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(s&&!s.hidden){s.hidden=true;return}close();return}
+ if(e.key==='Tab'){const L=[...ov.querySelectorAll('button,input,select,textarea,a[href],summary')].filter(x=>x.offsetWidth);if(e.shiftKey&&document.activeElement===L[0]){e.preventDefault();L.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===L.at(-1)){e.preventDefault();L[0].focus()}}
+});
+function open(){prev=document.activeElement;ovf=document.body.style.overflow;document.body.style.overflow='hidden';ov.classList.add('open');if(!body.innerHTML)go('home');$('.cz-close').focus({preventScroll:true})}
+function close(){ov.classList.remove('open');document.body.style.overflow=ovf;prev?.focus?.()}
+launch.addEventListener('click',open);
+window.MikafonCozum={open,close,route,lookup,parse,docs,KIND,ROLE,ZONES,FAM,go,state:()=>({view,F,P,cmp})};
 })();
