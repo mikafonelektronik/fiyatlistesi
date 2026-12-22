@@ -1356,6 +1356,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
       var c = card.cloneNode(true);
       var cid = card.id || '';
       c.removeAttribute('id'); c.classList.remove('hide'); c.classList.add('pc-clone');
+      /* listede yan karta göre verilen yükseklik pencereye taşınmasın (fazla boşluk bırakıyordu) */
+      [].forEach.call(c.querySelectorAll('.ptop,.model,.specs li.st'), function(x){ x.style.minHeight = ''; });
       if (withShare && cid) {
         var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'share';
         sb.setAttribute('data-id', cid);
