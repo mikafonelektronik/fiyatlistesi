@@ -1790,4 +1790,13 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 <script src="advisor-engine.js?v=20261222"></script>
 <script src="advisor-ui.js?v=20261222e"></script>
+<style id="gun-esit">@media (min-width:960px),(min-width:700px) and (orientation:portrait){.upd-h>summary{box-sizing:border-box;width:var(--gun-en,363px);min-width:max-content;min-height:40px;padding:8px 14px;border-radius:12px;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.08)}.upd-h .upd-p{box-sizing:border-box;width:var(--gun-en,363px);min-width:0;max-width:none;border-radius:12px;border-color:rgba(255,255,255,.14)}.upd-h .upd-gbtn{box-sizing:border-box;display:flex;width:100%;border-radius:12px}.upd-h .upd-gbtn::after{margin-left:auto}}</style>
+<script id="gun-esit-js">(function(){
+  /* Fiyat listesi son güncelleme kutusu, üstündeki "Sütun hoparlör" düğmesinin bittiği yerde bitsin */
+  var k=document.querySelector('.hints'),d=k&&k.querySelector('[data-q-chip="sütun hoparlör"]'),u=document.querySelector('.upd-h');if(!d||!u)return;
+  function esitle(){var r=d.getBoundingClientRect();if(!r.width)return;var w=r.right-u.getBoundingClientRect().left;if(w>200)u.style.setProperty('--gun-en',w+'px')}
+  esitle();window.addEventListener('resize',esitle);window.addEventListener('load',esitle);
+  if(window.ResizeObserver)new ResizeObserver(esitle).observe(d);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(esitle);
+})();</script>
 </body></html>
