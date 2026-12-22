@@ -7,11 +7,13 @@
   /* normalize: birim-sayı bağlantıları, EN54/IP65 gibi kodlar, ayraçlar */
   function nz(s){
     var t = fold(lowerTr(String(s||'')));
+    t = t.replace(/×/g,'x').replace(/(\d),(?=\d)/g,'$1.');
     t = t.replace(/ω/g,' ohm ');
     t = t.replace(/(\d)[\s]*(?:volt)\b/g,'$1v').replace(/(\d)[\s]*(?:watt)\b/g,'$1w');
     t = t.replace(/(\d+(?:[.,]\d+)?)\s*(ohm|khz|hz|db|mm|kg|cm|v|w|m)\b/g, function(_, n, u){ return n.replace(',','.') + u; });
     t = t.replace(/\b(en|ip)[\s\-]*(\d+)\b/g, '$1$2');
     t = t.replace(/(\d+)\s*x\s*(\d+)/g, '$1x$2');
+    t = t.replace(/(\d+x\d+(?:\.\d+)?)mm\b/g, '$1 mm');
     t = t.replace(/[^a-z0-9.x\s]+/g, ' ');
     return t.replace(/\s+/g,' ').trim();
   }
@@ -30,7 +32,13 @@
     'horn':['borulu','borulu'],
     'subwoofer':['sub','subbas','subbass'],
     'kablo':['cable','kabl'],
-    'anons':['announcement']
+    'anons':['announcement'],
+    'band':['bant'],
+    'pil':['pilli'],
+    'anten':['antenli'],
+    'trafo':['trafolu'],
+    'govde':['govdeli'],
+    'bridge':['bride']
   };
   var SYNMAP = {};
   Object.keys(SYN).forEach(function(k){ SYN[k].concat([k]).forEach(function(x){ SYNMAP[nz(x)] = SYN[k].concat([k]).map(nz); }); });
