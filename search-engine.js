@@ -7,7 +7,7 @@
   /* normalize: birim-sayı bağlantıları, EN54/IP65 gibi kodlar, ayraçlar */
   function nz(s){
     var t = fold(lowerTr(String(s||'')));
-    t = t.replace(/×/g,'x').replace(/(\d),(?=\d)/g,'$1.');
+    t = t.replace(/×(?=\D)/g,' x ').replace(/×/g,'x').replace(/(\d),(?=\d)/g,'$1.');
     t = t.replace(/ω/g,' ohm ');
     t = t.replace(/(\d)[\s]*(?:volt)\b/g,'$1v').replace(/(\d)[\s]*(?:watt)\b/g,'$1w');
     t = t.replace(/(\d+(?:[.,]\d+)?)\s*(ohm|khz|hz|db|mm|kg|cm|v|w|m)\b/g, function(_, n, u){ return n.replace(',','.') + u; });

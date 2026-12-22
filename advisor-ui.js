@@ -247,6 +247,7 @@ function parse(raw,spec){
  if(F.kind==='cable'){m=take(/\b(\d+(?:\.\d+)?) ?m(?:etre\w*)?\b/);if(m)F.len=m[1]}
  const orig=w=>String(raw).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||DISP.get(w)||w;F.names={};
  F.rest=n.trim().split(/\s+/).filter(w=>w&&!STOP.has(w)&&w.length>1);
+ if(!spec){const y=F.rest.filter(w=>/^(?:cami|mescit|mescid|minare|ezan)/.test(w));if(y.length){F.yer=y.some(w=>/^(?:minare|ezan)/.test(w))?'minare':'cami';F.rest=F.rest.filter(w=>!y.includes(w)&&!/^(?:ses|sistem|seslendir|uygun|dis|ic$)/.test(w))}}
  F.rest.forEach(w=>F.names[w]=orig(w));if(!spec)F.words=F.rest;
  return F;
 }
@@ -255,6 +256,7 @@ const wordHit=(d,w)=>d.txt.split(' ').some(x=>x===w||w.length>=3&&x.startsWith(w
 function criteria(F){
  const L=[],k=kindOf(F.kind);
  if(k)L.push(['kind',k.label,k.test,()=>F.kind='']);
+ if(F.yer)L.push(['yer',YER[F.yer][0],d=>YER[F.yer][1].has(d),()=>F.yer='']);
  if(F.brand)L.push(['brand',F.brand,d=>d.p.b===F.brand,()=>F.brand='']);
  F.feat.forEach(x=>L.push([x,FEAT[x][0],FEAT[x][1],()=>F.feat=F.feat.filter(y=>y!==x)]));
  if(F.w!=null)L.push(['w',F.wmin?'En az '+nf(F.w)+'W':nf(F.w)+'W',d=>{const a=d.v100&&d.tapWatts.length&&!isAmp(d)?[...d.tapWatts,...d.watts]:d.watts;return F.wmin?a.some(x=>x>=F.w):a.includes(F.w)},()=>{F.w=null;F.wmin=false}]);
@@ -281,6 +283,7 @@ function modelHits(q){
 }
 function sortRows(rows,F){
  const by={price:(a,b)=>a.currency.localeCompare(b.currency)*-1||(a.price??1e12)-(b.price??1e12),desc:(a,b)=>a.currency.localeCompare(b.currency)*-1||(b.price??-1)-(a.price??-1),name:(a,b)=>a.p.m.localeCompare(b.p.m,'tr',{numeric:true})}[F.sort];
+ if(!by&&F.yer&&!F.kind){const o=[...YER[F.yer][1]];return rows.slice().sort((a,b)=>o.indexOf(a)-o.indexOf(b))}
  if(!by&&!F.kind&&F.words&&F.words.length){const k=d=>F.words.every(w=>N(d.p.m+' '+d.p.c+' '+((d.p.sp||[])[0]||'')).includes(w))?0:1;return rows.slice().sort((a,b)=>k(a)-k(b))}
  if(!by&&['amp','power'].includes(F.kind)&&!F.wmin)return rows.slice().sort((a,b)=>Number(a.g===1)-Number(b.g===1));
  return by?rows.slice().sort(by):F.wmin&&F.w!=null?rows.slice().sort((a,b)=>Math.min(...a.watts.filter(x=>x>=F.w))-Math.min(...b.watts.filter(x=>x>=F.w))):rows;
@@ -304,7 +307,7 @@ function search(F){
  return{rows:[],L,note:''};
 }
 function lookup(q){const m=modelHits(q);if(m.length)return{F:{...blank(),q},rows:m,L:[],model:true};const F=smart(q);return{F,...search(F)}}
-function smart(q){const F=parse(q);if(docs.some(d=>criteria(F).every(c=>c[2](d)))||F.max!=null||F.w!=null)return F;
+function smart(q){const F=parse(q);if(docs.some(d=>criteria(F).every(c=>c[2](d)))||F.yer||F.max!=null||F.w!=null)return F;
  const ws=F.text.split(/\s+/).filter(w=>w.length>1&&!STOP.has(w));if(ws.length<2||!docs.some(d=>ws.every(w=>wordHit(d,w))))return F;
  const G=blank();G.q=q;G.fix=F.fix;G.text=F.text;G.words=ws;G.names={};ws.forEach(w=>G.names[w]=String(q).split(/[\s,;:.!?]+/).find(x=>N(x)===w)||DISP.get(w)||w);return G}
 
@@ -336,7 +339,18 @@ const ZONES={
  other:{ceiling:'Tavan montajı',wall:'Duvar montajı',column:'Konuşma alanı',cabinet:'Salon',mic:'Konuşmacı',mixamp:'Ses merkezi',media:'Müzik yayını'},
  emergency:{e_ctrl:'Merkez',e_mic:'Danışma / güvenlik',e_amp:'Güç katı',e_spk:'Bölgeler',e_bat:'Yedek besleme'}
 };
-const zones=()=>P.use==='emergency'?ZONES.emergency:P.use==='meeting'?ZONES.meeting:P.use==='live'&&!['wedding','stage'].includes(P.venue)?ZONES.stage:ZONES[P.venue]||ZONES.other;
+/* Mekâna uymayan ürünler: camide ve konuşma alanlarında bas ağırlıklı sütun, tünel/exproof boru, gişe ve enstrüman mikrofonu gibi */
+const HAYIR=(()=>{const m=re=>d=>re.test(d.p.m),bas=d=>d.type==='array sutun hoparlor',ozel=m(/^(?:TUN70T|DP-25EEXT)$/),gise=m(/^GM-20P$/),ens=d=>/enstruman/.test(d.type)||d.p.m==='IEM 5120',guc=d=>/power mikser/.test(d.s0),veya=(...f)=>d=>f.some(x=>x(d));return{
+ mosque:{column:bas,horn:veya(ozel,m(/^OUT-2\d0T$/)),pulpit:gise,mixamp:guc,membrane:d=>/^ct\d/.test(d.s0)},
+ campus:{column:bas,horn:ozel,pulpit:gise,wireless:ens,mixamp:guc},school:{horn:ozel,pulpit:gise,wireless:ens,wiredmic:m(/^(?:GM-20P|CAM 4|CB-1[03]0)$/),mixamp:guc},
+ meeting:{column:bas,pulpit:gise,wireless:ens},mall:{column:bas,mixamp:guc},other:{column:bas},residence:{horn:ozel,mixamp:guc},gym:{wireless:ens},restaurant:{wireless:ens},
+ hospital:{mixamp:guc},clinic:{mixamp:guc},factory:{mixamp:guc},warehouse:{mixamp:guc},office:{mixamp:guc}}})();
+const uygun=(v,k)=>{const f=(HAYIR[v]||{})[k];return f?ROLE[k].rows.filter(d=>!f(d)):ROLE[k].rows};
+const zr=k=>uygun(P.venue,k);
+const CAMI=[...uygun('mosque','column'),...uygun('mosque','horn'),...ROLE.driver.rows,...ROLE.bell.rows,...uygun('mosque','pulpit'),...ROLE.mic.rows.filter(d=>!/enstruman/.test(d.type)&&!/^(?:IEM 5120|GM-20P|CAM 4)$/.test(d.p.m)),...uygun('mosque','mixamp'),...uygun('mosque','membrane')];
+const MINARE=[...uygun('mosque','horn'),...ROLE.driver.rows,...ROLE.bell.rows,...uygun('mosque','membrane')];
+const YER={cami:['Cami için uygun',new Set(CAMI)],minare:['Minare için uygun',new Set(MINARE)]};
+const zones=()=>P.use==='emergency'?ZONES.emergency:P.venue==='mosque'?ZONES.mosque:P.use==='meeting'?ZONES.meeting:P.use==='live'&&!['wedding','stage'].includes(P.venue)?ZONES.stage:ZONES[P.venue]||ZONES.other;
 
 /* ---------- Durum ---------- */
 let view='home',F=blank(),specMode=false,shown=12,openZone='',zoneBrand='',zoneSort='',zoneAll=false,parts=null,onlyDiff=false,filtersOpen=false;
@@ -482,12 +496,12 @@ function project(){
  const st=P.venue?2:1;
  const steps='<ol class="cz-steps"><li class="'+(st===1?'on':'ok')+'"><i>'+(st>1?ic('check'):'1')+'</i>Mekân</li><li class="'+(st===2?'on':'')+'"><i>2</i>Ürünler</li><li class="'+(P.items.length&&st===2?'on':'')+'"><i>3</i>Özet ve paylaşım</li></ol>';
  if(st===1)return steps+'<h2>Proje nerede kurulacak?</h2><p>Mekânı seçin, o mekânda gereken bölümleri hazır getirelim.</p><div class="cz-places">'+PLACES.map(p=>'<button type="button" data-act="venue" data-id="'+p[0]+'">'+h(p[1])+ic('go')+'</button>').join('')+'</div>';
- return steps+'<div class="cz-ph"><div><h2>'+h(vName())+' projesi</h2><p>Her bölüm için ürün seçin. Gerekmeyen bölümü boş bırakın.</p></div><button type="button" class="cz-btn" data-act="venue0">Mekânı değiştir</button></div><div class="cz-use" role="group" aria-label="Sistem amacı"><span>Sistem amacı</span>'+USES.map(u=>'<button type="button" data-act="use" data-id="'+u[0]+'" aria-pressed="'+(P.use===u[0])+'">'+h(u[1])+'</button>').join('')+'</div>'+
+ return steps+'<div class="cz-ph"><div><h2>'+h(vName())+' projesi</h2><p>Her bölüm için ürün seçin. Gerekmeyen bölümü boş bırakın.</p></div><button type="button" class="cz-btn" data-act="venue0">Mekânı değiştir</button></div><div class="cz-use" role="group" aria-label="Sistem amacı"><span>Sistem amacı</span>'+USES.filter(u=>P.venue!=='mosque'||u[0]==='speech'||u[0]==='emergency').map(u=>'<button type="button" data-act="use" data-id="'+u[0]+'" aria-pressed="'+(P.use===u[0])+'">'+h(u[1])+'</button>').join('')+'</div>'+
  (P.use==='emergency'?info('Acil anons için otomatik sistem önerisi yapılmaz. Aşağıda, katalogda EN54 ibaresi bulunan ürünler listelenir. Birlikte uygunluk ve bina gereksinimleri için uzman proje onayı gerekir.','w'):'')+
- '<div class="cz-proj"><section class="cz-zones">'+Object.entries(zones()).filter(z=>ROLE[z[0]].rows.length).map(zone).join('')+'</section><aside class="cz-sum" id="cz-sum">'+summary()+'</aside></div>';
+ '<div class="cz-proj"><section class="cz-zones">'+Object.entries(zones()).filter(z=>zr(z[0]).length).map(zone).join('')+'</section><aside class="cz-sum" id="cz-sum">'+summary()+'</aside></div>';
 }
 function zone([k,label]){
- const r=ROLE[k],its=P.items.filter(x=>x.zone===k),on=openZone===k;
+ const r={label:ROLE[k].label,rows:zr(k)},its=P.items.filter(x=>x.zone===k),on=openZone===k;
  let b='<div class="cz-zone'+(on?' open':'')+(its.length?' has':'')+'" data-zone="'+k+'"><button type="button" class="cz-zh" data-act="zone" data-id="'+k+'" aria-expanded="'+on+'">'+pic(its[0]?.d||r.rows.find(d=>d.p.img)||r.rows[0],'s')+'<span><b>'+h(label)+'</b><small>'+h(r.label)+'</small></span><em>'+(its.length?ic('check')+its.reduce((a,x)=>a+x.q,0)+' adet seçildi':r.rows.length+' seçenek')+'</em>'+ic('down','ch')+'</button>';
  if(on){
   const bs=[...new Set(r.rows.map(d=>d.p.b))].sort();let rows=r.rows.filter(d=>!zoneBrand||d.p.b===zoneBrand);rows=sortRows(rows,{sort:zoneSort});const lim=zoneAll?rows.length:6;
