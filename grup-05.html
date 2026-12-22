@@ -3764,6 +3764,10 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var urunId = new URLSearchParams(location.search).get('urun');
     if (urunId) {
       var uCard = document.getElementById(urunId);
+      if (!uCard) { /* stok kodu ile gelen bağlantı: 16850717 ya da 12121027-z10com */
+        var uAd = urunId.split('-'), uKod = uAd.shift(), uEk = uAd.join('');
+        uCard = $$('.pc').filter(function(c){ var k = c.querySelector('[data-copy]'); return k && k.getAttribute('data-copy') === uKod && (!uEk || c.querySelector('.model').textContent.toLowerCase().replace(/[^a-z0-9]/g,'') === uEk); })[0] || null;
+      }
       if (uCard && uCard.classList.contains('pc')) {
         uCard.classList.remove('hide');
         setTimeout(function(){ openDetail(uCard); }, 120);
@@ -4159,7 +4163,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var model = tx(c.querySelector('.model')), brand = tx(c.querySelector('.brand')), cat = tx(c.querySelector('.pcat'));
     var price = tx(c.querySelector('.amt')), cur = tx(c.querySelector('.cur')) || 'USD';
     var st = c.querySelector('[data-copy]'), stock = st ? st.getAttribute('data-copy') : '';
-    var url = location.origin + location.pathname + (id ? '#' + id : '');
+    var url = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'urun/' + stock + (['12121027'].indexOf(stock) > -1 ? '-' + model.toLowerCase().replace(/[^a-z0-9]+/g,'-') : '');
     var t = '*' + model + '* · ' + brand + '\n' + cat + '\nFiyat: *' + price + ' ' + cur + '*' + (stock ? '\nStok kodu: ' + stock : '') + '\n' + url;
     var wa = function(){ window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
     var im = c.querySelector('.pimg img');
