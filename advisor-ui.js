@@ -341,7 +341,7 @@ const ZONES={
 };
 /* Mekâna uymayan ürünler: camide ve konuşma alanlarında bas ağırlıklı sütun, tünel/exproof boru, gişe ve enstrüman mikrofonu gibi */
 const HAYIR=(()=>{const m=re=>d=>re.test(d.p.m),bas=d=>d.type==='array sutun hoparlor',ozel=m(/^(?:TUN70T|DP-25EEXT)$/),gise=m(/^GM-20P$/),ens=d=>/enstruman/.test(d.type)||d.p.m==='IEM 5120',guc=d=>/power mikser/.test(d.s0),veya=(...f)=>d=>f.some(x=>x(d));return{
- mosque:{column:bas,horn:veya(ozel,m(/^OUT-2\d0T$/)),pulpit:gise,mixamp:guc,membrane:d=>/^ct\d/.test(d.s0)},
+ mosque:{column:bas,horn:veya(ozel,m(/^OUT-2\d0T$/)),pulpit:gise,membrane:d=>/^ct\d/.test(d.s0)},
  campus:{column:bas,horn:ozel,pulpit:gise,wireless:ens,mixamp:guc},school:{horn:ozel,pulpit:gise,wireless:ens,wiredmic:m(/^(?:GM-20P|CAM 4|CB-1[03]0)$/),mixamp:guc},
  meeting:{column:bas,pulpit:gise,wireless:ens},mall:{column:bas,mixamp:guc},other:{column:bas},residence:{horn:ozel,mixamp:guc},gym:{wireless:ens},restaurant:{wireless:ens},
  hospital:{mixamp:guc},clinic:{mixamp:guc},factory:{mixamp:guc},warehouse:{mixamp:guc},office:{mixamp:guc}}})();
@@ -587,7 +587,7 @@ function route(q){
  if(ac&&!mh.length){const d=modelHits(ac[1]).find(x=>x.parts);if(d){parts=d;F={...blank(),q};return go('find')}}
  F=mh.length?{...blank(),q,model:true}:smart(q);go('find');
 }
-function setVenue(v,u){P.venue=v;P.use=u||USE0(v);openZone=Object.keys(zones())[0];zoneBrand=zoneSort='';zoneAll=false;save();go('project')}
+function setVenue(v,u){P.venue=v;P.use=u||USE0(v);openZone='';zoneBrand=zoneSort='';zoneAll=false;save();go('project')}
 function item(id){const[z,...r]=id.split('|');const d=byId.get(r.join('|'));return[z,d,P.items.find(x=>x.zone===z&&x.d===d)]}
 function setQty(id,q){const x=item(id)[2];if(!x)return;if(q<1)P.items=P.items.filter(y=>y!==x);else x.q=Math.min(9999,Math.floor(q));save();redraw()}
 function fav(d,q){if(!window.mkFavAdd)return false;try{window.mkFavAdd({k:d.p.s||d.p.m,g:d.g,i:d.i,...(q?{q}:{})});return true}catch{return false}}
@@ -601,7 +601,7 @@ const ACT={
  filters:()=>{filtersOpen=!filtersOpen;$('.cz-find').classList.toggle('open',filtersOpen);$('.cz-fb')?.setAttribute('aria-expanded',filtersOpen)},spec:()=>{specMode=!specMode;F=blank();parts=null;go('find');$(specMode?'#cz-spec':'#cz-find')?.focus()},
  fdone:()=>{ACT.filters();body.scrollTop=0},
  color:id=>{touch();F.color=F.color===id?'':id;drawFind()},
- venue:id=>setVenue(id),venue0:()=>{P.venue='';go('project')},use:id=>{P.use=id;openZone=Object.keys(zones())[0];zoneBrand=zoneSort='';zoneAll=false;save();redraw()},
+ venue:id=>setVenue(id),venue0:()=>{P.venue='';go('project')},use:id=>{P.use=id;openZone='';zoneBrand=zoneSort='';zoneAll=false;save();redraw()},
  zone:id=>{const was=openZone===id;openZone=was?'':id;zoneBrand=zoneSort='';zoneAll=false;redraw();if(!was){const e=$('[data-zone="'+id+'"]'),r=e.getBoundingClientRect(),b=body.getBoundingClientRect();if(r.top<b.top||r.top>b.bottom-240)body.scrollTop+=r.top-b.top-12}},zall:()=>{zoneAll=true;redraw()},
  pick:id=>{const[z,d]=item(id);P.items.push({d,q:1,zone:z});save();redraw()},inc:id=>setQty(id,item(id)[2].q+1),dec:id=>setQty(id,item(id)[2].q-1),rm:id=>setQty(id,0),
  tosum:()=>$('#cz-sum').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),
