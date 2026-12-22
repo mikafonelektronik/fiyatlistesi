@@ -202,6 +202,14 @@
       if (yer) { docs = docs.filter(function(d){ return yer.indexOf(String(d.p.s))!==-1; }); docs.voc = voc; }
       if (!nq) return {results: yer ? docs.slice().sort(function(a,b){ return yer.indexOf(String(a.p.s))-yer.indexOf(String(b.p.s)); }).map(function(d){ return {d:d, score:1, why:'cami'}; }) : [], mode: yer?'tam':'yok'};
     }
+    /* "dış mekan hoparlörü": Çözüm Merkezi'nin dış mekân / IP korumalı listesi */
+    var DIS = /\b(dis (mekan|ortam|cephe)|acik alan|bahce|outdoor)\w*/g;
+    if (!yer && api.yer && api.yer.dis && DIS.test(nq)) {
+      yer = api.yer.dis;
+      nq = nq.replace(DIS,' ').replace(/\b(uygun|icin|tipi|kullan)\w*/g,' ').replace(/\s+/g,' ').trim();
+      docs = docs.filter(function(d){ return yer.indexOf(String(d.p.s))!==-1; }); docs.voc = voc;
+      if (!nq) return {results: docs.map(function(d){ return {d:d, score:1, why:'dis'}; }), mode:'tam'};
+    }
     var ham = nq.split(' ').filter(Boolean), qt = [];
     ham.forEach(function(t){ var y = yorumla(voc, t); qt = qt.concat(y.t); });
     if (!qt.length && maxPrice===null) return {results:[], mode:'bos'};

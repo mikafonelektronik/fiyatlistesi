@@ -209,7 +209,7 @@ const KIND=[
 const K=Object.fromEntries(KIND.map(k=>[k.id,k]));KIND.forEach(k=>k.count=docs.filter(k.test).length);
 const FAMK=id=>{const f=FAM.find(x=>x[0]===id);return{id:'fam:'+id,label:f[1],test:d=>inG(d,f[2]),fam:id}};
 const kindOf=id=>!id?null:id.startsWith('fam:')?FAMK(id.slice(4)):K[id];
-const FEAT={v100:['100V hatlı',d=>d.v100,/\b100v\b/],en54:['EN54',d=>/\ben54/.test(d.txt),/\ben54(?: 24| 16| 4)?\b/],outdoor:['Dış mekân / IP korumalı',d=>/\bIP\s*X?\s*\d\d|su geçirmez|neme dayan|nemli alan|açık alan hoparl/i.test(d.all),/\bdis (?:mekan|ortam|cephe)\w*|\bbahce\w*|\bacik alan\w*|\bsu gecirmez\w*|\boutdoor\b|\bavlu\w*/],
+const FEAT={v100:['100V hatlı',d=>d.v100,/\b100v\b/],en54:['EN54',d=>/\ben54/.test(d.txt),/\ben54(?: 24| 16| 4)?\b/],outdoor:['Dış mekân / IP korumalı',d=>/\bIP\s*X?\s*\d\d|su geçirmez|neme dayan|nemli alan|dış mek[aâ]nda kullan|açık alan hoparl/i.test(d.all),/\bdis (?:mekan|ortam|cephe)\w*|\bbahce\w*|\bacik alan\w*|\bsu gecirmez\w*|\boutdoor\b|\bavlu\w*/],
  portable:['Şarjlı / taşınabilir',d=>d.g===4&&/\bsarjli|\bakulu|\btasinabilir|\bbatarya/.test(d.txt),/\b(?:sarjli|akulu|bataryali|tasinabilir|mobil|portatif|seyyar(?= hoparlor))\b/],
  active:['Aktif',d=>/\baktif\b/.test(d.txt),/\baktif\b/],passive:['Pasif',d=>/\bpasif\b/.test(d.txt),/\bpasif\b/],bt:['Bluetooth',d=>/bluetooth|\bbt\b/.test(d.txt)&&!/opsiyonel bluetooth/.test(d.txt),/\bbluetooth\w*|\bbt\b/]};
 const COLORS=['Siyah','Beyaz','Gri'];
@@ -365,7 +365,7 @@ const CAMI=[...uygun('mosque','column'),...uygun('mosque','horn'),...ROLE.driver
 const MINARE=[...uygun('mosque','horn'),...ROLE.driver.rows,...ROLE.bell.rows,...uygun('mosque','membrane')];
 const YER={cami:['Cami için uygun',new Set(CAMI)],minare:['Minare için uygun',new Set(MINARE)]};
 /* Ana arama da aynı ayıklanmış listeyi kullanır */
-if(window.MikafonSearch)window.MikafonSearch.yer={cami:[...new Set(CAMI)].map(d=>String(d.p.s)),minare:[...new Set(MINARE)].map(d=>String(d.p.s))};
+if(window.MikafonSearch)window.MikafonSearch.yer={cami:[...new Set(CAMI)].map(d=>String(d.p.s)),minare:[...new Set(MINARE)].map(d=>String(d.p.s)),dis:docs.filter(FEAT.outdoor[1]).map(d=>String(d.p.s))};
 const zones=()=>P.use==='emergency'?ZONES.emergency:P.venue==='mosque'?ZONES.mosque:P.use==='meeting'?ZONES.meeting:P.use==='live'&&!['wedding','stage'].includes(P.venue)?ZONES.stage:ZONES[P.venue]||ZONES.other;
 
 /* ---------- Durum ---------- */
