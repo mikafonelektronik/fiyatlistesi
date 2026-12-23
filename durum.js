@@ -68,6 +68,12 @@
     function satir(s, x, ust, z, b, L, renk, ls){ yaz(z, b); aralik(ls ? ls * z : 0); c.fillStyle = renk; c.fillText(s, x, ust + (L - 1.4 * z) / 2 + 1.05 * z); aralik(0); }
     function kutu(x, y, w, h, r){ var a = typeof r === 'number' ? [r, r, r, r] : r; c.beginPath(); c.moveTo(x + a[0], y); c.arcTo(x + w, y, x + w, y + h, a[1]); c.arcTo(x + w, y + h, x, y + h, a[2]); c.arcTo(x, y + h, x, y, a[3]); c.arcTo(x, y, x + w, y, a[0]); c.closePath(); }
     function bol(s, z, b, w){ var k = s.split(' '), o = [], t = ''; k.forEach(function(q){ var y = t ? t + ' ' + q : q; if (t && en(y, z, b) > w) { o.push(t); t = q; } else t = y; }); if (t) o.push(t); return o; }
+    /* birden çok satıra bölünen bilgi, satır sayısı artmıyorsa virgülden bölünür */
+    function virgul(s, z, w){
+      var o = bol(s, z, true, w), k = [], t = ''; if (o.length < 2) return o;
+      s.replace(/, /g, ',\u0001').split('\u0001').forEach(function(q){ var y = t ? t + ' ' + q : q; if (t && en(y, z, true) > w) { k.push(t); t = q; } else t = y; }); k.push(t);
+      return k.length === o.length && k.every(function(q){ return en(q, z, true) <= w; }) ? k : o;
+    }
     function dengeli(s, z, w){ var n = bol(s, z, false, w).length, lo = w / 2, hi = w, m; if (n < 2) return bol(s, z, false, w); for (var i = 0; i < 9; i++) { m = (lo + hi) / 2; if (bol(s, z, false, m).length > n) lo = m; else hi = m; } return bol(s, z, false, hi); }
 
     /* bilgi satırları: kısalar iki sütun, uzunlar tam satır */
@@ -86,7 +92,7 @@
       var y = 62 + 36 + 50 + 14 + mz * 1.08 + ds.length * z * 1.35 + 30, rs = [], pd = f * .36 * k;
       y = Math.max(340, y); var ky = y; y += g + 84 + 14;          /* kutu hep aynı yerden başlar */
       sat.forEach(function(r, i){
-        var t = r.map(function(q){ return bol(q[1], f, true, r.length > 1 ? SUT : IC); });
+        var t = r.map(function(q){ return virgul(q[1], f, r.length > 1 ? SUT : IC); });
         var hh = pd * 2 + f * .8 * 1.3 + Math.max.apply(null, t.map(function(v){ return v.length; })) * f * 1.3 + (i < sat.length - 1 ? 2 : 0);
         rs.push({y: y, h: hh, t: t, r: r}); y += hh;
       });
