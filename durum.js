@@ -2,7 +2,7 @@
    Yerleşimi gizli bir şablonda tarayıcı hesaplar, sonra aynı yerlere tuvale çizilir. */
 (function(){
   'use strict';
-  var W = 1080, H = 1920, SUR = '?v=20261223c';
+  var W = 1080, H = 1920, SUR = '?v=20261223e';
   var bellek = {}, dlg, acik = null, dosya = null, sira = 0, fiyatli = true, hazir = null, SIM = null, LOGO = null;
 
   /* ---------- ürün bilgisi ---------- */
