@@ -703,6 +703,13 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 @media (prefers-reduced-motion:reduce){.gcard .dl{animation:none!important}}
 </style>
 <style id="gun-esit">@media (min-width:960px),(min-width:700px) and (orientation:portrait){.upd-h>summary{box-sizing:border-box;width:var(--gun-en,363px);min-width:max-content;min-height:40px;padding:8px 14px;border-radius:12px;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.08)}.upd-h .upd-p{box-sizing:border-box;width:var(--gun-en,363px);min-width:0;max-width:none;border-radius:12px;border-color:rgba(255,255,255,.14)}.upd-h .upd-gbtn{box-sizing:border-box;display:flex;width:100%;border-radius:12px}.upd-h .upd-gbtn::after{margin-left:auto}}</style>
+<style id="basma">/* düğmeye basınca çok hafif küçülme; ölçü ve yerleşim değişmez */
+:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top){-webkit-tap-highlight-color:transparent;transition:scale .14s cubic-bezier(.23,1,.32,1),transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.kp,.maps-link,.cmpbar button,.top):active{scale:var(--bas,.95)}
+:is(.pager a,.upd-h summary,.hints-s,.gcard):active{scale:var(--basb,.985)}
+@media (pointer:coarse){:root{--bas:.9;--basb:.97}}/* telefon ve tablette daha belirgin */
+@media (prefers-reduced-motion:reduce){:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top):active{scale:none}}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
 </head><body>
 
 <header class="bar" style="margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))">

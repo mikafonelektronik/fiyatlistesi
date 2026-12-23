@@ -615,6 +615,13 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 @media (min-width:700px){.pd.cmp-mode .pc-clone{grid-template-rows:auto 1fr;align-content:start}.pd.cmp-mode .pc-clone .pimg img{height:250px}}
 @media print{.acts .lnk{display:none!important}}
 </style>
+<style id="basma">/* düğmeye basınca çok hafif küçülme; ölçü ve yerleşim değişmez */
+:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top){-webkit-tap-highlight-color:transparent;transition:scale .14s cubic-bezier(.23,1,.32,1),transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.kp,.maps-link,.cmpbar button,.top):active{scale:var(--bas,.95)}
+:is(.pager a,.upd-h summary,.hints-s,.gcard):active{scale:var(--basb,.985)}
+@media (pointer:coarse){:root{--bas:.9;--basb:.97}}/* telefon ve tablette daha belirgin */
+@media (prefers-reduced-motion:reduce){:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top):active{scale:none}}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
 </head><body>
 
 <header class="bar">
