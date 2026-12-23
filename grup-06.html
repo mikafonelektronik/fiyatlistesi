@@ -3068,7 +3068,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     var t = '*' + model + '* · ' + brand + '\n' + cat + (price ? (fiyatli ? '\nFiyat: *' + price + ' ' + cur + '*' : '') : (not ? '\n' + not : '')) + (stock ? '\nStok kodu: ' + stock : '') + '\n' + url;
     var wa = function(){ window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
     var im = c.querySelector('.pimg img');
-    if (im && navigator.share && navigator.canShare) {
+    if (im && navigator.share && navigator.canShare && matchMedia('(pointer:coarse)').matches) {  /* bilgisayarda paylaşım menüsünde WhatsApp yok, doğrudan açılır */
       fetch(im.currentSrc || im.src).then(function(r){ return r.blob(); }).then(function(bl){
         var f = new File([bl], model.replace(/[^\w-]+/g,'_') + '.jpg', {type: bl.type || 'image/jpeg'});
         if (navigator.canShare({files:[f]})) return navigator.share({files:[f], text:t});
