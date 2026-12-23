@@ -6,9 +6,9 @@
 <meta property="og:description" content="Profesyonel Işık ve DMX Sistemleri ürünleri, teknik özellikler ve fiyatlar.">
 
 <title>Profesyonel Işık ve DMX Sistemleri Fiyatları | Mikafon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.ttf?v=20261222') format('truetype')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.ttf?v=20261222') format('truetype')}
+<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Poppins-Medium.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Poppins-SemiBold.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.woff2') format('woff2')}@font-face{font-family:'Poppins Yedek';font-weight:400;src:local('Arial'),local('Liberation Sans');size-adjust:104.13%;ascent-override:100.84%;descent-override:33.61%;line-gap-override:9.6%}@font-face{font-family:'Poppins Yedek';font-weight:600 800;src:local('Arial Bold'),local('Liberation Sans Bold');size-adjust:101.06%;ascent-override:103.89%;descent-override:34.63%;line-gap-override:9.89%}@font-face{font-family:'Poppins Yedek R';font-weight:400;src:local('Roboto');size-adjust:107.77%;ascent-override:97.43%;descent-override:32.48%;line-gap-override:9.28%}@font-face{font-family:'Poppins Yedek R';font-weight:600 800;src:local('Roboto Bold');size-adjust:107.29%;ascent-override:97.87%;descent-override:32.62%;line-gap-override:9.32%}
+
 /* Mikafon — online katalog */
 :root{
   --ink:#0a1a2f; --navy:#0f2a4a; --navy-2:#143a64; --blue:#1d5fae; --cyan:#19b4e6; --cyan-soft:#d9f3fc;
@@ -18,13 +18,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Poppins Yedek','Poppins Yedek R','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.display{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto}
-.mono{font-family:'Poppins',sans-serif}
+.mono{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
 /* ---------- top bar ---------- */
@@ -61,7 +61,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .hints button:hover{background:rgba(255,255,255,.16)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;margin-top:26px}
 .stat{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-.stat b{display:block;font-family:'Poppins',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
+.stat b{display:block;font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
 .stat span{font-size:13px;color:#9fb6d1}
 
 /* ---------- results ---------- */
@@ -79,7 +79,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .rcard .tx{min-width:0;flex:1}
 .rcard .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard .tx small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcard .pr{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
+.rcard .pr{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
 .empty{padding:28px;border-radius:18px;background:var(--card);color:var(--mute);text-align:center;box-shadow:var(--shadow)}
 
 /* ---------- section heads ---------- */
@@ -98,7 +98,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .gcard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
 .gi{width:56px;height:56px;border-radius:16px;background:var(--cyan-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
 .gi svg{width:30px;height:30px}
-.num{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.num{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
 .gcard h3{font-size:19px;line-height:1.25;margin:0;font-weight:650;position:relative;z-index:1}
 .gcard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .meta{font-size:14px;color:var(--mute)}
@@ -123,7 +123,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .ghero{position:relative;background:var(--navy);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));overflow:hidden}
 .ghero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 360px at 100% 0%,rgba(25,180,230,.3),transparent 60%);}
 .ghero .wrap{position:relative;padding:44px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}
-.ghero .big{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
+.ghero .big{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
 .ghero .crumb{font-size:13px;color:#9fb6d1;margin-bottom:10px}
 .ghero .crumb a{color:#cfe9f7;border-bottom:1px solid rgba(255,255,255,.25)}
 .ghero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;max-width:none;white-space:nowrap}
@@ -148,7 +148,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .pc.flash{outline:3px solid var(--cyan);outline-offset:4px}
 .pc.hide{display:none}
 .pimg{position:relative;border:0;padding:0;margin:0;background:#fff;display:flex;align-items:center;justify-content:center;min-height:100%;cursor:zoom-in;padding:14px}
-.pimg img{max-height:250px;width:100%;object-fit:contain;transition:transform .35s ease}
+.pimg img{height:auto;max-height:250px;width:100%;object-fit:contain;transition:transform .35s ease}
 .pimg:hover img{transform:scale(1.04)}
 .pimg .none{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9aa6b8;font-size:12px}
 .pimg .none svg{width:34px;height:34px}
@@ -159,7 +159,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .model{font-size:21px;font-weight:700;margin:2px 0 0;line-height:1.15;overflow-wrap:anywhere}
 .stock{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--sand);border:1px dashed #cfd7e3;border-radius:10px;padding:6px 10px;font-size:14px;color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s}
 .stock:hover{background:var(--cyan-soft);border-color:var(--cyan)}
-.stock .k{font-family:'Poppins',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
+.stock .k{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
 .stock svg{width:16px;height:16px;color:var(--blue)}
 .specs{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:#26324a}
 .specs li{position:relative;padding-left:16px;overflow-wrap:anywhere}
@@ -168,7 +168,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .acc b{color:#40506b;font-weight:600}
 .prow{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:6px;border-top:1px solid #dfe5ee;padding-top:14px}
 .price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.price .amt{font-family:'Poppins',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price .amt{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .price .cur{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.08em}
 .price.na .amt{color:var(--mute);font-size:24px}
 .stag{font-size:12px;color:#9a5a00;background:#fff4e0;border-radius:999px;padding:4px 10px;font-weight:600}
@@ -257,7 +257,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 /* marka filtresi */
 .bchips{margin-top:6px}
-.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .bchips button span{font-weight:500;color:var(--mute);font-size:12px}
 .bchips button:hover{border-color:var(--cyan)}
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
@@ -269,31 +269,31 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .qrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .qform label{display:grid;gap:6px;min-width:0}
 .qform label span{font-size:13px;font-weight:600;color:var(--ink)}
-.qform input,.qform textarea{font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.qform input,.qform textarea{font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
 .qform textarea{resize:vertical}
 .qform input:focus,.qform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qact{display:flex;justify-content:flex-end}
-.qbtn{font:600 15px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+.qbtn{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
 .qbtn:hover{filter:brightness(.95)}
 @media (max-width:640px){.qrow{grid-template-columns:1fr}.qbtn{width:100%}.qact{justify-content:stretch}}
 
 .qprod{display:grid;gap:6px}
 .qlbl{font-size:13px;font-weight:600;color:var(--ink)}
 .qsearch{position:relative}
-.qsearch input{width:100%;font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
+.qsearch input{width:100%;font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
 .qsearch input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qres{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:20;max-height:320px;overflow:auto}
-.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins',sans-serif;color:var(--ink);cursor:pointer}
+.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--ink);cursor:pointer}
 .qres button:last-child{border-bottom:0}
 .qres button:hover{background:#eef8fc}
 .qres small{font-weight:500;color:var(--mute);font-size:12px;white-space:nowrap}
 
 .qout{margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:grid;gap:12px}
 .qout-t{margin:0;font-size:14px;color:var(--ink)}
-.qmsg{font:400 14px/1.5 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.qmsg{font:400 14px/1.5 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
 .qact2{gap:10px;flex-wrap:wrap}
 .qbtn{text-decoration:none;display:inline-block;text-align:center}
-.qghost{font:600 15px/1 'Poppins',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
+.qghost{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
 @media (max-width:640px){.qact2 .qbtn,.qact2 .qghost{flex:1 1 100%;width:100%}}
 
 .legal-t{width:100%;border-collapse:collapse;table-layout:auto}
@@ -309,12 +309,12 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .dl-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .dl-card h3{margin:6px 0 4px;font-size:18px;color:var(--ink)}
 .dl-card p{margin:0;font-size:14px;color:#3d4b63}
-.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
 .dl-btn svg{width:20px;height:20px}
 .dl-btn:hover{background:var(--blue)}
 @media (max-width:760px){.dls{grid-template-columns:1fr}}
 
-button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
+button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 .dl-msg{margin:0;font-size:13px;color:var(--mute);width:100%}
 
 .hero-dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
@@ -362,20 +362,20 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 @media (min-width:1100px){.cmp-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}}
 
 /* karşılaştır düğmesi */
-.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
+.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
 .cmp:hover{border-color:var(--cyan)}
 .cmp.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 
 /* karşılaştırma çubuğu */
 .cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-hover);font-size:14px;white-space:nowrap}
-.cmpgo{font:600 14px/1 'Poppins',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.cmpgo{font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .cmpgo:disabled{opacity:.45;cursor:not-allowed}
 
 /* alt gezinme (yalnızca mobil) */
 .bnav{display:none}
 @media (max-width:760px){
   .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;box-shadow:0 -6px 20px rgba(10,26,47,.18)}
-  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
+  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
   .bnav svg{width:22px;height:22px}
   body{padding-bottom:78px}
   .cmpbar{bottom:88px}
@@ -403,11 +403,11 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fav.on{color:#e0463c;border-color:#f3c4bf;background:#fff5f4}
 .fav.on .ho{display:none}
 .fav.on .hf{display:block}
-.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
+.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
 .favopen svg{width:18px;height:18px;fill:#e0463c}
 .favopen b{background:var(--navy);color:#fff;border-radius:999px;padding:3px 7px;font-size:12px;margin-left:2px}
 @media (max-width:760px){ .favopen{bottom:88px;left:12px} }
-.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .fl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .fl .th{width:64px;height:64px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fl .th img{max-width:100%;max-height:100%;object-fit:contain}
@@ -415,9 +415,9 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fl small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl .pr{font-weight:700;font-size:14px;white-space:nowrap}
 .fl-empty{color:var(--mute);font-size:14px;padding:20px 4px}
-.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins',sans-serif;color:var(--mute);cursor:pointer}
+.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--mute);cursor:pointer}
 
-.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 
 /* fotoğrafsız ürün: grup ikonu */
 .pimg .none.noimg{color:#b6c6d8;gap:0}
@@ -425,7 +425,7 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 
 /* ===== v62: Listem yazdırılabilir teklif taslağı ===== */
 .pl-head{display:none;margin:0 0 12px;font-size:14px;color:#0a1a2f}
-.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
 @media print{
   body:has(#pd[open]) > *:not(#pd){display:none!important}
   body:has(#pd[open]) .fl-print,body:has(#pd[open]) .qd,body:has(#pd[open]) .qu,body:has(#pd[open]) .fl-disc-row select{display:none!important}
@@ -515,7 +515,7 @@ input[type=search]::selection{background:#c9d1de;color:inherit}
 input[type=search]::-webkit-input-placeholder{opacity:1}
 
 /* ===== datasheet rozeti (kalbin yanında) ===== */
-.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;cursor:pointer}
 .acts .dsh:hover{border-color:var(--cyan);color:var(--blue)}
 .acts .dsh svg{width:18px;height:18px;flex:none}
 .acts .dsh.ic{width:38px;padding:0;justify-content:center}
@@ -583,10 +583,39 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </style>
 <style id="tip-satir">.tools>.wrap>.fsat{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;padding:0 2px}.fsat .bchips{margin:0!important;padding:0!important;min-width:0}.fsat .bchips button:first-child{min-width:88px;justify-content:center}.fsat .bchips button span{text-align:center}.fsat .bchips button:disabled{opacity:.42;cursor:default;border-color:var(--line)}.fsec{display:none}@media(max-width:640px){.tools>.wrap>.fsat{display:none}.tools>.wrap>.fsec{align-self:stretch;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 2px}.fsec label{position:relative;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1;color:var(--ink)}.fsec label span{color:var(--mute);flex:none;line-height:1.4}.fsec label b{flex:1;min-width:0;font-weight:600;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsec label svg{width:14px;height:14px;flex:none;color:var(--blue)}.fsec select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:pointer}.fsec label.on{background:var(--cyan);border-color:var(--cyan);color:#fff}.fsec label.on span,.fsec label.on svg{color:#fff}.fsec label:focus-within{outline:2px solid var(--blue);outline-offset:1px}}@media print{.fsec{display:none!important}}</style>
 <style id="mavi-bolum">@media(min-width:761px){.ghero .wrap{min-height:0;height:176px;padding:0;gap:32px}.ghero .big{font-size:132px;min-width:0}.ghero h1{font-size:clamp(28px,3.4vw,40px)}}</style>
-<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.favopen{display:none!important}.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
+<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.favopen{display:none!important}.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
 <style id="alt-gezinme">.pager{align-items:stretch}.pager .home{border-radius:12px;justify-content:center}</style>
 <style id="acc-pill">.pbody>.acc{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#f4f7fb;border-radius:8px;padding:4px 10px;margin:0;font-size:12.5px;color:#26324a}.pbody>.acc b{font-weight:700;color:#2f5daa}</style><style id="renk-satir">.pbody>.acc.rk{gap:4px 10px;flex-wrap:wrap}.rk .rc{display:inline-flex;align-items:center;gap:4px}.rk .sw{margin:0;flex:none}.rk .kp{position:relative;display:inline-flex;align-items:center;gap:5px;height:21px;margin:-1px 0 -1px 4px;padding:0 7px;border:1px dashed #cfd7e3;border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:12px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s}.rk .kp::after{content:"";position:absolute;inset:-9px -6px}.rk .kp:hover{background:var(--cyan-soft);border-color:var(--cyan)}.rk .kp svg{width:13px;height:13px;color:var(--blue)}@media print{.rk .kp svg{display:none}}</style>
 <style id="mc-hide-mobile">@media(max-width:760px){.mc-launch{display:none!important}}</style><style id="spec-duzen">.specs li b{font-weight:600;color:inherit}.specs li.st{font-weight:700;color:#0a1a2f}.specs li.st:not(:last-child){padding-bottom:9px;margin-bottom:5px;border-bottom:1px solid #dfe5ee}</style>
+<style>@media (min-width:700px){.gsearch input::placeholder{font-size:13px}}</style><style id="acts-row">@media (min-width:0px){.acts{flex-wrap:wrap!important;gap:8px!important}.acts .cmp{flex:1 1 auto;min-width:120px;max-width:140px;height:44px;margin-top:0;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif!important;padding:0 14px!important;justify-content:center;background:#fff}.acts .fav{flex:0 0 44px;width:44px!important;height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important}.acts .fav svg{width:22px;height:22px}.acts .fav.on{color:#e0463c!important;border-color:#f3c4bf!important;background:#fff5f4!important}.acts .dsh{height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif!important;padding:0 14px!important;flex:0 0 auto}.acts .dsh svg{width:20px;height:20px;color:#1b2a47}.acts .ceb{width:44px;height:44px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;color:#1b2a47}.acts .ceb svg{width:22px;height:auto}}@media (min-width:700px) and (max-width:1279px){html .acts{flex-wrap:nowrap!important;gap:4px!important}html .acts .dsh{width:36px!important;height:36px!important;padding:0!important;justify-content:center}html .acts .dsh span{display:none}html .acts .fav,html .acts .ceb,html .acts .wa,html .acts .cmp{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;flex:0 0 36px!important;padding:0!important}html .acts .cmp svg{width:22px;height:22px}html .acts .wa svg{width:24px;height:24px}}@media (max-width:1279px){.acts .pl{display:none}.acts .cmp{font-size:13px!important;padding:0 6px!important;min-width:0!important;flex:1 1 0!important}.acts{flex-wrap:wrap!important}}@media (min-width:1280px){.acts .cmp{max-width:140px}}</style>
+<style>.acts .cmp{width:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;padding:0!important;color:#111!important}.acts .cmp svg{width:26px;height:26px;display:block}.acts .cmp.on{color:#fff!important;background:var(--cyan)!important;border-color:var(--cyan)!important}</style>
+<style id="zincir">.acts .lnk{box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#1b2a47;cursor:pointer}
+.acts .lnk:hover{border-color:var(--cyan)}
+.pc .acts{flex-wrap:nowrap!important;gap:5px!important}
+.pc:not(.pc-clone) .acts{justify-content:space-between!important}
+.pc .acts .cmp,.pc .acts .fav,.pc .acts .ceb,.pc .acts .lnk,.pc .acts .wa{flex:0 1 40px!important;width:40px!important;min-width:0!important;max-width:40px!important;height:40px!important}
+.pc .acts .dsh{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 9px!important;gap:5px!important}
+.pc .acts .lnk svg{width:22px;height:22px;flex:none}
+.pc .acts .cmp svg,.pc .acts .wa svg{width:24px!important;height:24px!important;flex:none}
+@media (max-width:379px){.pc .acts .dsh{padding:0 7px!important;gap:3px!important;font-size:13px!important}}
+@media (max-width:349px){.pc .acts .dsh{flex:0 1 40px!important;padding:0!important}.pc .acts .dsh span{display:none!important}}
+/* dik tablet ve geniş telefon: sıra kartın iki kenarına dayanır, düğmeler eşit genişler */
+@media (min-width:480px) and (max-width:1000px){.pc:not(.pc-clone) .acts{gap:8px!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pc:not(.pc-clone) .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
+/* yatay tablet */
+@media (min-width:1001px) and (max-width:1279px){.pc:not(.pc-clone) .acts{gap:0!important;justify-content:space-between!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;padding:0!important}.pc:not(.pc-clone) .acts .lnk svg{width:20px;height:20px}.pc:not(.pc-clone) .acts .cmp svg{width:22px!important;height:22px!important}}
+@media (min-width:1150px) and (max-width:1279px){.pc:not(.pc-clone) .acts .dsh{flex:0 0 66px!important;width:66px!important;max-width:66px!important;gap:4px!important;justify-content:center!important;font-size:13px!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
+@media (min-width:1001px) and (max-width:1090px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;border-radius:8px!important}.pc:not(.pc-clone) .acts svg{width:18px!important;height:18px!important}.pc:not(.pc-clone) .acts .wa svg,.pc:not(.pc-clone) .acts .ceb svg{width:20px!important}}
+/* ürün detay penceresi: sıra iki kenara dayanır */
+.pd .pc-clone .acts{justify-content:space-between!important}
+@media (min-width:480px){.pd .pc-clone .acts{gap:8px!important}.pd .pc-clone .acts .cmp,.pd .pc-clone .acts .fav,.pd .pc-clone .acts .ceb,.pd .pc-clone .acts .lnk,.pd .pc-clone .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pd .pc-clone .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pd .pc-clone .acts .dsh span{display:inline!important}}
+/* karşılaştırma: dar sütunlarda hepsi eşit, PDF yalnız simge */
+.pd.cmp-mode .pc-clone .acts{gap:5px!important}.pd.cmp-mode .pc-clone .acts .cmp,.pd.cmp-mode .pc-clone .acts .fav,.pd.cmp-mode .pc-clone .acts .ceb,.pd.cmp-mode .pc-clone .acts .lnk,.pd.cmp-mode .pc-clone .acts .wa,.pd.cmp-mode .pc-clone .acts .dsh{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;padding:0!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:none!important}
+@media (min-width:1001px) and (max-width:1020px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important}}
+.pc .acts .lnk.ok{background:#e9f9ef!important;border-color:#25d366!important;color:#128c4a!important}
+/* karşılaştırma: fotoğraflar aynı yükseklikte, bilgiler aynı hizada başlar */
+@media (min-width:700px){.pd.cmp-mode .pc-clone{grid-template-rows:auto 1fr;align-content:start}.pd.cmp-mode .pc-clone .pimg img{height:250px}}
+@media print{.acts .lnk{display:none!important}}
+</style>
 </head><body>
 
 <header class="bar">
@@ -602,7 +631,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <div class="wrap">
   <div class="big" aria-hidden="true">10</div>
   <div><h1>Profesyonel Işık <br class="d">ve DMX Sistemleri</h1><div class="count">27 ürün · fiyatlar USD ve EURO cinsindendir</div></div>
-</div></section>
+</div></section><script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
+(function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
 <div class="tools"><div class="wrap">
   <label class="gsearch"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><input id="gsearch" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tüm katalogda ara: model, stok kodu, özellik" aria-label="Tüm katalogda ara"></label>
   <span id="count-live" class="count-live">22 / 22 ürün</span>
@@ -611,7 +641,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </div></div>
 <main class="wrap">
   <div class="plist"><article class="pc" id="p0" data-q="bem 7rn 83010132 stager ampul moving head 230w moving head beam efekt: rgb ring gobo: 16 gobo beam açısı: 1,3° dmx: 16 ch, dmx, rdm ağırlık: 10,8kg" data-t="Moving head" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_001.jpg" data-cap="BEM 7RN" aria-label="BEM 7RN görselini büyüt"><img loading="lazy" src="img/g10_001.jpg" alt="BEM 7RN"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_001.jpg" data-cap="BEM 7RN" aria-label="BEM 7RN görselini büyüt"><img loading="lazy" src="img/g10_001.jpg" width="616" height="772" alt="BEM 7RN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Ampul Moving Head</span></div>
     <h3 class="model">BEM 7RN</h3>
@@ -637,7 +667,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p1" data-q="bem 10r 83010135 stager led moving head 295w moving head beam işık: 480.000 lux@10m, 8000k efekt: rgb ring gobo: 16 gobo beam açısı: 2° dmx: 15/17 ch, dmx, rdm ağırlık: 10,8kg" data-t="Moving head" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_002.jpg?v=2" data-cap="BEM 10R" aria-label="BEM 10R görselini büyüt"><img loading="lazy" src="img/g10_002.jpg?v=2" alt="BEM 10R"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_002.jpg?v=2" data-cap="BEM 10R" aria-label="BEM 10R görselini büyüt"><img loading="lazy" src="img/g10_002.jpg?v=2" width="417" height="647" alt="BEM 10R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Moving Head</span></div>
     <h3 class="model">BEM 10R</h3>
@@ -663,7 +693,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p2" data-q="bem 20cmy 83010145 stager led moving head 400w led bsw cmy cto moving head gövde: alüminyum koruma: ip66 beam açısı: 3° - 38° dmx: dmx512, rdm ağırlık: 30,5kg" data-t="Moving head" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_003.jpg" data-cap="BEM 20CMY" aria-label="BEM 20CMY görselini büyüt"><img loading="lazy" src="img/g10_003.jpg" alt="BEM 20CMY"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_003.jpg" data-cap="BEM 20CMY" aria-label="BEM 20CMY görselini büyüt"><img loading="lazy" src="img/g10_003.jpg" width="609" height="1000" alt="BEM 20CMY"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Moving Head</span></div>
     <h3 class="model">BEM 20CMY</h3>
@@ -689,7 +719,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p3" data-q="wash 280 83010020 stager led moving head wash 7×40w rgbw moving head wash işık: osram led beam açısı: 9° - 44°, 0,8 saniye dmx: 11/17/18/38 ch protokol: dmx, rdm, artnet, klingnet, sacn network protocol ağırlık: 8,9kg" data-t="Moving head" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_004.jpg" data-cap="WASH 280" aria-label="WASH 280 görselini büyüt"><img loading="lazy" src="img/g10_004.jpg" alt="WASH 280"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_004.jpg" data-cap="WASH 280" aria-label="WASH 280 görselini büyüt"><img loading="lazy" src="img/g10_004.jpg" width="445" height="566" alt="WASH 280"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Moving Head Wash</span></div>
     <h3 class="model">WASH 280</h3>
@@ -715,7 +745,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p4" data-q="wash 760r 83010025 stager led moving head wash 19×40w cmy/rgbw moving head wash işık: osram led beam açısı: 4° - 60°, 1,7 saniye dmx: 21/35/78/97 ch protokol: dmx, rdm, artnet, klingnet, sacn network protocol ağırlık: 20,5kg" data-t="Moving head" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_005.jpg" data-cap="WASH 760R" aria-label="WASH 760R görselini büyüt"><img loading="lazy" src="img/g10_005.jpg" alt="WASH 760R"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_005.jpg" data-cap="WASH 760R" aria-label="WASH 760R görselini büyüt"><img loading="lazy" src="img/g10_005.jpg" width="724" height="1000" alt="WASH 760R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Moving Head Wash</span></div>
     <h3 class="model">WASH 760R</h3>
@@ -741,7 +771,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p5" data-q="par 180e 83012186 stager led par 18×10w rgbw led par gövde: abs efekt: rgb ring beam açısı: 25°/45° dmx: 4/8 ch boyut: 210×210×80mm ağırlık: 1,5kg" data-t="LED par" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_83012186.jpg?v=2" data-cap="PAR 180E" aria-label="PAR 180E görselini büyüt"><img loading="lazy" src="img/g10_83012186.jpg?v=2" alt="PAR 180E"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_83012186.jpg?v=2" data-cap="PAR 180E" aria-label="PAR 180E görselini büyüt"><img loading="lazy" src="img/g10_83012186.jpg?v=2" width="522" height="558" alt="PAR 180E"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Par</span></div>
     <h3 class="model">PAR 180E</h3>
@@ -768,7 +798,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p6" data-q="tf-100 pc 16510470 stager tiyatro spot projektör camlı led tiyatro aydınlatma güç: gerçek 100w işık: 3200k, 50.000 saat açı: 10-35° soğutma: fansız, 0db çalışma dimmer: 24k, flick yapmayan led dimmer boyut: 456×236×166mm ağırlık: 4,8kg" data-t="Tiyatro spot" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_007.jpg" data-cap="TF-100 PC" aria-label="TF-100 PC görselini büyüt"><img loading="lazy" src="img/g10_007.jpg" alt="TF-100 PC"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_007.jpg" data-cap="TF-100 PC" aria-label="TF-100 PC görselini büyüt"><img loading="lazy" src="img/g10_007.jpg" width="564" height="504" alt="TF-100 PC"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Tiyatro Spot</span></div>
     <h3 class="model">TF-100 PC</h3>
@@ -794,7 +824,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p7" data-q="tf-100 fr 16510471 stager tiyatro spot fresnel camlı led tiyatro aydınlatma güç: gerçek 100w işık: 3200k, 50.000 saat açı: 10-35° soğutma: fansız, 0db çalışma dimmer: 24k, flick yapmayan led dimmer boyut: 456×236×166mm ağırlık: 4,8kg" data-t="Tiyatro spot" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_008.jpg" data-cap="TF-100 FR" aria-label="TF-100 FR görselini büyüt"><img loading="lazy" src="img/g10_008.jpg" alt="TF-100 FR"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_008.jpg" data-cap="TF-100 FR" aria-label="TF-100 FR görselini büyüt"><img loading="lazy" src="img/g10_008.jpg" width="580" height="482" alt="TF-100 FR"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Tiyatro Spot</span></div>
     <h3 class="model">TF-100 FR</h3>
@@ -820,7 +850,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p8" data-q="tf-200 pc 16510480 stager tiyatro spot projektör camlı led tiyatro aydınlatma güç: gerçek 200w işık: bi color, 3200k, 50.000 saat açı: 10-60° soğutma: bakır borulu, fanlı dimmer: 24k, flick yapmayan led dimmer boyut: 455×265×292mm ağırlık: 8,5kg" data-t="Tiyatro spot" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_009.jpg" data-cap="TF-200 PC" aria-label="TF-200 PC görselini büyüt"><img loading="lazy" src="img/g10_009.jpg" alt="TF-200 PC"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_009.jpg" data-cap="TF-200 PC" aria-label="TF-200 PC görselini büyüt"><img loading="lazy" src="img/g10_009.jpg" width="568" height="492" alt="TF-200 PC"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Tiyatro Spot</span></div>
     <h3 class="model">TF-200 PC</h3>
@@ -846,7 +876,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p9" data-q="tf-200 fr 16510481 stager tiyatro spot fresnel camlı led tiyatro aydınlatma güç: gerçek 200w işık: bi color, 3200k, 50.000 saat açı: 10-60° soğutma: bakır borulu, fanlı dimmer: 24k, flick yapmayan led dimmer boyut: 455×265×292mm ağırlık: 8,5kg" data-t="Tiyatro spot" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_010.jpg?v=2" data-cap="TF-200 FR" aria-label="TF-200 FR görselini büyüt"><img loading="lazy" src="img/g10_010.jpg?v=2" alt="TF-200 FR"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_010.jpg?v=2" data-cap="TF-200 FR" aria-label="TF-200 FR görselini büyüt"><img loading="lazy" src="img/g10_010.jpg?v=2" width="739" height="775" alt="TF-200 FR"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Tiyatro Spot</span></div>
     <h3 class="model">TF-200 FR</h3>
@@ -872,7 +902,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p10" data-q="pfl-200 16510490 stager tiyatro spot led profil spot aydınlatma güç: gerçek 200w işık: 3200k, 500.000 saat lens: 24° sabit soğutma: bakır radyatörlü, 18db fanlı boyut: 640×250×270mm ağırlık: 4,8kg" data-t="Tiyatro spot" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_011.jpg" data-cap="PFL-200" aria-label="PFL-200 görselini büyüt"><img loading="lazy" src="img/g10_011.jpg" alt="PFL-200"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_011.jpg" data-cap="PFL-200" aria-label="PFL-200 görselini büyüt"><img loading="lazy" src="img/g10_011.jpg" width="700" height="700" alt="PFL-200"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Tiyatro Spot</span></div>
     <h3 class="model">PFL-200</h3>
@@ -898,7 +928,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p11" data-q="blind 400 83010210 stager led efekt cob led efekt güç: 4×100w işık: sıcak, soğuk, beyaz efekt: 2 bead kontrol: dmx" data-t="LED efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_012.jpg?v=2" data-cap="BLIND 400" aria-label="BLIND 400 görselini büyüt"><img loading="lazy" src="img/g10_012.jpg?v=2" alt="BLIND 400"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_012.jpg?v=2" data-cap="BLIND 400" aria-label="BLIND 400 görselini büyüt"><img loading="lazy" src="img/g10_012.jpg?v=2" width="614" height="620" alt="BLIND 400"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">LED Efekt</span></div>
     <h3 class="model">BLIND 400</h3>
@@ -924,7 +954,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p12" data-q="rtb 120 83010186 stager retro efekt 4×30w retro cob blinder led gövde: abs işık: altın sarı led, rgb ring i̇ç led: 2×4×8 adet 0,2w rgb dış led: 4×31 adet rgb dmx: 15/35 ch" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/ek_RTB120.jpg" data-cap="RTB 120" aria-label="RTB 120 görselini büyüt"><img loading="lazy" src="img/ek_RTB120.jpg" alt="RTB 120"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_RTB120.jpg" data-cap="RTB 120" aria-label="RTB 120 görselini büyüt"><img loading="lazy" src="img/ek_RTB120.jpg" width="900" height="900" alt="RTB 120"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RTB 120</h3>
@@ -950,7 +980,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p13" data-q="rt 60 83010188 stager retro efekt altıgen retro efekt işık: 60w beyaz led i̇ç led: 72×0,25w rgb, 3&#x27;ü 1 arada dmx: 10/40/73 ch, dmx, rdm boyut: 175×200×210mm ağırlık: 1,6kg" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_015.jpg?v=2" data-cap="RT 60" aria-label="RT 60 görselini büyüt"><img loading="lazy" src="img/g10_015.jpg?v=2" alt="RT 60"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_015.jpg?v=2" data-cap="RT 60" aria-label="RT 60 görselini büyüt"><img loading="lazy" src="img/g10_015.jpg?v=2" width="183" height="174" alt="RT 60"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RT 60</h3>
@@ -976,7 +1006,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p14" data-q="rt 360 83010178 stager retro efekt 3 yapraklı retro efekt işık: 3×60w altın sarı led i̇ç led: 36×3w rgb orta led: 1×40w rgbw hareket: 360 derece iki yönlü sonsuz dönme dmx: 15/20/26 ch, dmx, rdm boyut: 650×650×170mm ağırlık: 8kg" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/ek_RT360.jpg" data-cap="RT 360" aria-label="RT 360 görselini büyüt"><img loading="lazy" src="img/ek_RT360.jpg" alt="RT 360"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_RT360.jpg" data-cap="RT 360" aria-label="RT 360 görselini büyüt"><img loading="lazy" src="img/ek_RT360.jpg" width="540" height="540" alt="RT 360"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RT 360</h3>
@@ -1002,7 +1032,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p15" data-q="rt 200 83010189 stager retro efekt silindir cob efekt işık: 1×200w beyaz led i̇ç led: 36×3w rgb beam açısı: 77° spot açısı: 102° dmx: 12/37 ch, dmx, rdm boyut: 580×500×350mm ağırlık: 11,6kg" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/ek_RT200.jpg?v=2" data-cap="RT 200" aria-label="RT 200 görselini büyüt"><img loading="lazy" src="img/ek_RT200.jpg?v=2" alt="RT 200"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_RT200.jpg?v=2" data-cap="RT 200" aria-label="RT 200 görselini büyüt"><img loading="lazy" src="img/ek_RT200.jpg?v=2" width="599" height="661" alt="RT 200"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RT 200</h3>
@@ -1028,7 +1058,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p16" data-q="rt 750r 83010174 stager retro efekt oval 7&#x27;li retro efekt gövde: metal işık: 7×50w altın sarı led i̇ç led: 126×3w rgb dmx: 4/12/30 ch, dmx, rdm boyut: 564×105×485mm ağırlık: 6kg" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/ek_RT750R.jpg?v=2" data-cap="RT 750R" aria-label="RT 750R görselini büyüt"><img loading="lazy" src="img/ek_RT750R.jpg?v=2" alt="RT 750R"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_RT750R.jpg?v=2" data-cap="RT 750R" aria-label="RT 750R görselini büyüt"><img loading="lazy" src="img/ek_RT750R.jpg?v=2" width="675" height="586" alt="RT 750R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RT 750R</h3>
@@ -1054,7 +1084,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p17" data-q="rt 640r 83010171 stager retro efekt 6&#x27;lı dikey retro efekt işık: 6×40w sıcak beyaz led i̇ç led: 6×4×8 adet 0,2w rgb dış led: 6×31 adet 0,2w rgb hareket: i̇ki yönlü sonsuz döngü dmx: 24/34/64 ch boyut: 403×335×136mm ağırlık: 13,8kg" data-t="Retro efekt" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_019.jpg?v=2" data-cap="RT 640R" aria-label="RT 640R görselini büyüt"><img loading="lazy" src="img/g10_019.jpg?v=2" alt="RT 640R"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_019.jpg?v=2" data-cap="RT 640R" aria-label="RT 640R görselini büyüt"><img loading="lazy" src="img/g10_019.jpg?v=2" width="192" height="647" alt="RT 640R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Retro Efekt</span></div>
     <h3 class="model">RT 640R</h3>
@@ -1080,7 +1110,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p18" data-q="st 8605 83010192 stager strobe rgb led strobe işık: 864 adet 5050 led + 96 adet beyaz led led ömrü: 50.000 saat yenileme hızı: 9000hz koruma: ip66" data-t="Strobe" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/ek_ST8605.jpg?v=2" data-cap="ST 8605" aria-label="ST 8605 görselini büyüt"><img loading="lazy" src="img/ek_ST8605.jpg?v=2" alt="ST 8605"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_ST8605.jpg?v=2" data-cap="ST 8605" aria-label="ST 8605 görselini büyüt"><img loading="lazy" src="img/ek_ST8605.jpg?v=2" width="506" height="346" alt="ST 8605"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Strobe</span></div>
     <h3 class="model">ST 8605</h3>
@@ -1106,7 +1136,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p19" data-q="dmx 192 16780000 stager dmx kontrol dmx ışık kontrol masası kanal: 192 kanal sayfa: 16 kanallı a &amp; b sayfaları programlama: scene, bank, fade, chase boyut: 610×195×150mm ağırlık: 3,6kg" data-t="DMX kontrol" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_021.jpg?v=2" data-cap="DMX 192" aria-label="DMX 192 görselini büyüt"><img loading="lazy" src="img/g10_021.jpg?v=2" alt="DMX 192"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_021.jpg?v=2" data-cap="DMX 192" aria-label="DMX 192 görselini büyüt"><img loading="lazy" src="img/g10_021.jpg?v=2" width="648" height="187" alt="DMX 192"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">DMX Kontrol</span></div>
     <h3 class="model">DMX 192</h3>
@@ -1132,7 +1162,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p20" data-q="dmx 384 16780005 stager dmx kontrol dmx ışık kontrol masası kanal: 384 kanal, 24×16 kanal sahne: 30 bank, her bankta 8 programlanabilir sahne programlama: tap sync, midi, scene, bank, fade, chase boyut: 610×195×150mm ağırlık: 3,6kg" data-t="DMX kontrol" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_022.jpg?v=2" data-cap="DMX 384" aria-label="DMX 384 görselini büyüt"><img loading="lazy" src="img/g10_022.jpg?v=2" alt="DMX 384"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_022.jpg?v=2" data-cap="DMX 384" aria-label="DMX 384 görselini büyüt"><img loading="lazy" src="img/g10_022.jpg?v=2" width="646" height="232" alt="DMX 384"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">DMX Kontrol</span></div>
     <h3 class="model">DMX 384</h3>
@@ -1158,7 +1188,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </svg></a><button class="lnk" type="button" aria-label="Ürün bağlantısını kopyala" title="Bağlantıyı kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6.2.4l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10.5a4.2 4.2 0 0 0-6.2-.4l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg></button><button class="wa" type="button" aria-label="WhatsApp ile gönder" title="WhatsApp ile gönder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg></button></div>
   </div>
 </article><article class="pc" id="p21" data-q="dmx splitter 16780100 stager dmx kontrol 6 çıkışlı dmx sinyal dağıtıcı giriş: 1×dmx512 çıkış: 1×dmx512 direkt, 6 bağımsız güçlendirilmiş i̇zolasyon: giriş/çıkışlarda optik izolasyon sinyal: güçlendirme ve şekillendirme, uzun mesafe iletim" data-t="DMX kontrol" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_023.jpg" data-cap="DMX SPLITTER" aria-label="DMX SPLITTER görselini büyüt"><img loading="lazy" src="img/g10_023.jpg" alt="DMX SPLITTER"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_023.jpg" data-cap="DMX SPLITTER" aria-label="DMX SPLITTER görselini büyüt"><img loading="lazy" src="img/g10_023.jpg" width="332" height="700" alt="DMX SPLITTER"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">DMX Kontrol</span></div>
     <h3 class="model">DMX SPLITTER</h3>
@@ -1185,7 +1215,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p22" data-q="kpjc 83012270 stager truss kelepçe ekspres alüminyum kelepçe boru dış çapı: 45-60mm yük kapasitesi: 80kg gövde genişliği: 25mm birim ağırlık: 320g" data-t="Kelepçe ve halat" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_024.jpg" data-cap="KPJC" aria-label="KPJC görselini büyüt"><img loading="lazy" src="img/g10_024.jpg" alt="KPJC"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_024.jpg" data-cap="KPJC" aria-label="KPJC görselini büyüt"><img loading="lazy" src="img/g10_024.jpg" width="1000" height="1000" alt="KPJC"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Truss Kelepçe</span></div>
     <h3 class="model">KPJC</h3>
@@ -1212,7 +1242,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p23" data-q="kp06 83012260 stager truss kelepçe yüksek mukavemetli alüminyum kelepçe boru dış çapı: 40-52mm yük (25mm gövde)¹: 120kg yük (30mm gövde)¹: 150kg birim ağırlık: 460g" data-t="Kelepçe ve halat" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_025.jpg" data-cap="KP06" aria-label="KP06 görselini büyüt"><img loading="lazy" src="img/g10_025.jpg" alt="KP06"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_025.jpg" data-cap="KP06" aria-label="KP06 görselini büyüt"><img loading="lazy" src="img/g10_025.jpg" width="1000" height="1000" alt="KP06"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Truss Kelepçe</span></div>
     <h3 class="model">KP06</h3>
@@ -1239,7 +1269,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p24" data-q="kp01 83012265 stager truss kelepçe açı ayarlı alüminyum kelepçe boru dış çapı: 40-60mm yük kapasitesi: 100kg katlı halde yükseklik: 28,5mm birim ağırlık: 380g" data-t="Kelepçe ve halat" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_026.jpg" data-cap="KP01" aria-label="KP01 görselini büyüt"><img loading="lazy" src="img/g10_026.jpg" alt="KP01"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_026.jpg" data-cap="KP01" aria-label="KP01 görselini büyüt"><img loading="lazy" src="img/g10_026.jpg" width="1000" height="1000" alt="KP01"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Truss Kelepçe</span></div>
     <h3 class="model">KP01</h3>
@@ -1266,7 +1296,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p25" data-q="baby clamp 2 83012256 stager truss kelepçe demir ışık kancası boru dış çapı: 25-52mm yük kapasitesi: 20kg gövde yüksekliği: 82mm birim ağırlık: 160g" data-t="Kelepçe ve halat" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_027.jpg" data-cap="BABY CLAMP 2" aria-label="BABY CLAMP 2 görselini büyüt"><img loading="lazy" src="img/g10_027.jpg" alt="BABY CLAMP 2"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_027.jpg" data-cap="BABY CLAMP 2" aria-label="BABY CLAMP 2 görselini büyüt"><img loading="lazy" src="img/g10_027.jpg" width="1000" height="1000" alt="BABY CLAMP 2"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Truss Kelepçe</span></div>
     <h3 class="model">BABY CLAMP 2</h3>
@@ -1293,7 +1323,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p26" data-q="kprp 83012254 stager güvenlik halatı çelik güvenlik halatı halat çapı: 4mm halat uzunluğu: 80cm beyan edilen yük²: 30kg bağlantı: karabina" data-t="Kelepçe ve halat" data-b="STAGER">
-  <button class="pimg" type="button" data-zoom="img/g10_028.jpg" data-cap="KPRP" aria-label="KPRP görselini büyüt"><img loading="lazy" src="img/g10_028.jpg" alt="KPRP"></button>
+  <button class="pimg" type="button" data-zoom="img/g10_028.jpg" data-cap="KPRP" aria-label="KPRP görselini büyüt"><img loading="lazy" src="img/g10_028.jpg" width="1000" height="1000" alt="KPRP"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">STAGER</span><span class="pcat">Güvenlik Halatı</span></div>
     <h3 class="model">KPRP</h3>
@@ -2244,9 +2274,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
   });
 })();</script>
-<style>@media (min-width:700px){.gsearch input::placeholder{font-size:13px}}</style><script>(function(){var i=document.querySelector(".gsearch input");if(!i)return;var m=window.matchMedia("(min-width:700px)");var PH="Tüm katalogda ara: model, stok kodu, özellik",WIDE="Tüm katalogda ara: marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?WIDE:PH}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
-<style id="acts-row">@media (min-width:0px){.acts{flex-wrap:wrap!important;gap:8px!important}.acts .cmp{flex:1 1 auto;min-width:120px;max-width:140px;height:44px;margin-top:0;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins',sans-serif!important;padding:0 14px!important;justify-content:center;background:#fff}.acts .fav{flex:0 0 44px;width:44px!important;height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important}.acts .fav svg{width:22px;height:22px}.acts .fav.on{color:#e0463c!important;border-color:#f3c4bf!important;background:#fff5f4!important}.acts .dsh{height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins',sans-serif!important;padding:0 14px!important;flex:0 0 auto}.acts .dsh svg{width:20px;height:20px;color:#1b2a47}.acts .ceb{width:44px;height:44px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;color:#1b2a47}.acts .ceb svg{width:22px;height:auto}}@media (min-width:700px) and (max-width:1279px){html .acts{flex-wrap:nowrap!important;gap:4px!important}html .acts .dsh{width:36px!important;height:36px!important;padding:0!important;justify-content:center}html .acts .dsh span{display:none}html .acts .fav,html .acts .ceb,html .acts .wa,html .acts .cmp{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;flex:0 0 36px!important;padding:0!important}html .acts .cmp svg{width:22px;height:22px}html .acts .wa svg{width:24px;height:24px}}@media (max-width:1279px){.acts .pl{display:none}.acts .cmp{font-size:13px!important;padding:0 6px!important;min-width:0!important;flex:1 1 0!important}.acts{flex-wrap:wrap!important}}@media (min-width:1280px){.acts .cmp{max-width:140px}}</style>
-<style>.acts .cmp{width:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;padding:0!important;color:#111!important}.acts .cmp svg{width:26px;height:26px;display:block}.acts .cmp.on{color:#fff!important;background:var(--cyan)!important;border-color:var(--cyan)!important}</style>
+<script>(function(){var i=document.querySelector(".gsearch input");if(!i)return;var m=window.matchMedia("(min-width:700px)");var PH="Tüm katalogda ara: model, stok kodu, özellik",WIDE="Tüm katalogda ara: marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?WIDE:PH}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
 <script>
 /* WhatsApp ile gönder */
 (function(){
@@ -2276,37 +2304,9 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 })();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
-<script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
-(function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
+
 <script src="advisor-engine.js?v=20261222"></script>
 <script src="advisor-ui.js?v=20261222g"></script>
-<style id="zincir">.acts .lnk{box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#1b2a47;cursor:pointer}
-.acts .lnk:hover{border-color:var(--cyan)}
-.pc .acts{flex-wrap:nowrap!important;gap:5px!important}
-.pc:not(.pc-clone) .acts{justify-content:space-between!important}
-.pc .acts .cmp,.pc .acts .fav,.pc .acts .ceb,.pc .acts .lnk,.pc .acts .wa{flex:0 1 40px!important;width:40px!important;min-width:0!important;max-width:40px!important;height:40px!important}
-.pc .acts .dsh{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 9px!important;gap:5px!important}
-.pc .acts .lnk svg{width:22px;height:22px;flex:none}
-.pc .acts .cmp svg,.pc .acts .wa svg{width:24px!important;height:24px!important;flex:none}
-@media (max-width:379px){.pc .acts .dsh{padding:0 7px!important;gap:3px!important;font-size:13px!important}}
-@media (max-width:349px){.pc .acts .dsh{flex:0 1 40px!important;padding:0!important}.pc .acts .dsh span{display:none!important}}
-/* dik tablet ve geniş telefon: sıra kartın iki kenarına dayanır, düğmeler eşit genişler */
-@media (min-width:480px) and (max-width:1000px){.pc:not(.pc-clone) .acts{gap:8px!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pc:not(.pc-clone) .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
-/* yatay tablet */
-@media (min-width:1001px) and (max-width:1279px){.pc:not(.pc-clone) .acts{gap:0!important;justify-content:space-between!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;padding:0!important}.pc:not(.pc-clone) .acts .lnk svg{width:20px;height:20px}.pc:not(.pc-clone) .acts .cmp svg{width:22px!important;height:22px!important}}
-@media (min-width:1150px) and (max-width:1279px){.pc:not(.pc-clone) .acts .dsh{flex:0 0 66px!important;width:66px!important;max-width:66px!important;gap:4px!important;justify-content:center!important;font-size:13px!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
-@media (min-width:1001px) and (max-width:1090px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;border-radius:8px!important}.pc:not(.pc-clone) .acts svg{width:18px!important;height:18px!important}.pc:not(.pc-clone) .acts .wa svg,.pc:not(.pc-clone) .acts .ceb svg{width:20px!important}}
-/* ürün detay penceresi: sıra iki kenara dayanır */
-.pd .pc-clone .acts{justify-content:space-between!important}
-@media (min-width:480px){.pd .pc-clone .acts{gap:8px!important}.pd .pc-clone .acts .cmp,.pd .pc-clone .acts .fav,.pd .pc-clone .acts .ceb,.pd .pc-clone .acts .lnk,.pd .pc-clone .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pd .pc-clone .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pd .pc-clone .acts .dsh span{display:inline!important}}
-/* karşılaştırma: dar sütunlarda hepsi eşit, PDF yalnız simge */
-.pd.cmp-mode .pc-clone .acts{gap:5px!important}.pd.cmp-mode .pc-clone .acts .cmp,.pd.cmp-mode .pc-clone .acts .fav,.pd.cmp-mode .pc-clone .acts .ceb,.pd.cmp-mode .pc-clone .acts .lnk,.pd.cmp-mode .pc-clone .acts .wa,.pd.cmp-mode .pc-clone .acts .dsh{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;padding:0!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:none!important}
-@media (min-width:1001px) and (max-width:1020px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important}}
-.pc .acts .lnk.ok{background:#e9f9ef!important;border-color:#25d366!important;color:#128c4a!important}
-/* karşılaştırma: fotoğraflar aynı yükseklikte, bilgiler aynı hizada başlar */
-@media (min-width:700px){.pd.cmp-mode .pc-clone{grid-template-rows:auto 1fr;align-content:start}.pd.cmp-mode .pc-clone .pimg img{height:250px}}
-@media print{.acts .lnk{display:none!important}}
-</style>
 <script id="zincir-js">(function(){
   'use strict';
   var TIK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

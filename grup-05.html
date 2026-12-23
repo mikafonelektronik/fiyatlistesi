@@ -6,9 +6,9 @@
 <meta property="og:description" content="Tavan ve Duvar Hoparlörleri ürünleri, teknik özellikler ve fiyatlar.">
 
 <title>Tavan ve Duvar Hoparlörleri Fiyatları | Mikafon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.ttf?v=20261222') format('truetype')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.ttf?v=20261222') format('truetype')}
+<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Poppins-Medium.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Poppins-SemiBold.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.woff2') format('woff2')}@font-face{font-family:'Poppins Yedek';font-weight:400;src:local('Arial'),local('Liberation Sans');size-adjust:104.13%;ascent-override:100.84%;descent-override:33.61%;line-gap-override:9.6%}@font-face{font-family:'Poppins Yedek';font-weight:600 800;src:local('Arial Bold'),local('Liberation Sans Bold');size-adjust:101.06%;ascent-override:103.89%;descent-override:34.63%;line-gap-override:9.89%}@font-face{font-family:'Poppins Yedek R';font-weight:400;src:local('Roboto');size-adjust:107.77%;ascent-override:97.43%;descent-override:32.48%;line-gap-override:9.28%}@font-face{font-family:'Poppins Yedek R';font-weight:600 800;src:local('Roboto Bold');size-adjust:107.29%;ascent-override:97.87%;descent-override:32.62%;line-gap-override:9.32%}
+
 /* Mikafon — online katalog */
 :root{
   --ink:#0a1a2f; --navy:#0f2a4a; --navy-2:#143a64; --blue:#1d5fae; --cyan:#19b4e6; --cyan-soft:#d9f3fc;
@@ -18,13 +18,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Poppins Yedek','Poppins Yedek R','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.display{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto}
-.mono{font-family:'Poppins',sans-serif}
+.mono{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
 /* ---------- top bar ---------- */
@@ -61,7 +61,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .hints button:hover{background:rgba(255,255,255,.16)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;margin-top:26px}
 .stat{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-.stat b{display:block;font-family:'Poppins',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
+.stat b{display:block;font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
 .stat span{font-size:13px;color:#9fb6d1}
 
 /* ---------- results ---------- */
@@ -79,7 +79,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .rcard .tx{min-width:0;flex:1}
 .rcard .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard .tx small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcard .pr{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
+.rcard .pr{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
 .empty{padding:28px;border-radius:18px;background:var(--card);color:var(--mute);text-align:center;box-shadow:var(--shadow)}
 
 /* ---------- section heads ---------- */
@@ -98,7 +98,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .gcard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
 .gi{width:56px;height:56px;border-radius:16px;background:var(--cyan-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
 .gi svg{width:30px;height:30px}
-.num{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.num{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
 .gcard h3{font-size:19px;line-height:1.25;margin:0;font-weight:650;position:relative;z-index:1}
 .gcard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .meta{font-size:14px;color:var(--mute)}
@@ -123,7 +123,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .ghero{position:relative;background:var(--navy);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));overflow:hidden}
 .ghero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 360px at 100% 0%,rgba(25,180,230,.3),transparent 60%);}
 .ghero .wrap{position:relative;padding:44px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}
-.ghero .big{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
+.ghero .big{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
 .ghero .crumb{font-size:13px;color:#9fb6d1;margin-bottom:10px}
 .ghero .crumb a{color:#cfe9f7;border-bottom:1px solid rgba(255,255,255,.25)}
 .ghero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;max-width:none;white-space:nowrap}
@@ -148,7 +148,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .pc.flash{outline:3px solid var(--cyan);outline-offset:4px}
 .pc.hide{display:none}
 .pimg{position:relative;border:0;padding:0;margin:0;background:#fff;display:flex;align-items:center;justify-content:center;min-height:100%;cursor:zoom-in;padding:14px}
-.pimg img{max-height:250px;width:100%;object-fit:contain;transition:transform .35s ease}
+.pimg img{height:auto;max-height:250px;width:100%;object-fit:contain;transition:transform .35s ease}
 .pimg:hover img{transform:scale(1.04)}
 .pimg .none{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9aa6b8;font-size:12px}
 .pimg .none svg{width:34px;height:34px}
@@ -159,7 +159,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .model{font-size:21px;font-weight:700;margin:2px 0 0;line-height:1.15;overflow-wrap:anywhere}
 .stock{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--sand);border:1px dashed #cfd7e3;border-radius:10px;padding:6px 10px;font-size:14px;color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s}
 .stock:hover{background:var(--cyan-soft);border-color:var(--cyan)}
-.stock .k{font-family:'Poppins',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
+.stock .k{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
 .stock svg{width:16px;height:16px;color:var(--blue)}
 .specs{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:#26324a}
 .specs li{position:relative;padding-left:16px;overflow-wrap:anywhere}
@@ -168,7 +168,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .acc b{color:#40506b;font-weight:600}
 .prow{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:6px;border-top:1px solid #dfe5ee;padding-top:14px}
 .price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.price .amt{font-family:'Poppins',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price .amt{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .price .cur{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.08em}
 .price.na .amt{color:var(--mute);font-size:24px}
 .stag{font-size:12px;color:#9a5a00;background:#fff4e0;border-radius:999px;padding:4px 10px;font-weight:600}
@@ -257,7 +257,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 /* marka filtresi */
 .bchips{margin-top:6px}
-.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .bchips button span{font-weight:500;color:var(--mute);font-size:12px}
 .bchips button:hover{border-color:var(--cyan)}
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
@@ -269,31 +269,31 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .qrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .qform label{display:grid;gap:6px;min-width:0}
 .qform label span{font-size:13px;font-weight:600;color:var(--ink)}
-.qform input,.qform textarea{font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.qform input,.qform textarea{font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
 .qform textarea{resize:vertical}
 .qform input:focus,.qform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qact{display:flex;justify-content:flex-end}
-.qbtn{font:600 15px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+.qbtn{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
 .qbtn:hover{filter:brightness(.95)}
 @media (max-width:640px){.qrow{grid-template-columns:1fr}.qbtn{width:100%}.qact{justify-content:stretch}}
 
 .qprod{display:grid;gap:6px}
 .qlbl{font-size:13px;font-weight:600;color:var(--ink)}
 .qsearch{position:relative}
-.qsearch input{width:100%;font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
+.qsearch input{width:100%;font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
 .qsearch input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qres{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:20;max-height:320px;overflow:auto}
-.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins',sans-serif;color:var(--ink);cursor:pointer}
+.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--ink);cursor:pointer}
 .qres button:last-child{border-bottom:0}
 .qres button:hover{background:#eef8fc}
 .qres small{font-weight:500;color:var(--mute);font-size:12px;white-space:nowrap}
 
 .qout{margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:grid;gap:12px}
 .qout-t{margin:0;font-size:14px;color:var(--ink)}
-.qmsg{font:400 14px/1.5 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.qmsg{font:400 14px/1.5 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
 .qact2{gap:10px;flex-wrap:wrap}
 .qbtn{text-decoration:none;display:inline-block;text-align:center}
-.qghost{font:600 15px/1 'Poppins',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
+.qghost{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
 @media (max-width:640px){.qact2 .qbtn,.qact2 .qghost{flex:1 1 100%;width:100%}}
 
 .legal-t{width:100%;border-collapse:collapse;table-layout:auto}
@@ -309,12 +309,12 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .dl-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .dl-card h3{margin:6px 0 4px;font-size:18px;color:var(--ink)}
 .dl-card p{margin:0;font-size:14px;color:#3d4b63}
-.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
 .dl-btn svg{width:20px;height:20px}
 .dl-btn:hover{background:var(--blue)}
 @media (max-width:760px){.dls{grid-template-columns:1fr}}
 
-button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
+button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 .dl-msg{margin:0;font-size:13px;color:var(--mute);width:100%}
 
 .hero-dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
@@ -362,20 +362,20 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 @media (min-width:1100px){.cmp-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}}
 
 /* karşılaştır düğmesi */
-.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
+.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
 .cmp:hover{border-color:var(--cyan)}
 .cmp.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 
 /* karşılaştırma çubuğu */
 .cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-hover);font-size:14px;white-space:nowrap}
-.cmpgo{font:600 14px/1 'Poppins',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.cmpgo{font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .cmpgo:disabled{opacity:.45;cursor:not-allowed}
 
 /* alt gezinme (yalnızca mobil) */
 .bnav{display:none}
 @media (max-width:760px){
   .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;box-shadow:0 -6px 20px rgba(10,26,47,.18)}
-  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
+  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
   .bnav svg{width:22px;height:22px}
   body{padding-bottom:78px}
   .cmpbar{bottom:88px}
@@ -403,11 +403,11 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fav.on{color:#e0463c;border-color:#f3c4bf;background:#fff5f4}
 .fav.on .ho{display:none}
 .fav.on .hf{display:block}
-.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
+.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
 .favopen svg{width:18px;height:18px;fill:#e0463c}
 .favopen b{background:var(--navy);color:#fff;border-radius:999px;padding:3px 7px;font-size:12px;margin-left:2px}
 @media (max-width:760px){ .favopen{bottom:88px;left:12px} }
-.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .fl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .fl .th{width:64px;height:64px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fl .th img{max-width:100%;max-height:100%;object-fit:contain}
@@ -415,9 +415,9 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fl small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl .pr{font-weight:700;font-size:14px;white-space:nowrap}
 .fl-empty{color:var(--mute);font-size:14px;padding:20px 4px}
-.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins',sans-serif;color:var(--mute);cursor:pointer}
+.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--mute);cursor:pointer}
 
-.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 
 /* fotoğrafsız ürün: grup ikonu */
 .pimg .none.noimg{color:#b6c6d8;gap:0}
@@ -425,7 +425,7 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 
 /* ===== v62: Listem yazdırılabilir teklif taslağı ===== */
 .pl-head{display:none;margin:0 0 12px;font-size:14px;color:#0a1a2f}
-.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
 @media print{
   body:has(#pd[open]) > *:not(#pd){display:none!important}
   body:has(#pd[open]) .fl-print,body:has(#pd[open]) .qd,body:has(#pd[open]) .qu,body:has(#pd[open]) .fl-disc-row select{display:none!important}
@@ -515,7 +515,7 @@ input[type=search]::selection{background:#c9d1de;color:inherit}
 input[type=search]::-webkit-input-placeholder{opacity:1}
 
 /* ===== datasheet rozeti (kalbin yanında) ===== */
-.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;cursor:pointer}
 .acts .dsh:hover{border-color:var(--cyan);color:var(--blue)}
 .acts .dsh svg{width:18px;height:18px;flex:none}
 .acts .dsh.ic{width:38px;padding:0;justify-content:center}
@@ -583,10 +583,39 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </style>
 <style id="tip-satir">.tools>.wrap>.fsat{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;padding:0 2px}.fsat .bchips{margin:0!important;padding:0!important;min-width:0}.fsat .bchips button:first-child{min-width:88px;justify-content:center}.fsat .bchips button span{text-align:center}.fsat .bchips button:disabled{opacity:.42;cursor:default;border-color:var(--line)}.fsec{display:none}@media(max-width:640px){.tools>.wrap>.fsat{display:none}.tools>.wrap>.fsec{align-self:stretch;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 2px}.fsec label{position:relative;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1;color:var(--ink)}.fsec label span{color:var(--mute);flex:none;line-height:1.4}.fsec label b{flex:1;min-width:0;font-weight:600;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsec label svg{width:14px;height:14px;flex:none;color:var(--blue)}.fsec select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:pointer}.fsec label.on{background:var(--cyan);border-color:var(--cyan);color:#fff}.fsec label.on span,.fsec label.on svg{color:#fff}.fsec label:focus-within{outline:2px solid var(--blue);outline-offset:1px}}@media print{.fsec{display:none!important}}</style>
 <style id="mavi-bolum">@media(min-width:761px){.ghero .wrap{min-height:0;height:176px;padding:0;gap:32px}.ghero .big{font-size:132px;min-width:0}.ghero h1{font-size:clamp(28px,3.4vw,40px)}}</style>
-<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.favopen{display:none!important}.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
+<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.favopen{display:none!important}.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
 <style id="alt-gezinme">.pager{align-items:stretch}.pager .home{border-radius:12px;justify-content:center}</style>
 <style id="acc-pill">.pbody>.acc{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#f4f7fb;border-radius:8px;padding:4px 10px;margin:0;font-size:12.5px;color:#26324a}.pbody>.acc b{font-weight:700;color:#2f5daa}.sw{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #c9d1dc;vertical-align:-1px;margin:0 5px 0 0}</style><style id="renk-satir">.pbody>.acc.rk{gap:4px 10px;flex-wrap:wrap}.rk .rc{display:inline-flex;align-items:center;gap:4px}.rk .sw{margin:0;flex:none}.rk .kp{position:relative;display:inline-flex;align-items:center;gap:5px;height:21px;margin:-1px 0 -1px 4px;padding:0 7px;border:1px dashed #cfd7e3;border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:12px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s}.rk .kp::after{content:"";position:absolute;inset:-9px -6px}.rk .kp:hover{background:var(--cyan-soft);border-color:var(--cyan)}.rk .kp svg{width:13px;height:13px;color:var(--blue)}@media print{.rk .kp svg{display:none}}</style>
 <style id="mc-hide-mobile">@media(max-width:760px){.mc-launch{display:none!important}}</style><style id="spec-duzen">.specs li b{font-weight:600;color:inherit}.specs li.st{font-weight:700;color:#0a1a2f}.specs li.st:not(:last-child){padding-bottom:9px;margin-bottom:5px;border-bottom:1px solid #dfe5ee}</style>
+<style>@media (min-width:700px){.gsearch input::placeholder{font-size:13px}}</style><style id="acts-row">@media (min-width:0px){.acts{flex-wrap:wrap!important;gap:8px!important}.acts .cmp{flex:1 1 auto;min-width:120px;max-width:140px;height:44px;margin-top:0;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif!important;padding:0 14px!important;justify-content:center;background:#fff}.acts .fav{flex:0 0 44px;width:44px!important;height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important}.acts .fav svg{width:22px;height:22px}.acts .fav.on{color:#e0463c!important;border-color:#f3c4bf!important;background:#fff5f4!important}.acts .dsh{height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif!important;padding:0 14px!important;flex:0 0 auto}.acts .dsh svg{width:20px;height:20px;color:#1b2a47}.acts .ceb{width:44px;height:44px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;color:#1b2a47}.acts .ceb svg{width:22px;height:auto}}@media (min-width:700px) and (max-width:1279px){html .acts{flex-wrap:nowrap!important;gap:4px!important}html .acts .dsh{width:36px!important;height:36px!important;padding:0!important;justify-content:center}html .acts .dsh span{display:none}html .acts .fav,html .acts .ceb,html .acts .wa,html .acts .cmp{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;flex:0 0 36px!important;padding:0!important}html .acts .cmp svg{width:22px;height:22px}html .acts .wa svg{width:24px;height:24px}}@media (max-width:1279px){.acts .pl{display:none}.acts .cmp{font-size:13px!important;padding:0 6px!important;min-width:0!important;flex:1 1 0!important}.acts{flex-wrap:wrap!important}}@media (min-width:1280px){.acts .cmp{max-width:140px}}</style>
+<style>.acts .cmp{width:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;padding:0!important;color:#111!important}.acts .cmp svg{width:26px;height:26px;display:block}.acts .cmp.on{color:#fff!important;background:var(--cyan)!important;border-color:var(--cyan)!important}</style>
+<style id="zincir">.acts .lnk{box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#1b2a47;cursor:pointer}
+.acts .lnk:hover{border-color:var(--cyan)}
+.pc .acts{flex-wrap:nowrap!important;gap:5px!important}
+.pc:not(.pc-clone) .acts{justify-content:space-between!important}
+.pc .acts .cmp,.pc .acts .fav,.pc .acts .ceb,.pc .acts .lnk,.pc .acts .wa{flex:0 1 40px!important;width:40px!important;min-width:0!important;max-width:40px!important;height:40px!important}
+.pc .acts .dsh{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 9px!important;gap:5px!important}
+.pc .acts .lnk svg{width:22px;height:22px;flex:none}
+.pc .acts .cmp svg,.pc .acts .wa svg{width:24px!important;height:24px!important;flex:none}
+@media (max-width:379px){.pc .acts .dsh{padding:0 7px!important;gap:3px!important;font-size:13px!important}}
+@media (max-width:349px){.pc .acts .dsh{flex:0 1 40px!important;padding:0!important}.pc .acts .dsh span{display:none!important}}
+/* dik tablet ve geniş telefon: sıra kartın iki kenarına dayanır, düğmeler eşit genişler */
+@media (min-width:480px) and (max-width:1000px){.pc:not(.pc-clone) .acts{gap:8px!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pc:not(.pc-clone) .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
+/* yatay tablet */
+@media (min-width:1001px) and (max-width:1279px){.pc:not(.pc-clone) .acts{gap:0!important;justify-content:space-between!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;padding:0!important}.pc:not(.pc-clone) .acts .lnk svg{width:20px;height:20px}.pc:not(.pc-clone) .acts .cmp svg{width:22px!important;height:22px!important}}
+@media (min-width:1150px) and (max-width:1279px){.pc:not(.pc-clone) .acts .dsh{flex:0 0 66px!important;width:66px!important;max-width:66px!important;gap:4px!important;justify-content:center!important;font-size:13px!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
+@media (min-width:1001px) and (max-width:1090px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;border-radius:8px!important}.pc:not(.pc-clone) .acts svg{width:18px!important;height:18px!important}.pc:not(.pc-clone) .acts .wa svg,.pc:not(.pc-clone) .acts .ceb svg{width:20px!important}}
+/* ürün detay penceresi: sıra iki kenara dayanır */
+.pd .pc-clone .acts{justify-content:space-between!important}
+@media (min-width:480px){.pd .pc-clone .acts{gap:8px!important}.pd .pc-clone .acts .cmp,.pd .pc-clone .acts .fav,.pd .pc-clone .acts .ceb,.pd .pc-clone .acts .lnk,.pd .pc-clone .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pd .pc-clone .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pd .pc-clone .acts .dsh span{display:inline!important}}
+/* karşılaştırma: dar sütunlarda hepsi eşit, PDF yalnız simge */
+.pd.cmp-mode .pc-clone .acts{gap:5px!important}.pd.cmp-mode .pc-clone .acts .cmp,.pd.cmp-mode .pc-clone .acts .fav,.pd.cmp-mode .pc-clone .acts .ceb,.pd.cmp-mode .pc-clone .acts .lnk,.pd.cmp-mode .pc-clone .acts .wa,.pd.cmp-mode .pc-clone .acts .dsh{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;padding:0!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:none!important}
+@media (min-width:1001px) and (max-width:1020px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important}}
+.pc .acts .lnk.ok{background:#e9f9ef!important;border-color:#25d366!important;color:#128c4a!important}
+/* karşılaştırma: fotoğraflar aynı yükseklikte, bilgiler aynı hizada başlar */
+@media (min-width:700px){.pd.cmp-mode .pc-clone{grid-template-rows:auto 1fr;align-content:start}.pd.cmp-mode .pc-clone .pimg img{height:250px}}
+@media print{.acts .lnk{display:none!important}}
+</style>
 </head><body>
 
 <header class="bar">
@@ -602,7 +631,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 <div class="wrap">
   <div class="big" aria-hidden="true">05</div>
   <div><h1>Tavan ve Duvar <br class="d">Hoparlörleri</h1><div class="count">98 ürün · fiyatlar USD ve EURO cinsindendir</div></div>
-</div></section>
+</div></section><script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
+(function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
 <div class="tools"><div class="wrap">
   <label class="gsearch"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><input id="gsearch" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tüm katalogda ara: model, stok kodu, özellik" aria-label="Tüm katalogda ara"></label>
   <span id="count-live" class="count-live">98 / 98 ürün</span>
@@ -611,7 +641,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 </div></div>
 <main class="wrap">
   <div class="plist"><article class="pc" id="p0" data-q="md022 12160028 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 2×2&quot; frekans: 150hz - 16khz (-6db) ses seviyesi: 106db güç: 80w rms 100v hat: 12/20/40w boyut: 65×70×240mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_000.jpg?v=2" data-cap="MD022" aria-label="MD022 görselini büyüt"><img loading="lazy" src="img/p3_05_000.jpg?v=2" alt="MD022"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_000.jpg?v=2" data-cap="MD022" aria-label="MD022 görselini büyüt"><img loading="lazy" src="img/p3_05_000.jpg?v=2" width="415" height="380" alt="MD022"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD022</h3>
@@ -638,7 +668,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p1" data-q="md042 12160022 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 4×2&quot; frekans: 150hz - 16khz (-6db) ses seviyesi: 119db güç: 160w rms empedans: 8ω 100v hat: 12/20/40w boyut: 65×70×350mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_001.jpg?v=2" data-cap="MD042" aria-label="MD042 görselini büyüt"><img loading="lazy" src="img/p3_05_001.jpg?v=2" alt="MD042"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_001.jpg?v=2" data-cap="MD042" aria-label="MD042 görselini büyüt"><img loading="lazy" src="img/p3_05_001.jpg?v=2" width="414" height="534" alt="MD042"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD042</h3>
@@ -665,7 +695,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p2" data-q="md082 12160016 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 8×2&quot; frekans: 150hz - 16khz (-6db) ses seviyesi: 121db güç: 320w rms empedans: 4-16ω 100v hat: 12/20/40w boyut: 65×70×700mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_002.jpg?v=2" data-cap="MD082" aria-label="MD082 görselini büyüt"><img loading="lazy" src="img/p3_05_002.jpg?v=2" alt="MD082"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_002.jpg?v=2" data-cap="MD082" aria-label="MD082 görselini büyüt"><img loading="lazy" src="img/p3_05_002.jpg?v=2" width="246" height="576" alt="MD082"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD082</h3>
@@ -692,7 +722,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p3" data-q="md162 12160010 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 16×2&quot; frekans: 150hz - 16khz (-6db) ses seviyesi: 125db güç: 640w rms empedans: 8-32ω boyut: 65×70×1150mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_003.jpg?v=2" data-cap="MD162" aria-label="MD162 görselini büyüt"><img loading="lazy" src="img/p3_05_003.jpg?v=2" alt="MD162"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_003.jpg?v=2" data-cap="MD162" aria-label="MD162 görselini büyüt"><img loading="lazy" src="img/p3_05_003.jpg?v=2" width="167" height="576" alt="MD162"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD162</h3>
@@ -719,7 +749,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p4" data-q="md013 12160086 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 1×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 117db güç: 40w rms 100v hat: 12/23/40w boyut: 90×105×140mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_004.jpg?v=2" data-cap="MD013" aria-label="MD013 görselini büyüt"><img loading="lazy" src="img/p3_05_004.jpg?v=2" alt="MD013"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_004.jpg?v=2" data-cap="MD013" aria-label="MD013 görselini büyüt"><img loading="lazy" src="img/p3_05_004.jpg?v=2" width="416" height="175" alt="MD013"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD013</h3>
@@ -746,7 +776,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p5" data-q="md043 12160076 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 4×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 123db güç: 160w rms empedans: 8ω 100v hat: 18/32/60w boyut: 90×104×450mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_005.jpg?v=2" data-cap="MD043" aria-label="MD043 görselini büyüt"><img loading="lazy" src="img/p3_05_005.jpg?v=2" alt="MD043"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_005.jpg?v=2" data-cap="MD043" aria-label="MD043 görselini büyüt"><img loading="lazy" src="img/p3_05_005.jpg?v=2" width="415" height="505" alt="MD043"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD043</h3>
@@ -773,7 +803,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p6" data-q="md083 12160066 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 8×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 126db güç: 320w rms empedans: 16ω 100v hat: 18/32/60w boyut: 90×105×700mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_006.jpg?v=2" data-cap="MD083" aria-label="MD083 görselini büyüt"><img loading="lazy" src="img/p3_05_006.jpg?v=2" alt="MD083"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_006.jpg?v=2" data-cap="MD083" aria-label="MD083 görselini büyüt"><img loading="lazy" src="img/p3_05_006.jpg?v=2" width="290" height="575" alt="MD083"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD083</h3>
@@ -800,7 +830,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p7" data-q="md163 12160046 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör (sica italy) sürücü: 16×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 129db güç: 640w rms empedans: 8ω veya 32ω boyut: 90×105×1500mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_007.jpg?v=2" data-cap="MD163" aria-label="MD163 görselini büyüt"><img loading="lazy" src="img/p3_05_007.jpg?v=2" alt="MD163"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_007.jpg?v=2" data-cap="MD163" aria-label="MD163 görselini büyüt"><img loading="lazy" src="img/p3_05_007.jpg?v=2" width="178" height="576" alt="MD163"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD163</h3>
@@ -827,7 +857,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p8" data-q="mc013 12160098 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör sürücü: 1×3&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 115db güç: 30w rms 100v hat: 12/20/40w boyut: 90×105×140mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_008.jpg?v=2" data-cap="MC013" aria-label="MC013 görselini büyüt"><img loading="lazy" src="img/p3_05_008.jpg?v=2" alt="MC013"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_008.jpg?v=2" data-cap="MC013" aria-label="MC013 görselini büyüt"><img loading="lazy" src="img/p3_05_008.jpg?v=2" width="416" height="175" alt="MC013"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MC013</h3>
@@ -854,7 +884,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p9" data-q="mc043 12160096 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör sürücü: 4×3&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 121db güç: 80w rms empedans: 8ω 100v hat: 18/32/60w boyut: 90×105×450mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_009.jpg?v=2" data-cap="MC043" aria-label="MC043 görselini büyüt"><img loading="lazy" src="img/p3_05_009.jpg?v=2" alt="MC043"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_009.jpg?v=2" data-cap="MC043" aria-label="MC043 görselini büyüt"><img loading="lazy" src="img/p3_05_009.jpg?v=2" width="415" height="505" alt="MC043"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MC043</h3>
@@ -881,7 +911,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p10" data-q="mc083 12160093 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör sürücü: 8×3&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 124db güç: 160w rms empedans: 16ω 100v hat: 18/32/60w boyut: 90×105×800mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_010.jpg?v=2" data-cap="MC083" aria-label="MC083 görselini büyüt"><img loading="lazy" src="img/p3_05_010.jpg?v=2" alt="MC083"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_010.jpg?v=2" data-cap="MC083" aria-label="MC083 görselini büyüt"><img loading="lazy" src="img/p3_05_010.jpg?v=2" width="290" height="575" alt="MC083"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MC083</h3>
@@ -908,7 +938,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p11" data-q="mc163 12160089 zenith audio slim array sütun hoparlörü pasif line array kolon hoparlör sürücü: 16×3&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 127db güç: 320w rms empedans: 8ω veya 32ω boyut: 90×105×1500mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_011.jpg?v=2" data-cap="MC163" aria-label="MC163 görselini büyüt"><img loading="lazy" src="img/p3_05_011.jpg?v=2" alt="MC163"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_011.jpg?v=2" data-cap="MC163" aria-label="MC163 görselini büyüt"><img loading="lazy" src="img/p3_05_011.jpg?v=2" width="178" height="576" alt="MC163"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MC163</h3>
@@ -935,7 +965,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p12" data-q="md083-2 12160070 zenith audio slim array sütun hoparlörü pasif 2 yollu line array kolon hoparlör (sica italy) sürücü: 7×3&quot; + 1×1,1&quot; frekans: 120hz - 18khz (-6db) ses seviyesi: 126db güç: 320w rms empedans: 16ω 100v hat: 18/32/60w boyut: 90×105×800mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_012.jpg?v=2" data-cap="MD083-2" aria-label="MD083-2 görselini büyüt"><img loading="lazy" src="img/p3_05_012.jpg?v=2" alt="MD083-2"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_012.jpg?v=2" data-cap="MD083-2" aria-label="MD083-2 görselini büyüt"><img loading="lazy" src="img/p3_05_012.jpg?v=2" width="290" height="575" alt="MD083-2"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD083-2</h3>
@@ -962,7 +992,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p13" data-q="md163-2 12160052 zenith audio slim array sütun hoparlörü pasif 2 yollu line array kolon hoparlör (sica italy) sürücü: 14×3&quot; + 2×1,1&quot; frekans: 120hz - 18khz (-6db) ses seviyesi: 129db güç: 640w rms empedans: 8ω veya 32ω boyut: 90×105×1500mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_013.jpg?v=2" data-cap="MD163-2" aria-label="MD163-2 görselini büyüt"><img loading="lazy" src="img/p3_05_013.jpg?v=2" alt="MD163-2"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_013.jpg?v=2" data-cap="MD163-2" aria-label="MD163-2 görselini büyüt"><img loading="lazy" src="img/p3_05_013.jpg?v=2" width="167" height="576" alt="MD163-2"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD163-2</h3>
@@ -989,7 +1019,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p14" data-q="md082a 12160040 zenith audio slim array sütun hoparlörü aktif line array kolon hoparlör (sica italy) sürücü: 8×2&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 121db güç: 300w rms, d-class özellikler: dsp bluetooth: tvs (bluetooth link), opsiyonel boyut: 65×70×700mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_014.jpg?v=2" data-cap="MD082A" aria-label="MD082A görselini büyüt"><img loading="lazy" src="img/p3_05_014.jpg?v=2" alt="MD082A"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_014.jpg?v=2" data-cap="MD082A" aria-label="MD082A görselini büyüt"><img loading="lazy" src="img/p3_05_014.jpg?v=2" width="246" height="576" alt="MD082A"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD082A</h3>
@@ -1016,7 +1046,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p15" data-q="md162a 12160033 zenith audio slim array sütun hoparlörü aktif line array kolon hoparlör (sica italy) sürücü: 16×2&quot; frekans: 130hz - 16khz (-6db) ses seviyesi: 125db güç: 300w rms, d-class özellikler: dsp bluetooth: tvs (bluetooth link), opsiyonel boyut: 65×70×1150mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_015.jpg?v=2" data-cap="MD162A" aria-label="MD162A görselini büyüt"><img loading="lazy" src="img/p3_05_015.jpg?v=2" alt="MD162A"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_015.jpg?v=2" data-cap="MD162A" aria-label="MD162A görselini büyüt"><img loading="lazy" src="img/p3_05_015.jpg?v=2" width="178" height="576" alt="MD162A"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD162A</h3>
@@ -1043,7 +1073,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p16" data-q="md083a 12160058 zenith audio slim array sütun hoparlörü aktif line array kolon hoparlör (sica italy) sürücü: 8×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 126db güç: 320w rms, d-class bluetooth: tvs (bluetooth link), opsiyonel boyut: 90×105×850mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_016.jpg?v=2" data-cap="MD083A" aria-label="MD083A görselini büyüt"><img loading="lazy" src="img/p3_05_016.jpg?v=2" alt="MD083A"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_016.jpg?v=2" data-cap="MD083A" aria-label="MD083A görselini büyüt"><img loading="lazy" src="img/p3_05_016.jpg?v=2" width="246" height="576" alt="MD083A"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD083A</h3>
@@ -1070,7 +1100,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p17" data-q="md163a 12160054 zenith audio slim array sütun hoparlörü aktif line array kolon hoparlör (sica italy) sürücü: 16×3&quot; frekans: 120hz - 16khz (-6db) ses seviyesi: 129db güç: 2×320w (640w) rms, d-class bluetooth: tvs (bluetooth link) boyut: 90×105×800mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_017.jpg?v=2" data-cap="MD163A" aria-label="MD163A görselini büyüt"><img loading="lazy" src="img/p3_05_017.jpg?v=2" alt="MD163A"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_017.jpg?v=2" data-cap="MD163A" aria-label="MD163A görselini büyüt"><img loading="lazy" src="img/p3_05_017.jpg?v=2" width="178" height="576" alt="MD163A"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD163A</h3>
@@ -1097,7 +1127,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p18" data-q="md083a-2 12160060 zenith audio slim array sütun hoparlörü aktif 2 yollu line array kolon hoparlör (sica italy) sürücü: 6×3&quot; + 2×1,1&quot; frekans: 120hz - 18khz (-6db) ses seviyesi: 126db güç: 320w rms, d-class özellikler: dsp bluetooth: tvs (bluetooth link) boyut: 90×105×800mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_018.jpg?v=2" data-cap="MD083A-2" aria-label="MD083A-2 görselini büyüt"><img loading="lazy" src="img/p3_05_018.jpg?v=2" alt="MD083A-2"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_018.jpg?v=2" data-cap="MD083A-2" aria-label="MD083A-2 görselini büyüt"><img loading="lazy" src="img/p3_05_018.jpg?v=2" width="246" height="576" alt="MD083A-2"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD083A-2</h3>
@@ -1124,7 +1154,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p19" data-q="md163a-2 12160056 zenith audio slim array sütun hoparlörü aktif 2 yollu line array kolon hoparlör (sica italy) sürücü: 16×3&quot; + 2×1,1&quot; frekans: 120hz - 18khz (-6db) ses seviyesi: 129db güç: 2×320w (640w) rms, d-class özellikler: dsp bluetooth: tvs (bluetooth link) boyut: 90×105×1500mm" data-t="Sütun" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/p3_05_019.jpg?v=2" data-cap="MD163A-2" aria-label="MD163A-2 görselini büyüt"><img loading="lazy" src="img/p3_05_019.jpg?v=2" alt="MD163A-2"></button>
+  <button class="pimg" type="button" data-zoom="img/p3_05_019.jpg?v=2" data-cap="MD163A-2" aria-label="MD163A-2 görselini büyüt"><img loading="lazy" src="img/p3_05_019.jpg?v=2" width="178" height="576" alt="MD163A-2"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun hoparlörü</span></div>
     <h3 class="model">MD163A-2</h3>
@@ -1151,7 +1181,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p20" data-q="tws 1 12160062 zenith audio slim array sütun aksesuarı md serisi 3&quot; sütunlar için opsiyonel bluetooth fonksiyonu bluetooth: tws bluetooth 5.0 anten: harici antenli bağlantı: sınırsız bağlantı arttırma kontrol: ios ve android arayüzden" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_021.jpg?v=2" data-cap="TWS 1" aria-label="TWS 1 görselini büyüt"><img loading="lazy" src="img/g05_021.jpg?v=2" alt="TWS 1"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_021.jpg?v=2" data-cap="TWS 1" aria-label="TWS 1 görselini büyüt"><img loading="lazy" src="img/g05_021.jpg?v=2" width="120" height="185" alt="TWS 1"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">TWS 1</h3>
@@ -1178,7 +1208,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p21" data-q="ac100 12160120 zenith audio slim array sütun aksesuarı mc ve md serisi duvar braketi uyumluluk: 3&quot; ve 2&quot; malzeme: sac levha boyut: 1100×250×4mm" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_022.jpg" data-cap="AC100" aria-label="AC100 görselini büyüt"><img loading="lazy" src="img/g05_022.jpg" alt="AC100"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_022.jpg" data-cap="AC100" aria-label="AC100 görselini büyüt"><img loading="lazy" src="img/g05_022.jpg" width="520" height="162" alt="AC100"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC100</h3>
@@ -1205,7 +1235,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p22" data-q="ac110 12160122 zenith audio slim array sütun aksesuarı mc ve md serisi süspansiyon braketi uyumluluk: 3&quot; ve 2&quot; malzeme: sac levha" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_023.jpg" data-cap="AC110" aria-label="AC110 görselini büyüt"><img loading="lazy" src="img/g05_023.jpg" alt="AC110"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_023.jpg" data-cap="AC110" aria-label="AC110 görselini büyüt"><img loading="lazy" src="img/g05_023.jpg" width="520" height="242" alt="AC110"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC110</h3>
@@ -1232,7 +1262,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p23" data-q="ac112 12160138 zenith audio slim array sütun aksesuarı mc ve md serisi süspansiyon braketi uyumluluk: 3&quot; ve 2&quot; malzeme: alüminyum gövde" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_024.jpg" data-cap="AC112" aria-label="AC112 görselini büyüt"><img loading="lazy" src="img/g05_024.jpg" alt="AC112"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_024.jpg" data-cap="AC112" aria-label="AC112 görselini büyüt"><img loading="lazy" src="img/g05_024.jpg" width="408" height="406" alt="AC112"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC112</h3>
@@ -1259,7 +1289,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p24" data-q="ac120 12160126 zenith audio slim array sütun aksesuarı mc ve md serisi ayarlanabilir braket uyumluluk: 3&quot; ve 2&quot; malzeme: sac levha" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_025.jpg" data-cap="AC120" aria-label="AC120 görselini büyüt"><img loading="lazy" src="img/g05_025.jpg" alt="AC120"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_025.jpg" data-cap="AC120" aria-label="AC120 görselini büyüt"><img loading="lazy" src="img/g05_025.jpg" width="258" height="506" alt="AC120"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC120</h3>
@@ -1286,7 +1316,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p25" data-q="ac200 12160134 zenith audio slim array sütun aksesuarı mc ve md serisi üçlü takım braketi uyumluluk: 3&quot; ve 2&quot; malzeme: sac levha" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_026.jpg" data-cap="AC200" aria-label="AC200 görselini büyüt"><img loading="lazy" src="img/g05_026.jpg" alt="AC200"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_026.jpg" data-cap="AC200" aria-label="AC200 görselini büyüt"><img loading="lazy" src="img/g05_026.jpg" width="520" height="281" alt="AC200"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC200</h3>
@@ -1313,7 +1343,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p26" data-q="ac220 12160130 zenith audio slim array sütun aksesuarı mc ve md serisi duvar derece braketi açı ayarı: 0-25 derece arası uyumluluk: 3&quot; ve 2&quot; malzeme: sac levha" data-t="Aksesuar" data-b="ZENITH AUDIO">
-  <button class="pimg" type="button" data-zoom="img/g05_027.jpg" data-cap="AC220" aria-label="AC220 görselini büyüt"><img loading="lazy" src="img/g05_027.jpg" alt="AC220"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_027.jpg" data-cap="AC220" aria-label="AC220 görselini büyüt"><img loading="lazy" src="img/g05_027.jpg" width="520" height="184" alt="AC220"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ZENITH AUDIO</span><span class="pcat">Slim array sütun aksesuarı</span></div>
     <h3 class="model">AC220</h3>
@@ -1340,7 +1370,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p27" data-q="h232t 12150210 mi̇kafon sütun hoparlör pasif sütun hoparlör sürücü: 1×5&quot; güç: 10w rms hat: 100v, trafolu" data-t="Sütun" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/g05_028.jpg" data-cap="H232T" aria-label="H232T görselini büyüt"><img loading="lazy" src="img/g05_028.jpg" alt="H232T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_028.jpg" data-cap="H232T" aria-label="H232T görselini büyüt"><img loading="lazy" src="img/g05_028.jpg" width="354" height="350" alt="H232T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Sütun hoparlör</span></div>
     <h3 class="model">H232T</h3>
@@ -1367,7 +1397,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p28" data-q="h235 12150230 mi̇kafon sütun hoparlör pasif sütun hoparlör sürücü: 2×5&quot; güç: 20w rms empedans: 16ω" data-t="Sütun" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H235" aria-label="H235 görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" alt="H235"></button>
+  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H235" aria-label="H235 görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" width="300" height="700" alt="H235"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Sütun hoparlör</span></div>
     <h3 class="model">H235</h3>
@@ -1394,7 +1424,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p29" data-q="h235t 12150250 mi̇kafon sütun hoparlör pasif sütun hoparlör sürücü: 2×5&quot; güç: 20w rms hat: 100v, trafolu" data-t="Sütun" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H235T" aria-label="H235T görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" alt="H235T"></button>
+  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H235T" aria-label="H235T görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" width="300" height="700" alt="H235T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Sütun hoparlör</span></div>
     <h3 class="model">H235T</h3>
@@ -1421,7 +1451,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p30" data-q="h236 12150270 mi̇kafon sütun hoparlör pasif sütun hoparlör sürücü: 3×5&quot; güç: 30w rms empedans: 24ω" data-t="Sütun" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H236" aria-label="H236 görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" alt="H236"></button>
+  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H236" aria-label="H236 görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" width="300" height="700" alt="H236"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Sütun hoparlör</span></div>
     <h3 class="model">H236</h3>
@@ -1448,7 +1478,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p31" data-q="h236t 12150290 mi̇kafon sütun hoparlör pasif sütun hoparlör sürücü: 3×5&quot; güç: 30w rms hat: 100v, trafolu" data-t="Sütun" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H236T" aria-label="H236T görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" alt="H236T"></button>
+  <button class="pimg" type="button" data-zoom="img/p4_05_H23_masa2.jpg?v=2" data-cap="H236T" aria-label="H236T görselini büyüt"><img loading="lazy" src="img/p4_05_H23_masa2.jpg?v=2" width="300" height="700" alt="H236T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Sütun hoparlör</span></div>
     <h3 class="model">H236T</h3>
@@ -1475,7 +1505,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p32" data-q="ds637en 15940199 enormpa duvar hoparlörü en54-24 sertifikalı duvar hoparlörü gövde: yanmaz plastik sürücü: 5&quot; 100v hat: 6/10w" data-t="Duvar" data-b="ENORMPA">
-  <button class="pimg" type="button" data-zoom="img/g05_033.jpg" data-cap="DS637EN" aria-label="DS637EN görselini büyüt"><img loading="lazy" src="img/g05_033.jpg" alt="DS637EN"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_033.jpg" data-cap="DS637EN" aria-label="DS637EN görselini büyüt"><img loading="lazy" src="img/g05_033.jpg" width="520" height="396" alt="DS637EN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ENORMPA</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">DS637EN</h3>
@@ -1502,7 +1532,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p33" data-q="class 5t 16150380 mi̇kafon duvar hoparlörü kare duvar hoparlörü gövde: plastik sürücü: 5&quot; frekans: 120hz - 15khz ses seviyesi: 88db 100v hat: 10w boyut: 190×175×85mm" data-t="Duvar" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/g05_034.jpg" data-cap="CLASS 5T" aria-label="CLASS 5T görselini büyüt"><img loading="lazy" src="img/g05_034.jpg" alt="CLASS 5T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_034.jpg" data-cap="CLASS 5T" aria-label="CLASS 5T görselini büyüt"><img loading="lazy" src="img/g05_034.jpg" width="495" height="520" alt="CLASS 5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">CLASS 5T</h3>
@@ -1529,7 +1559,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p34" data-q="dvr 6t 16150681 spekon duvar hoparlörü dikdörtgen duvar hoparlörü gövde: plastik sürücü: 6,5&quot; + 1&quot; frekans: 120hz - 18khz ses seviyesi: 90db 100v hat: 10/20w boyut: 210×245×89mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_035.jpg" data-cap="DVR 6T" aria-label="DVR 6T görselini büyüt"><img loading="lazy" src="img/g05_035.jpg" alt="DVR 6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_035.jpg" data-cap="DVR 6T" aria-label="DVR 6T görselini büyüt"><img loading="lazy" src="img/g05_035.jpg" width="520" height="272" alt="DVR 6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">DVR 6T</h3>
@@ -1556,7 +1586,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p35" data-q="multi 5t 16150800 spekon duvar hoparlörü fullrange duvar hoparlörü gövde: plastik sürücü: 2×5&quot; frekans: 90hz - 16khz ses seviyesi: 90db empedans: 8ω 100v hat: 3/6/10w boyut: 290×215×130mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_036.jpg" data-cap="MULTI 5T" aria-label="MULTI 5T görselini büyüt"><img loading="lazy" src="img/g05_036.jpg" alt="MULTI 5T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_036.jpg" data-cap="MULTI 5T" aria-label="MULTI 5T görselini büyüt"><img loading="lazy" src="img/g05_036.jpg" width="520" height="422" alt="MULTI 5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">MULTI 5T</h3>
@@ -1583,7 +1613,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p36" data-q="sm1340 16150885 spekon duvar hoparlörü fullrange silindir duvar hoparlörü gövde: plastik sürücü: 4&quot; frekans: 90hz - 10khz ses seviyesi: 86db güç: 40w empedans: 8ω" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/sm1340-spekon.jpg" data-cap="SM1340" aria-label="SM1340 görselini büyüt"><img loading="lazy" src="img/sm1340-spekon.jpg" alt="SM1340"></button>
+  <button class="pimg" type="button" data-zoom="img/sm1340-spekon.jpg" data-cap="SM1340" aria-label="SM1340 görselini büyüt"><img loading="lazy" src="img/sm1340-spekon.jpg" width="1000" height="764" alt="SM1340"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">SM1340</h3>
@@ -1610,7 +1640,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p37" data-q="sm1340t 16150882 spekon duvar hoparlörü fullrange silindir duvar hoparlörü (sammi korea) gövde: plastik sürücü: 4&quot; frekans: 90hz - 10khz ses seviyesi: 86db güç: 10/15/20/30w empedans: 8ω" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/sm1340-spekon.jpg" data-cap="SM1340T" aria-label="SM1340T görselini büyüt"><img loading="lazy" src="img/sm1340-spekon.jpg" alt="SM1340T"></button>
+  <button class="pimg" type="button" data-zoom="img/sm1340-spekon.jpg" data-cap="SM1340T" aria-label="SM1340T görselini büyüt"><img loading="lazy" src="img/sm1340-spekon.jpg" width="1000" height="764" alt="SM1340T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">SM1340T</h3>
@@ -1637,7 +1667,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p38" data-q="pro 5tn 16150889 spekon duvar hoparlörü fullrange silindir duvar hoparlörü (sammi korea) gövde: plastik sürücü: 5&quot; frekans: 150hz - 15khz ses seviyesi: 92db empedans: 8ω 100v hat: 2,5/5/10w boyut: 138×200mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_039.jpg" data-cap="PRO 5TN" aria-label="PRO 5TN görselini büyüt"><img loading="lazy" src="img/g05_039.jpg" alt="PRO 5TN"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_039.jpg" data-cap="PRO 5TN" aria-label="PRO 5TN görselini büyüt"><img loading="lazy" src="img/g05_039.jpg" width="520" height="520" alt="PRO 5TN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">PRO 5TN</h3>
@@ -1664,7 +1694,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p39" data-q="pcb6t 12150050 mi̇kafon duvar hoparlörü trafolu yarım küre duvar hoparlörü gövde: plastik sürücü: 4,7&quot; 100v hat: 2,5/5/10w boyut: 88×200×330mm" data-t="Duvar" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/g05_040.jpg" data-cap="PCB6T" aria-label="PCB6T görselini büyüt"><img loading="lazy" src="img/g05_040.jpg" alt="PCB6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_040.jpg" data-cap="PCB6T" aria-label="PCB6T görselini büyüt"><img loading="lazy" src="img/g05_040.jpg" width="520" height="369" alt="PCB6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">PCB6T</h3>
@@ -1691,7 +1721,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p40" data-q="pcb10t 12150090 mi̇kafon duvar hoparlörü trafolu yarım küre duvar hoparlörü gövde: plastik sürücü: 5,1&quot; güç: 10w boyut: 88×200×330mm" data-t="Duvar" data-b="MİKAFON">
-  <button class="pimg" type="button" data-zoom="img/g05_040.jpg" data-cap="PCB10T" aria-label="PCB10T görselini büyüt"><img loading="lazy" src="img/g05_040.jpg" alt="PCB10T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_040.jpg" data-cap="PCB10T" aria-label="PCB10T görselini büyüt"><img loading="lazy" src="img/g05_040.jpg" width="520" height="369" alt="PCB10T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">MİKAFON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">PCB10T</h3>
@@ -1718,7 +1748,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p41" data-q="konzert 26 16850680 bergmann duvar hoparlörü 2 yollu duvar tipi kabin hoparlörü gövde: ahşap sürücü: 2×6,5&quot; frekans: 75hz - 19khz güç: 150w empedans: 8ω" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_042.jpg" data-cap="KONZERT 26" aria-label="KONZERT 26 görselini büyüt"><img loading="lazy" src="img/g05_042.jpg" alt="KONZERT 26"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_042.jpg" data-cap="KONZERT 26" aria-label="KONZERT 26 görselini büyüt"><img loading="lazy" src="img/g05_042.jpg" width="469" height="189" alt="KONZERT 26"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT 26</h3>
@@ -1745,7 +1775,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p42" data-q="konzert xbass fr 16850690 bergmann duvar hoparlörü tek yollu duvar hoparlörü gövde: ahşap kabin sürücü: 5&quot; frekans: 100hz - 22khz ses seviyesi: 107db güç: 60w empedans: 8ω montaj: demir u braket dahil" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_043.jpg" data-cap="KONZERT XBASS FR" aria-label="KONZERT XBASS FR görselini büyüt"><img loading="lazy" src="img/g05_043.jpg" alt="KONZERT XBASS FR"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_043.jpg" data-cap="KONZERT XBASS FR" aria-label="KONZERT XBASS FR görselini büyüt"><img loading="lazy" src="img/g05_043.jpg" width="509" height="520" alt="KONZERT XBASS FR"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS FR</h3>
@@ -1772,7 +1802,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p43" data-q="konzert xbass 4b &amp; w 16850715 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, obe bass gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 4&quot; + 0,75&quot; frekans: 100hz - 20khz ses seviyesi: 87db güç: 20w rms empedans: 16ω boyut: 217×142×140mm ağırlık: 2kg" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/ek_XBASS4BW.jpg?v=2" data-cap="KONZERT XBASS 4B &amp; W" aria-label="KONZERT XBASS 4B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS4BW.jpg?v=2" alt="KONZERT XBASS 4B &amp; W"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_XBASS4BW.jpg?v=2" data-cap="KONZERT XBASS 4B &amp; W" aria-label="KONZERT XBASS 4B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS4BW.jpg?v=2" width="525" height="380" alt="KONZERT XBASS 4B &amp; W"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS 4B &amp; W</h3>
@@ -1799,7 +1829,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p44" data-q="konzert xbass 5b &amp; w 16850717 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, obe bass gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 5&quot; + 1&quot; frekans: 50hz - 20khz ses seviyesi: 85db güç: 30w rms empedans: 16ω boyut: 258×170×161mm ağırlık: 2,4kg" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/ek_XBASS5BW.jpg?v=2" data-cap="KONZERT XBASS 5B &amp; W" aria-label="KONZERT XBASS 5B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS5BW.jpg?v=2" alt="KONZERT XBASS 5B &amp; W"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_XBASS5BW.jpg?v=2" data-cap="KONZERT XBASS 5B &amp; W" aria-label="KONZERT XBASS 5B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS5BW.jpg?v=2" width="517" height="380" alt="KONZERT XBASS 5B &amp; W"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS 5B &amp; W</h3>
@@ -1826,7 +1856,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p45" data-q="konzert xbass 6b &amp; w 16850720 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, obe bass gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 6&quot; + 1&quot; frekans: 37hz - 20khz ses seviyesi: 86db güç: 40w rms empedans: 16ω trafo: 5/10/20/40w boyut: 285×200×195mm ağırlık: 3kg" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/ek_XBASS6BW.jpg" data-cap="KONZERT XBASS 6B &amp; W" aria-label="KONZERT XBASS 6B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS6BW.jpg" alt="KONZERT XBASS 6B &amp; W"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_XBASS6BW.jpg" data-cap="KONZERT XBASS 6B &amp; W" aria-label="KONZERT XBASS 6B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS6BW.jpg" width="497" height="356" alt="KONZERT XBASS 6B &amp; W"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS 6B &amp; W</h3>
@@ -1853,7 +1883,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p46" data-q="konzert xbass 8 16850712 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, obe bass gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 8&quot; + 1,1&quot; frekans: 60hz - 20khz ses seviyesi: 91db güç: 320w empedans: 16ω 100v hat: 6,25/12,5/25/50w boyut: 381×250×270mm" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_045.jpg" data-cap="KONZERT XBASS 8" aria-label="KONZERT XBASS 8 görselini büyüt"><img loading="lazy" src="img/g05_045.jpg" alt="KONZERT XBASS 8"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_045.jpg" data-cap="KONZERT XBASS 8" aria-label="KONZERT XBASS 8 görselini büyüt"><img loading="lazy" src="img/g05_045.jpg" width="520" height="432" alt="KONZERT XBASS 8"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS 8</h3>
@@ -1880,7 +1910,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p47" data-q="konzert xbass 8b &amp; w 16850725 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, obe bass gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 8&quot; + 1,1&quot; frekans: 30hz - 20khz ses seviyesi: 87db güç: 50w rms empedans: 16ω boyut: 381×250×250mm ağırlık: 3,6kg" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/ek_XBASS5BW.jpg?v=2" data-cap="KONZERT XBASS 8B &amp; W" aria-label="KONZERT XBASS 8B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS5BW.jpg?v=2" alt="KONZERT XBASS 8B &amp; W"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_XBASS5BW.jpg?v=2" data-cap="KONZERT XBASS 8B &amp; W" aria-label="KONZERT XBASS 8B &amp; W görselini büyüt"><img loading="lazy" src="img/ek_XBASS5BW.jpg?v=2" width="517" height="380" alt="KONZERT XBASS 8B &amp; W"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT XBASS 8B &amp; W</h3>
@@ -1907,7 +1937,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p48" data-q="konzert sigma 6w 16850733 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü, dbe bass gövde: plastik kabin, click mount ayak koruma: ipx66 sürücü: 6&quot; + 1&quot; frekans: 100hz - 20khz ses seviyesi: 88db güç: 70w rms empedans: 16ω trafo: 8,75/17,5/35/70w boyut: 304×211×198mm ağırlık: 3,5kg" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_049.jpg" data-cap="KONZERT SIGMA 6W" aria-label="KONZERT SIGMA 6W görselini büyüt"><img loading="lazy" src="img/g05_049.jpg" alt="KONZERT SIGMA 6W"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_049.jpg" data-cap="KONZERT SIGMA 6W" aria-label="KONZERT SIGMA 6W görselini büyüt"><img loading="lazy" src="img/g05_049.jpg" width="429" height="520" alt="KONZERT SIGMA 6W"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">KONZERT SIGMA 6W</h3>
@@ -1934,7 +1964,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p49" data-q="out 6t 16150052 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 6&quot; + 1&quot; frekans: 40hz - 20khz ses seviyesi: 87db güç: 160w empedans: 16ω 100v hat: 5/10/20/40w boyut: 305×209×209mm" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_050.jpg?v=2" data-cap="OUT 6T" aria-label="OUT 6T görselini büyüt"><img loading="lazy" src="img/g05_050.jpg?v=2" alt="OUT 6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_050.jpg?v=2" data-cap="OUT 6T" aria-label="OUT 6T görselini büyüt"><img loading="lazy" src="img/g05_050.jpg?v=2" width="800" height="538" alt="OUT 6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">OUT 6T</h3>
@@ -1961,7 +1991,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p50" data-q="garden 4t 16150072 bergmann duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak koruma: ipx66 sürücü: 4&quot; + 1&quot; frekans: 129hz - 20khz ses seviyesi: 87db güç: 80w empedans: 16ω 100v hat: 2,5/5/10/20w boyut: 190×138×138mm montaj: toprak ve sarkıt braketleri mevcuttur" data-t="Duvar" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/ek_GARDEN4T.jpg?v=2" data-cap="GARDEN 4T" aria-label="GARDEN 4T görselini büyüt"><img loading="lazy" src="img/ek_GARDEN4T.jpg?v=2" alt="GARDEN 4T"></button>
+  <button class="pimg" type="button" data-zoom="img/ek_GARDEN4T.jpg?v=2" data-cap="GARDEN 4T" aria-label="GARDEN 4T görselini büyüt"><img loading="lazy" src="img/ek_GARDEN4T.jpg?v=2" width="658" height="299" alt="GARDEN 4T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">GARDEN 4T</h3>
@@ -1988,7 +2018,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p51" data-q="hifly 4t 16150913 spekon duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak sürücü: 4&quot; + 1&quot; frekans: 90hz - 20khz ses seviyesi: 88db güç: 60w empedans: 8ω 100v hat: 10/15/20/30w boyut: 205×170×140mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 4T" aria-label="HIFLY 4T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" alt="HIFLY 4T"></button>
+  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 4T" aria-label="HIFLY 4T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" width="1000" height="677" alt="HIFLY 4T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">HIFLY 4T</h3>
@@ -2015,7 +2045,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p52" data-q="hifly 5t 16150915 spekon duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak sürücü: 5&quot; + 1&quot; frekans: 85hz - 20khz ses seviyesi: 89db güç: 160w empedans: 8ω 100v hat: 10/15/20/30w boyut: 235×180×160mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 5T" aria-label="HIFLY 5T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" alt="HIFLY 5T"></button>
+  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 5T" aria-label="HIFLY 5T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" width="1000" height="677" alt="HIFLY 5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">HIFLY 5T</h3>
@@ -2042,7 +2072,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p53" data-q="hifly 6t 16150917 spekon duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak sürücü: 6,5&quot; + 1&quot; frekans: 65hz - 20khz ses seviyesi: 90db güç: 240w empedans: 8ω 100v hat: 10/15/20/30w boyut: 290×210×170mm" data-t="Duvar" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 6T" aria-label="HIFLY 6T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" alt="HIFLY 6T"></button>
+  <button class="pimg" type="button" data-zoom="img/hifly-spekon.jpg" data-cap="HIFLY 6T" aria-label="HIFLY 6T görselini büyüt"><img loading="lazy" src="img/hifly-spekon.jpg" width="1000" height="677" alt="HIFLY 6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">HIFLY 6T</h3>
@@ -2069,7 +2099,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p54" data-q="sw0550 20120080 sammi duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak sürücü: 5&quot; + 1&quot; frekans: 150hz - 23khz ses seviyesi: 90db güç: 80w empedans: 8ω 100v hat: 8/16/32w boyut: 184×166×249mm" data-t="Duvar" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_055.jpg" data-cap="SW0550" aria-label="SW0550 görselini büyüt"><img loading="lazy" src="img/g05_055.jpg" alt="SW0550"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_055.jpg" data-cap="SW0550" aria-label="SW0550 görselini büyüt"><img loading="lazy" src="img/g05_055.jpg" width="520" height="352" alt="SW0550"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">SW0550</h3>
@@ -2096,7 +2126,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p55" data-q="sw0660 20120085 sammi duvar hoparlörü 2 yollu pasif duvar hoparlörü gövde: plastik kabin, metal ızgara ve ayak sürücü: 6&quot; + 1&quot; frekans: 60hz - 19khz ses seviyesi: 88db güç: 60w empedans: 8ω 100v hat: 8/16/32w boyut: 215×195×302mm" data-t="Duvar" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_055.jpg" data-cap="SW0660" aria-label="SW0660 görselini büyüt"><img loading="lazy" src="img/g05_055.jpg" alt="SW0660"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_055.jpg" data-cap="SW0660" aria-label="SW0660 görselini büyüt"><img loading="lazy" src="img/g05_055.jpg" width="520" height="352" alt="SW0660"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Duvar hoparlörü</span></div>
     <h3 class="model">SW0660</h3>
@@ -2123,7 +2153,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p68" data-q="out-200t 16850900 bergmann horn hoparlör 2 yollu pasif açık alan hoparlörü gövde: plastik, metal ızgara ve ayak sürücü: 8&quot; + 1&quot; frekans: 80hz - 18khz ses seviyesi: 114db güç: 200w empedans: 8ω 70v/100v hat: 18,3/37,5/75/150w boyut: 310×310×260mm" data-t="Horn" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_069.jpg" data-cap="OUT-200T" aria-label="OUT-200T görselini büyüt"><img loading="lazy" src="img/g05_069.jpg" alt="OUT-200T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_069.jpg" data-cap="OUT-200T" aria-label="OUT-200T görselini büyüt"><img loading="lazy" src="img/g05_069.jpg" width="520" height="467" alt="OUT-200T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">OUT-200T</h3>
@@ -2150,7 +2180,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p69" data-q="out-250t 16850905 bergmann horn hoparlör 2 yollu pasif açık alan hoparlörü gövde: plastik, metal ızgara ve ayak sürücü: 10&quot; + 1&quot; frekans: 80hz - 18khz ses seviyesi: 114db güç: 500w empedans: 8ω 70v/100v hat: 25/50/100/200w boyut: 385×355×348mm" data-t="Horn" data-b="BERGMANN">
-  <button class="pimg" type="button" data-zoom="img/g05_070.jpg" data-cap="OUT-250T" aria-label="OUT-250T görselini büyüt"><img loading="lazy" src="img/g05_070.jpg" alt="OUT-250T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_070.jpg" data-cap="OUT-250T" aria-label="OUT-250T görselini büyüt"><img loading="lazy" src="img/g05_070.jpg" width="520" height="376" alt="OUT-250T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">BERGMANN</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">OUT-250T</h3>
@@ -2177,7 +2207,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p56" data-q="cs506en 15940220 enormpa tavan hoparlörü en54-24 sertifikalı tavan hoparlörü gövde: plastik gövde ve arka kapak, metal ızgara sürücü: 5&quot; 100v hat: 3/6w klemens: seramik boyut: 173×100mm" data-t="Tavan" data-b="ENORMPA">
-  <button class="pimg" type="button" data-zoom="img/g05_057.jpg?v=2" data-cap="CS506EN" aria-label="CS506EN görselini büyüt"><img loading="lazy" src="img/g05_057.jpg?v=2" alt="CS506EN"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_057.jpg?v=2" data-cap="CS506EN" aria-label="CS506EN görselini büyüt"><img loading="lazy" src="img/g05_057.jpg?v=2" width="183" height="185" alt="CS506EN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ENORMPA</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">CS506EN</h3>
@@ -2204,7 +2234,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p57" data-q="cs506en arka kapak 15940221 enormpa tavan hoparlörü en54-24 sertifikalı arka kapak gövde: plastik" data-t="Aksesuar" data-b="ENORMPA">
-  <button class="pimg" type="button" data-zoom="img/g05_058.jpg?v=2" data-cap="CS506EN ARKA KAPAK" aria-label="CS506EN ARKA KAPAK görselini büyüt"><img loading="lazy" src="img/g05_058.jpg?v=2" alt="CS506EN ARKA KAPAK"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_058.jpg?v=2" data-cap="CS506EN ARKA KAPAK" aria-label="CS506EN ARKA KAPAK görselini büyüt"><img loading="lazy" src="img/g05_058.jpg?v=2" width="177" height="191" alt="CS506EN ARKA KAPAK"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ENORMPA</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">CS506EN ARKA KAPAK</h3>
@@ -2231,7 +2261,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p58" data-q="ds 622c 15940070 enormpa tavan hoparlörü en54-24 sertifikalı tavan hoparlörü gövde: metal gövde ve arka kapak, metal ızgara sürücü: 6&quot; 100v hat: 3/6w klemens: seramik" data-t="Tavan" data-b="ENORMPA">
-  <button class="pimg" type="button" data-zoom="img/g05_059.jpg" data-cap="DS 622C" aria-label="DS 622C görselini büyüt"><img loading="lazy" src="img/g05_059.jpg" alt="DS 622C"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_059.jpg" data-cap="DS 622C" aria-label="DS 622C görselini büyüt"><img loading="lazy" src="img/g05_059.jpg" width="467" height="520" alt="DS 622C"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ENORMPA</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">DS 622C</h3>
@@ -2258,7 +2288,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p59" data-q="tav5t 16140010 spekon tavan hoparlörü tavan hoparlörü gövde: plastik, metal ızgara sürücü: 5&quot; 100v hat: 3/6w boyut: 175×60mm montaj kesim çapı: ø150mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_tav5t.jpg" data-cap="TAV5T" aria-label="TAV5T görselini büyüt"><img loading="lazy" src="img/g05_tav5t.jpg" alt="TAV5T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_tav5t.jpg" data-cap="TAV5T" aria-label="TAV5T görselini büyüt"><img loading="lazy" src="img/g05_tav5t.jpg" width="1040" height="600" alt="TAV5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">TAV5T</h3>
@@ -2285,7 +2315,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p60" data-q="tav6t 16140030 spekon tavan hoparlörü tavan hoparlörü gövde: plastik, metal ızgara sürücü: 6&quot; frekans: 70hz - 17khz ses seviyesi: 93db 100v hat: 5/10w boyut: 194×71mm montaj kesim çapı: ø175mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_tav6t.jpg" data-cap="TAV6T" aria-label="TAV6T görselini büyüt"><img loading="lazy" src="img/g05_tav6t.jpg" alt="TAV6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_tav6t.jpg" data-cap="TAV6T" aria-label="TAV6T görselini büyüt"><img loading="lazy" src="img/g05_tav6t.jpg" width="1040" height="600" alt="TAV6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">TAV6T</h3>
@@ -2312,7 +2342,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p61" data-q="kap 6t 16140060 spekon tavan hoparlörü tavan hoparlörü gövde: plastik gövde ve arka kapak, metal ızgara sürücü: 6&quot; frekans: 90hz - 16khz ses seviyesi: 91db 100v hat: 3/6w boyut: 194×100mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_062.jpg" data-cap="KAP 6T" aria-label="KAP 6T görselini büyüt"><img loading="lazy" src="img/g05_062.jpg" alt="KAP 6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_062.jpg" data-cap="KAP 6T" aria-label="KAP 6T görselini büyüt"><img loading="lazy" src="img/g05_062.jpg" width="464" height="520" alt="KAP 6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">KAP 6T</h3>
@@ -2339,7 +2369,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p62" data-q="wet 3t 16140080 spekon tavan hoparlörü full range tavan hoparlörü gövde: plastik gövde ve arka kapak, metal ızgara kullanım: dış mekânda kullanıma uygundur sürücü: 3&quot; frekans: 90hz - 16khz ses seviyesi: 91db 100v hat: 1,5/3/6w boyut: 125×95mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_063.jpg" data-cap="WET 3T" aria-label="WET 3T görselini büyüt"><img loading="lazy" src="img/g05_063.jpg" alt="WET 3T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_063.jpg" data-cap="WET 3T" aria-label="WET 3T görselini büyüt"><img loading="lazy" src="img/g05_063.jpg" width="520" height="498" alt="WET 3T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">WET 3T</h3>
@@ -2366,7 +2396,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p63" data-q="project 5t 16140210 spekon tavan hoparlörü 2 yollu tavan hoparlörü gövde: plastik, metal ızgara sürücü: 5&quot; frekans: 85hz - 19khz ses seviyesi: 87db güç: 100w empedans: 8ω 100v hat: 2,5/5/10w boyut: 200×70mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 5T" aria-label="PROJECT 5T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" alt="PROJECT 5T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 5T" aria-label="PROJECT 5T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" width="520" height="284" alt="PROJECT 5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">PROJECT 5T</h3>
@@ -2393,7 +2423,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p64" data-q="project 6t 16140220 spekon tavan hoparlörü 2 yollu tavan hoparlörü gövde: plastik, metal ızgara sürücü: 6&quot; frekans: 75hz - 19khz ses seviyesi: 88db güç: 160w empedans: 8ω 100v hat: 5/10/20/30w boyut: 200×80mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 6T" aria-label="PROJECT 6T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" alt="PROJECT 6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 6T" aria-label="PROJECT 6T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" width="520" height="284" alt="PROJECT 6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">PROJECT 6T</h3>
@@ -2420,7 +2450,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p65" data-q="project 8t 16140230 spekon tavan hoparlörü 2 yollu tavan hoparlörü gövde: plastik, metal ızgara sürücü: 8&quot; frekans: 60hz - 19khz ses seviyesi: 88db güç: 180w empedans: 8ω 100v hat: 5/10/20/30w boyut: 280×90mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 8T" aria-label="PROJECT 8T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" alt="PROJECT 8T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_064.jpg" data-cap="PROJECT 8T" aria-label="PROJECT 8T görselini büyüt"><img loading="lazy" src="img/g05_064.jpg" width="520" height="284" alt="PROJECT 8T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">PROJECT 8T</h3>
@@ -2447,7 +2477,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p66" data-q="bianco6t 16140270 spekon tavan hoparlörü 2 yollu tavan hoparlörü gövde: plastik, metal ızgara sürücü: 6&quot; frekans: 45hz - 20khz ses seviyesi: 90db güç: 180w empedans: 8ω 100v hat: 4/8/16w boyut: 220×70mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_067.jpg" data-cap="BIANCO6T" aria-label="BIANCO6T görselini büyüt"><img loading="lazy" src="img/g05_067.jpg" alt="BIANCO6T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_067.jpg" data-cap="BIANCO6T" aria-label="BIANCO6T görselini büyüt"><img loading="lazy" src="img/g05_067.jpg" width="520" height="364" alt="BIANCO6T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">BIANCO6T</h3>
@@ -2474,7 +2504,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p67" data-q="hf 62 16140590 spekon tavan hoparlörü 2 yollu tavan hoparlörü (çift) gövde: plastik, metal ızgara sürücü: 6&quot; frekans: 60hz - 20khz ses seviyesi: 89db güç: 120w empedans: 8ω crossover 100v hat: 4/8/16w boyut: 230×70mm" data-t="Tavan" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_068.jpg" data-cap="HF 62" aria-label="HF 62 görselini büyüt"><img loading="lazy" src="img/g05_068.jpg" alt="HF 62"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_068.jpg" data-cap="HF 62" aria-label="HF 62 görselini büyüt"><img loading="lazy" src="img/g05_068.jpg" width="520" height="510" alt="HF 62"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tavan hoparlörü</span></div>
     <h3 class="model">HF 62</h3>
@@ -2501,7 +2531,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p70" data-q="hs5130en 15940230 enormpa horn hoparlör en54-24 sertifikalı borulu hoparlör gövde: plastik koruma: ip65 çevresel sınıf: tip b güç: 20w bobin empedansı: 8ω hat gerilimi: 100v 100v hat: 10/20w ağız çapı: 252mm bağlantı: siyah com (ortak uç), yeşil 1kω (10w), beyaz 500ω (20w)" data-t="Horn" data-b="ENORMPA">
-  <button class="pimg" type="button" data-zoom="img/g05_071.jpg" data-cap="HS5130EN" aria-label="HS5130EN görselini büyüt"><img loading="lazy" src="img/g05_071.jpg" alt="HS5130EN"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_071.jpg" data-cap="HS5130EN" aria-label="HS5130EN görselini büyüt"><img loading="lazy" src="img/g05_071.jpg" width="800" height="817" alt="HS5130EN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">ENORMPA</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HS5130EN</h3>
@@ -2528,7 +2558,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p71" data-q="hrc10t 16140630 spekon horn hoparlör borulu hoparlör gövde: plastik güç: 10w empedans: 16ω 100v hat: 2,5/5/10w boyut: 120×170mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC10T" aria-label="HRC10T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" alt="HRC10T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC10T" aria-label="HRC10T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" width="520" height="377" alt="HRC10T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HRC10T</h3>
@@ -2555,7 +2585,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p72" data-q="hrc15t 16140640 spekon horn hoparlör borulu hoparlör gövde: plastik frekans: 250hz - 8khz güç: 15w empedans: 16ω 100v hat: 5/10/15w boyut: 160×240mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC15T" aria-label="HRC15T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" alt="HRC15T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC15T" aria-label="HRC15T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" width="520" height="377" alt="HRC15T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HRC15T</h3>
@@ -2582,7 +2612,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p73" data-q="hrc30t 16140650 spekon horn hoparlör borulu hoparlör gövde: plastik frekans: 300hz - 8khz güç: 30w empedans: 16ω 100v hat: 5/10/15/30w boyut: 200×290mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC30T" aria-label="HRC30T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" alt="HRC30T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_072.jpg" data-cap="HRC30T" aria-label="HRC30T görselini büyüt"><img loading="lazy" src="img/g05_072.jpg" width="520" height="377" alt="HRC30T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HRC30T</h3>
@@ -2609,7 +2639,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p74" data-q="hp80m 12120160 spekon horn hoparlör borulu hoparlör gövde: plastik frekans: 200hz - 5khz güç: 80w 100v hat: 10/15/20/30w ünite: mos 140 unit" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_076.jpg" data-cap="HP80M" aria-label="HP80M görselini büyüt"><img loading="lazy" src="img/g05_076.jpg" alt="HP80M"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_076.jpg" data-cap="HP80M" aria-label="HP80M görselini büyüt"><img loading="lazy" src="img/g05_076.jpg" width="520" height="372" alt="HP80M"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HP80M</h3>
@@ -2636,7 +2666,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p75" data-q="hp80mt 12120180 spekon horn hoparlör borulu hoparlör gövde: plastik frekans: 200hz - 5khz güç: 80w empedans: 16ω ünite: mos 140 unit" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_076.jpg" data-cap="HP80MT" aria-label="HP80MT görselini büyüt"><img loading="lazy" src="img/g05_076.jpg" alt="HP80MT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_076.jpg" data-cap="HP80MT" aria-label="HP80MT görselini büyüt"><img loading="lazy" src="img/g05_076.jpg" width="520" height="372" alt="HP80MT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HP80MT</h3>
@@ -2663,7 +2693,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p76" data-q="dp-25eext 16140666 spekon horn hoparlör patlamaya dayanıklı borulu hoparlör gövde: plastik frekans: 370hz - 7,5khz ses seviyesi: 127db güç: 30w empedans: 8ω hat: 70v/100v boyut: 236×290mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_077.jpg" data-cap="DP-25EEXT" aria-label="DP-25EEXT görselini büyüt"><img loading="lazy" src="img/g05_077.jpg" alt="DP-25EEXT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_077.jpg" data-cap="DP-25EEXT" aria-label="DP-25EEXT görselini büyüt"><img loading="lazy" src="img/g05_077.jpg" width="520" height="516" alt="DP-25EEXT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">DP-25EEXT</h3>
@@ -2690,7 +2720,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p77" data-q="smh 100tn 16140715 spekon horn hoparlör kağıt hoparlörlü 2 yollu borulu hoparlör gövde: plastik sürücü: 6,5&quot; frekans: 90hz - 20khz ses seviyesi: 110db güç: 100w empedans: 8ω 100v hat: 20/45/70w boyut: 360×350×300mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_078.jpg" data-cap="SMH 100TN" aria-label="SMH 100TN görselini büyüt"><img loading="lazy" src="img/g05_078.jpg" alt="SMH 100TN"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_078.jpg" data-cap="SMH 100TN" aria-label="SMH 100TN görselini büyüt"><img loading="lazy" src="img/g05_078.jpg" width="800" height="800" alt="SMH 100TN"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SMH 100TN</h3>
@@ -2717,7 +2747,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p78" data-q="tun70t 16140716 spekon horn hoparlör borulu tünel hoparlörü gövde: fiberglas, epoksi kompozit koruma: ip66 frekans: 300hz - 7khz ses seviyesi: 129db güç: 70w empedans: 8ω boyut: 560×360×183mm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_079.jpg" data-cap="TUN70T" aria-label="TUN70T görselini büyüt"><img loading="lazy" src="img/g05_079.jpg" alt="TUN70T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_079.jpg" data-cap="TUN70T" aria-label="TUN70T görselini büyüt"><img loading="lazy" src="img/g05_079.jpg" width="520" height="287" alt="TUN70T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">TUN70T</h3>
@@ -2744,7 +2774,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p79" data-q="cs 205a 20120020 sammi horn hoparlör borulu 2 yollu hoparlör gövde: plastik frekans: 200hz - 15khz güç: 10w empedans: 8ω hat: 100v boyut: 220×141mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_080.jpg" data-cap="CS 205A" aria-label="CS 205A görselini büyüt"><img loading="lazy" src="img/g05_080.jpg" alt="CS 205A"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_080.jpg" data-cap="CS 205A" aria-label="CS 205A görselini büyüt"><img loading="lazy" src="img/g05_080.jpg" width="410" height="520" alt="CS 205A"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">CS 205A</h3>
@@ -2771,7 +2801,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p80" data-q="sc20brt 20120060 sammi horn hoparlör borulu hoparlör gövde: alüminyum ve plastik frekans: 250hz - 8khz güç: 20w empedans: 16ω hat: 100v boyut: 250×150mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_081.jpg" data-cap="SC20BRT" aria-label="SC20BRT görselini büyüt"><img loading="lazy" src="img/g05_081.jpg" alt="SC20BRT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_081.jpg" data-cap="SC20BRT" aria-label="SC20BRT görselini büyüt"><img loading="lazy" src="img/g05_081.jpg" width="520" height="520" alt="SC20BRT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SC20BRT</h3>
@@ -2798,7 +2828,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p81" data-q="sc35brt 20120150 sammi horn hoparlör borulu hoparlör gövde: plastik frekans: 250hz - 6,3khz ses seviyesi: 106db güç: 35w empedans: 8ω boyut: 400×200×408mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_081.jpg" data-cap="SC35BRT" aria-label="SC35BRT görselini büyüt"><img loading="lazy" src="img/g05_081.jpg" alt="SC35BRT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_081.jpg" data-cap="SC35BRT" aria-label="SC35BRT görselini büyüt"><img loading="lazy" src="img/g05_081.jpg" width="520" height="520" alt="SC35BRT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SC35BRT</h3>
@@ -2825,7 +2855,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p82" data-q="sc50r 20120160 sammi horn hoparlör borulu hoparlör gövde: alüminyum frekans: 350hz - 4,5khz ses seviyesi: 100db güç: 50w empedans: 16ω boyut: 174×152mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_083.jpg" data-cap="SC50R" aria-label="SC50R görselini büyüt"><img loading="lazy" src="img/g05_083.jpg" alt="SC50R"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_083.jpg" data-cap="SC50R" aria-label="SC50R görselini büyüt"><img loading="lazy" src="img/g05_083.jpg" width="520" height="475" alt="SC50R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SC50R</h3>
@@ -2852,7 +2882,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p83" data-q="sc50brt 20120165 sammi horn hoparlör borulu hoparlör gövde: alüminyum frekans: 350hz - 4,5khz ses seviyesi: 100db güç: 50w empedans: 16ω 100v hat: 25/50w boyut: 174×152mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_084.jpg?v=2" data-cap="SC50BRT" aria-label="SC50BRT görselini büyüt"><img loading="lazy" src="img/g05_084.jpg?v=2" alt="SC50BRT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_084.jpg?v=2" data-cap="SC50BRT" aria-label="SC50BRT görselini büyüt"><img loading="lazy" src="img/g05_084.jpg?v=2" width="390" height="302" alt="SC50BRT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SC50BRT</h3>
@@ -2879,7 +2909,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p84" data-q="nsc20brt 20120100 sammi horn hoparlör borulu hoparlör gövde: alüminyum, plastik kapak frekans: 300hz - 7khz güç: 20w empedans: 8ω 100v hat: 10/20w boyut: 242×250mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_085.jpg" data-cap="NSC20BRT" aria-label="NSC20BRT görselini büyüt"><img loading="lazy" src="img/g05_085.jpg" alt="NSC20BRT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_085.jpg" data-cap="NSC20BRT" aria-label="NSC20BRT görselini büyüt"><img loading="lazy" src="img/g05_085.jpg" width="520" height="520" alt="NSC20BRT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">NSC20BRT</h3>
@@ -2906,7 +2936,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p85" data-q="nsc50brt 20120130 sammi horn hoparlör borulu hoparlör gövde: alüminyum, plastik kapak frekans: 250hz - 5khz güç: 50w empedans: 8ω 100v hat: 25/50w boyut: 385×360mm" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_085.jpg" data-cap="NSC50BRT" aria-label="NSC50BRT görselini büyüt"><img loading="lazy" src="img/g05_085.jpg" alt="NSC50BRT"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_085.jpg" data-cap="NSC50BRT" aria-label="NSC50BRT görselini büyüt"><img loading="lazy" src="img/g05_085.jpg" width="520" height="520" alt="NSC50BRT"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">NSC50BRT</h3>
@@ -2933,7 +2963,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p86" data-q="sdb-1 20230050 sammi horn hoparlör uzak atım horn hoparlör kasası gövde: komple döküm alüminyum" data-t="Horn" data-b="SAMMI">
-  <button class="pimg" type="button" data-zoom="img/g05_087.jpg" data-cap="SDB-1" aria-label="SDB-1 görselini büyüt"><img loading="lazy" src="img/g05_087.jpg" alt="SDB-1"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_087.jpg" data-cap="SDB-1" aria-label="SDB-1 görselini büyüt"><img loading="lazy" src="img/g05_087.jpg" width="520" height="464" alt="SDB-1"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SAMMI</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">SDB-1</h3>
@@ -2960,7 +2990,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p87" data-q="hh35s 12120430 spekon horn hoparlör borulu hoparlör gövde: alüminyum güç: 35w empedans: 16ω ünite: nsu 35" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH35S" aria-label="HH35S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" alt="HH35S"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH35S" aria-label="HH35S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" width="1000" height="950" alt="HH35S"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HH35S</h3>
@@ -2987,7 +3017,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p88" data-q="hh75s 12120470 spekon horn hoparlör borulu hoparlör gövde: alüminyum güç: 75w empedans: 16ω ünite: nsu 75b" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH75S" aria-label="HH75S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" alt="HH75S"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH75S" aria-label="HH75S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" width="1000" height="950" alt="HH75S"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HH75S</h3>
@@ -3014,7 +3044,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p89" data-q="hh150s 12120650 spekon horn hoparlör borulu hoparlör gövde: alüminyum güç: 150w empedans: 16ω ünite: nsu 150b" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH150S" aria-label="HH150S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" alt="HH150S"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH150S" aria-label="HH150S görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" width="1000" height="950" alt="HH150S"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HH150S</h3>
@@ -3041,7 +3071,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p90" data-q="hh75r 12120510 spekon horn hoparlör borulu hoparlör gövde: alüminyum güç: 75w empedans: 16ω ünite: rosso 75" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH75R" aria-label="HH75R görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" alt="HH75R"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HH75R" aria-label="HH75R görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" width="1000" height="950" alt="HH75R"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HH75R</h3>
@@ -3068,7 +3098,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p91" data-q="hk-13 12230330 spekon horn hoparlör hoparlör borusu malzeme: alüminyum ölçü: 45cm" data-t="Horn" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HK-13" aria-label="HK-13 görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" alt="HK-13"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_088.jpg" data-cap="HK-13" aria-label="HK-13 görselini büyüt"><img loading="lazy" src="img/g05_088.jpg" width="1000" height="950" alt="HK-13"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Horn hoparlör</span></div>
     <h3 class="model">HK-13</h3>
@@ -3095,7 +3125,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p92" data-q="sea 40 16140840 spekon tiz ve çıplak hoparlör neme dayanıklı marin hoparlör (çift) gövde: plastik sürücü: 5&quot; güç: 60w empedans: 8ω" data-t="Neme dayanıklı" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_093.jpg" data-cap="SEA 40" aria-label="SEA 40 görselini büyüt"><img loading="lazy" src="img/g05_093.jpg" alt="SEA 40"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_093.jpg" data-cap="SEA 40" aria-label="SEA 40 görselini büyüt"><img loading="lazy" src="img/g05_093.jpg" width="906" height="444" alt="SEA 40"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tiz ve çıplak hoparlör</span></div>
     <h3 class="model">SEA 40</h3>
@@ -3122,7 +3152,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p93" data-q="sea 52 16140850 spekon tiz ve çıplak hoparlör neme dayanıklı hoparlör (çift) gövde: plastik sürücü: 5&quot; güç: 80w empedans: 4ω" data-t="Neme dayanıklı" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_094.jpg" data-cap="SEA 52" aria-label="SEA 52 görselini büyüt"><img loading="lazy" src="img/g05_094.jpg" alt="SEA 52"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_094.jpg" data-cap="SEA 52" aria-label="SEA 52 görselini büyüt"><img loading="lazy" src="img/g05_094.jpg" width="718" height="378" alt="SEA 52"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tiz ve çıplak hoparlör</span></div>
     <h3 class="model">SEA 52</h3>
@@ -3149,7 +3179,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p94" data-q="sea 62 16140870 spekon tiz ve çıplak hoparlör neme dayanıklı hoparlör (çift) gövde: plastik sürücü: 6&quot; güç: 120w empedans: 4ω" data-t="Neme dayanıklı" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_094.jpg" data-cap="SEA 62" aria-label="SEA 62 görselini büyüt"><img loading="lazy" src="img/g05_094.jpg" alt="SEA 62"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_094.jpg" data-cap="SEA 62" aria-label="SEA 62 görselini büyüt"><img loading="lazy" src="img/g05_094.jpg" width="718" height="378" alt="SEA 62"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tiz ve çıplak hoparlör</span></div>
     <h3 class="model">SEA 62</h3>
@@ -3176,7 +3206,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p95" data-q="sea 82 16140890 spekon tiz ve çıplak hoparlör neme dayanıklı hoparlör (çift) gövde: plastik sürücü: 8&quot; güç: 180w empedans: 4ω" data-t="Neme dayanıklı" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_096.jpg" data-cap="SEA 82" aria-label="SEA 82 görselini büyüt"><img loading="lazy" src="img/g05_096.jpg" alt="SEA 82"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_096.jpg" data-cap="SEA 82" aria-label="SEA 82 görselini büyüt"><img loading="lazy" src="img/g05_096.jpg" width="652" height="530" alt="SEA 82"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tiz ve çıplak hoparlör</span></div>
     <h3 class="model">SEA 82</h3>
@@ -3203,7 +3233,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p96" data-q="sea 8 sub 16140910 spekon tiz ve çıplak hoparlör neme dayanıklı sub hoparlör (tek) gövde: plastik sürücü: 8&quot; güç: 180w empedans: 4ω" data-t="Neme dayanıklı" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_097.jpg" data-cap="SEA 8 SUB" aria-label="SEA 8 SUB görselini büyüt"><img loading="lazy" src="img/g05_097.jpg" alt="SEA 8 SUB"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_097.jpg" data-cap="SEA 8 SUB" aria-label="SEA 8 SUB görselini büyüt"><img loading="lazy" src="img/g05_097.jpg" width="600" height="600" alt="SEA 8 SUB"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Tiz ve çıplak hoparlör</span></div>
     <h3 class="model">SEA 8 SUB</h3>
@@ -3230,7 +3260,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
   </div>
 </article>
 <article class="pc" id="p97" data-q="pro-5t 16150880 spekon projektör hoparlör çift konili, geniş bant projektör hoparlör gövde: plastik, beyaz renkli sürücü: 5&quot; (13cm) frekans: 130hz - 17khz ses seviyesi: 90db (1w/m) güç: maks. 20w empedans: 8ω 100v hat: 2,5/5/20w, trafolu boyut: 138×200mm (çap×uzunluk) ağırlık: 1,3kg" data-t="Projektör" data-b="SPEKON">
-  <button class="pimg" type="button" data-zoom="img/g05_098.jpg" data-cap="PRO-5T" aria-label="PRO-5T görselini büyüt"><img loading="lazy" src="img/g05_098.jpg" alt="PRO-5T"></button>
+  <button class="pimg" type="button" data-zoom="img/g05_098.jpg" data-cap="PRO-5T" aria-label="PRO-5T görselini büyüt"><img loading="lazy" src="img/g05_098.jpg" width="520" height="520" alt="PRO-5T"></button>
   <div class="pbody">
     <div class="ptop"><span class="brand">SPEKON</span><span class="pcat">Projektör hoparlör</span></div>
     <h3 class="model">PRO-5T</h3>
@@ -4181,9 +4211,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
     closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
   });
 })();</script>
-<style>@media (min-width:700px){.gsearch input::placeholder{font-size:13px}}</style><script>(function(){var i=document.querySelector(".gsearch input");if(!i)return;var m=window.matchMedia("(min-width:700px)");var PH="Tüm katalogda ara: model, stok kodu, özellik",WIDE="Tüm katalogda ara: marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?WIDE:PH}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
-<style id="acts-row">@media (min-width:0px){.acts{flex-wrap:wrap!important;gap:8px!important}.acts .cmp{flex:1 1 auto;min-width:120px;max-width:140px;height:44px;margin-top:0;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins',sans-serif!important;padding:0 14px!important;justify-content:center;background:#fff}.acts .fav{flex:0 0 44px;width:44px!important;height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important}.acts .fav svg{width:22px;height:22px}.acts .fav.on{color:#e0463c!important;border-color:#f3c4bf!important;background:#fff5f4!important}.acts .dsh{height:44px!important;border-radius:10px!important;border:1.5px solid #dfe5ee!important;color:#1b2a47!important;font:700 14px/1 'Poppins',sans-serif!important;padding:0 14px!important;flex:0 0 auto}.acts .dsh svg{width:20px;height:20px;color:#1b2a47}.acts .ceb{width:44px;height:44px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;color:#1b2a47}.acts .ceb svg{width:22px;height:auto}}@media (min-width:700px) and (max-width:1279px){html .acts{flex-wrap:nowrap!important;gap:4px!important}html .acts .dsh{width:36px!important;height:36px!important;padding:0!important;justify-content:center}html .acts .dsh span{display:none}html .acts .fav,html .acts .ceb,html .acts .wa,html .acts .cmp{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;flex:0 0 36px!important;padding:0!important}html .acts .cmp svg{width:22px;height:22px}html .acts .wa svg{width:24px;height:24px}}@media (max-width:1279px){.acts .pl{display:none}.acts .cmp{font-size:13px!important;padding:0 6px!important;min-width:0!important;flex:1 1 0!important}.acts{flex-wrap:wrap!important}}@media (min-width:1280px){.acts .cmp{max-width:140px}}</style>
-<style>.acts .cmp{width:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;padding:0!important;color:#111!important}.acts .cmp svg{width:26px;height:26px;display:block}.acts .cmp.on{color:#fff!important;background:var(--cyan)!important;border-color:var(--cyan)!important}</style>
+<script>(function(){var i=document.querySelector(".gsearch input");if(!i)return;var m=window.matchMedia("(min-width:700px)");var PH="Tüm katalogda ara: model, stok kodu, özellik",WIDE="Tüm katalogda ara: marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?WIDE:PH}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
 <script>
 /* WhatsApp ile gönder */
 (function(){
@@ -4213,37 +4241,9 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 })();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
-<script>/* telefonda başlık tek satır, sığmazsa yazı küçülür */
-(function(){function f(){var h=document.querySelector('.ghero h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>=700)return;h.style.whiteSpace='nowrap';var s=document.createElement('span');s.textContent=h.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(s);var tw=s.getBoundingClientRect().width;h.removeChild(s);var cw=h.clientWidth;var base=parseFloat(getComputedStyle(h).fontSize);if(tw>cw)h.style.fontSize=Math.max(10,base*cw/tw*0.97)+'px';}addEventListener('resize',f);addEventListener('load',f);f();})();</script>
+
 <script src="advisor-engine.js?v=20261222"></script>
 <script src="advisor-ui.js?v=20261222g"></script>
-<style id="zincir">.acts .lnk{box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#1b2a47;cursor:pointer}
-.acts .lnk:hover{border-color:var(--cyan)}
-.pc .acts{flex-wrap:nowrap!important;gap:5px!important}
-.pc:not(.pc-clone) .acts{justify-content:space-between!important}
-.pc .acts .cmp,.pc .acts .fav,.pc .acts .ceb,.pc .acts .lnk,.pc .acts .wa{flex:0 1 40px!important;width:40px!important;min-width:0!important;max-width:40px!important;height:40px!important}
-.pc .acts .dsh{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 9px!important;gap:5px!important}
-.pc .acts .lnk svg{width:22px;height:22px;flex:none}
-.pc .acts .cmp svg,.pc .acts .wa svg{width:24px!important;height:24px!important;flex:none}
-@media (max-width:379px){.pc .acts .dsh{padding:0 7px!important;gap:3px!important;font-size:13px!important}}
-@media (max-width:349px){.pc .acts .dsh{flex:0 1 40px!important;padding:0!important}.pc .acts .dsh span{display:none!important}}
-/* dik tablet ve geniş telefon: sıra kartın iki kenarına dayanır, düğmeler eşit genişler */
-@media (min-width:480px) and (max-width:1000px){.pc:not(.pc-clone) .acts{gap:8px!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pc:not(.pc-clone) .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
-/* yatay tablet */
-@media (min-width:1001px) and (max-width:1279px){.pc:not(.pc-clone) .acts{gap:0!important;justify-content:space-between!important}.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;padding:0!important}.pc:not(.pc-clone) .acts .lnk svg{width:20px;height:20px}.pc:not(.pc-clone) .acts .cmp svg{width:22px!important;height:22px!important}}
-@media (min-width:1150px) and (max-width:1279px){.pc:not(.pc-clone) .acts .dsh{flex:0 0 66px!important;width:66px!important;max-width:66px!important;gap:4px!important;justify-content:center!important;font-size:13px!important}html .pc:not(.pc-clone) .acts .dsh span{display:inline!important}}
-@media (min-width:1001px) and (max-width:1090px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;border-radius:8px!important}.pc:not(.pc-clone) .acts svg{width:18px!important;height:18px!important}.pc:not(.pc-clone) .acts .wa svg,.pc:not(.pc-clone) .acts .ceb svg{width:20px!important}}
-/* ürün detay penceresi: sıra iki kenara dayanır */
-.pd .pc-clone .acts{justify-content:space-between!important}
-@media (min-width:480px){.pd .pc-clone .acts{gap:8px!important}.pd .pc-clone .acts .cmp,.pd .pc-clone .acts .fav,.pd .pc-clone .acts .ceb,.pd .pc-clone .acts .lnk,.pd .pc-clone .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pd .pc-clone .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pd .pc-clone .acts .dsh span{display:inline!important}}
-/* karşılaştırma: dar sütunlarda hepsi eşit, PDF yalnız simge */
-.pd.cmp-mode .pc-clone .acts{gap:5px!important}.pd.cmp-mode .pc-clone .acts .cmp,.pd.cmp-mode .pc-clone .acts .fav,.pd.cmp-mode .pc-clone .acts .ceb,.pd.cmp-mode .pc-clone .acts .lnk,.pd.cmp-mode .pc-clone .acts .wa,.pd.cmp-mode .pc-clone .acts .dsh{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;padding:0!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:none!important}
-@media (min-width:1001px) and (max-width:1020px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important}}
-.pc .acts .lnk.ok{background:#e9f9ef!important;border-color:#25d366!important;color:#128c4a!important}
-/* karşılaştırma: fotoğraflar aynı yükseklikte, bilgiler aynı hizada başlar */
-@media (min-width:700px){.pd.cmp-mode .pc-clone{grid-template-rows:auto 1fr;align-content:start}.pd.cmp-mode .pc-clone .pimg img{height:250px}}
-@media print{.acts .lnk{display:none!important}}
-</style>
 <script id="zincir-js">(function(){
   'use strict';
   var TIK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

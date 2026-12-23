@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mikafon ürün fiyat listesi: ses, ışık ve anons sistemleri için güncel fiyatlar.">
 <title>Mikafon · Ürün Fiyat Listesi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.ttf?v=20261222') format('truetype')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.ttf?v=20261222') format('truetype')}
+<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Poppins-Regular.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Poppins-Medium.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Poppins-SemiBold.woff2') format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold.woff2') format('woff2')}@font-face{font-family:'Poppins Yedek';font-weight:400;src:local('Arial'),local('Liberation Sans');size-adjust:104.13%;ascent-override:100.84%;descent-override:33.61%;line-gap-override:9.6%}@font-face{font-family:'Poppins Yedek';font-weight:600 800;src:local('Arial Bold'),local('Liberation Sans Bold');size-adjust:101.06%;ascent-override:103.89%;descent-override:34.63%;line-gap-override:9.89%}@font-face{font-family:'Poppins Yedek R';font-weight:400;src:local('Roboto');size-adjust:107.77%;ascent-override:97.43%;descent-override:32.48%;line-gap-override:9.28%}@font-face{font-family:'Poppins Yedek R';font-weight:600 800;src:local('Roboto Bold');size-adjust:107.29%;ascent-override:97.87%;descent-override:32.62%;line-gap-override:9.32%}
+
 /* Mikafon — online katalog */
 :root{
   --ink:#0a1a2f; --navy:#0f2a4a; --navy-2:#143a64; --blue:#1d5fae; --cyan:#19b4e6; --cyan-soft:#d9f3fc;
@@ -15,13 +15,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Poppins','Poppins Yedek','Poppins Yedek R','Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.display{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto}
-.mono{font-family:'Poppins',sans-serif}
+.mono{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
 /* ---------- top bar ---------- */
@@ -68,7 +68,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 @media (max-width:699px){.hints-s{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;gap:8px;list-style:none;cursor:pointer;color:#9fb6d1;font-size:13px;padding:6px 12px;border:1px solid rgba(159,227,247,.35);background:rgba(255,255,255,.04);border-radius:999px;margin-top:14px}.hints-s::-webkit-details-marker{display:none}.hints-d[open] .hints-s span{transform:rotate(180deg)}.hints-d .hints{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hints-d .hints button{width:100%;min-height:32px;padding:4px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.hints-d:not([open]) .hints{display:none}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;margin-top:26px}
 .stat{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-.stat b{display:block;font-family:'Poppins',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
+.stat b{display:block;font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:30px;letter-spacing:-.02em;color:#fff}
 .stat span{font-size:13px;color:#9fb6d1}
 
 /* ---------- results ---------- */
@@ -76,7 +76,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .results-head h2{font-size:20px;margin:0}
 .results-head span{color:var(--mute);font-size:14px}
-.back-brands{display:inline-flex;align-items:center;margin:-4px 0 12px;font:600 13px/1 'Poppins',sans-serif;background:#fff;border:1.5px solid #0a1a2f;border-radius:999px;padding:9px 14px;color:#0a1a2f;cursor:pointer}
+.back-brands{display:inline-flex;align-items:center;margin:-4px 0 12px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1.5px solid #0a1a2f;border-radius:999px;padding:9px 14px;color:#0a1a2f;cursor:pointer}
 .back-brands:hover{border-color:var(--cyan)}
 .back-brands[hidden]{display:none}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -89,7 +89,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .rcard .tx{min-width:0;flex:1}
 .rcard .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard .tx small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcard .pr{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
+.rcard .pr{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
 .empty{padding:28px;border-radius:18px;background:var(--card);color:var(--mute);text-align:center;box-shadow:var(--shadow)}
 
 /* ---------- section heads ---------- */
@@ -114,7 +114,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .gi svg.ico-s125{transform:scale(1.25)}
 .gi svg.ico-s115{transform:scale(1.15)}
 .gi svg.ico-s130{transform:scale(1.3)}
-.num{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.num{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
 .gcard h3{font-size:19px;line-height:1.25;margin:0;font-weight:650;position:relative;z-index:1}
 .gcard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .meta{font-size:14px;color:var(--mute)}
@@ -140,7 +140,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .ghero{position:relative;background:var(--navy);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));overflow:hidden}
 .ghero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 360px at 100% 0%,rgba(25,180,230,.3),transparent 60%),linear-gradient(120deg,transparent 0 60%,rgba(255,255,255,.04) 60% 61%,transparent 61%);}
 .ghero .wrap{position:relative;padding:44px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}
-.ghero .big{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
+.ghero .big{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:clamp(70px,11vw,132px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(159,227,247,.8)}
 .ghero .crumb{font-size:13px;color:#9fb6d1;margin-bottom:10px}
 .ghero .crumb a{color:#cfe9f7;border-bottom:1px solid rgba(255,255,255,.25)}
 .ghero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;max-width:24ch}
@@ -175,7 +175,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .model{font-size:21px;font-weight:700;margin:2px 0 0;line-height:1.15;overflow-wrap:anywhere}
 .stock{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--sand);border:1px dashed #cfd7e3;border-radius:10px;padding:6px 10px;font-size:14px;color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s}
 .stock:hover{background:var(--cyan-soft);border-color:var(--cyan)}
-.stock .k{font-family:'Poppins',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
+.stock .k{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-size:10px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left}
 .stock svg{width:16px;height:16px;color:var(--blue)}
 .specs{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:#26324a}
 .specs li{position:relative;padding-left:16px;overflow-wrap:anywhere}
@@ -184,7 +184,7 @@ h1,h2,h3,.display{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.02
 .acc b{color:#40506b;font-weight:600}
 .prow{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:6px;border-top:1px solid #dfe5ee;padding-top:14px}
 .price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.price .amt{font-family:'Poppins',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price .amt{font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .price .cur{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.08em}
 .price.na .amt{color:var(--mute);font-size:24px}
 .stag{font-size:12px;color:#9a5a00;background:#fff4e0;border-radius:999px;padding:4px 10px;font-weight:600}
@@ -278,17 +278,17 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 /* marka filtresi */
 .bchips{margin-top:6px}
-.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.bchips button{flex:0 0 auto;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .bchips button span{font-weight:500;color:var(--mute);font-size:12px}
 .bchips button:hover{border-color:var(--cyan)}
 .bchips button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .bchips button.on span{color:#e6f7fc}
 .brand-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (min-width:700px){.brand-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.brand-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;padding:6px 6px;background:#fff;border:1.5px solid #0a1a2f;border-radius:14px;cursor:pointer;font-family:'Poppins',sans-serif;color:#0a1a2f;text-align:center;overflow:hidden;min-width:0;transition:box-shadow .15s,transform .15s}
+.brand-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;padding:6px 6px;background:#fff;border:1.5px solid #0a1a2f;border-radius:14px;cursor:pointer;font-family:'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:#0a1a2f;text-align:center;overflow:hidden;min-width:0;transition:box-shadow .15s,transform .15s}
 .brand-card:hover{box-shadow:0 6px 16px rgba(10,26,47,.12);transform:translateY(-1px)}
-.brand-card .bn{display:block;width:100%;font:700 12px/1.2 'Poppins',sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-card .bc{display:block;font:500 11px/1.2 'Poppins',sans-serif;color:#5b6a80}
+.brand-card .bn{display:block;width:100%;font:700 12px/1.2 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-card .bc{display:block;font:500 11px/1.2 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:#5b6a80}
 
 
 /* hızlı teklif formu */
@@ -297,31 +297,31 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .qrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .qform label{display:grid;gap:6px;min-width:0}
 .qform label span{font-size:13px;font-weight:600;color:var(--ink)}
-.qform input,.qform textarea{font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.qform input,.qform textarea{font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
 .qform textarea{resize:vertical}
 .qform input:focus,.qform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qact{display:flex;justify-content:flex-end}
-.qbtn{font:600 15px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+.qbtn{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
 .qbtn:hover{filter:brightness(.95)}
 @media (max-width:640px){.qrow{grid-template-columns:1fr}.qbtn{width:100%}.qact{justify-content:stretch}}
 
 .qprod{display:grid;gap:6px}
 .qlbl{font-size:13px;font-weight:600;color:var(--ink)}
 .qsearch{position:relative}
-.qsearch input{width:100%;font:400 15px/1.4 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
+.qsearch input{width:100%;font:400 15px/1.4 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 14px;background:#fff;color:var(--ink);box-sizing:border-box}
 .qsearch input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(25,180,230,.2)}
 .qres{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:20;max-height:320px;overflow:auto}
-.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins',sans-serif;color:var(--ink);cursor:pointer}
+.qres button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font:600 14px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--ink);cursor:pointer}
 .qres button:last-child{border-bottom:0}
 .qres button:hover{background:#eef8fc}
 .qres small{font-weight:500;color:var(--mute);font-size:12px;white-space:nowrap}
 
 .qout{margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:grid;gap:12px}
 .qout-t{margin:0;font-size:14px;color:var(--ink)}
-.qmsg{font:400 14px/1.5 'Poppins',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.qmsg{font:400 14px/1.5 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
 .qact2{gap:10px;flex-wrap:wrap}
 .qbtn{text-decoration:none;display:inline-block;text-align:center}
-.qghost{font:600 15px/1 'Poppins',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
+.qghost{font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:14px 22px;cursor:pointer}
 @media (max-width:640px){.qact2 .qbtn,.qact2 .qghost{flex:1 1 100%;width:100%}}
 
 .legal-t{width:100%;border-collapse:collapse;table-layout:auto}
@@ -337,12 +337,12 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .dl-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .dl-card h3{margin:6px 0 4px;font-size:18px;color:var(--ink)}
 .dl-card p{margin:0;font-size:14px;color:#3d4b63}
-.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;border-radius:999px;padding:13px 20px;white-space:nowrap}
 .dl-btn svg{width:20px;height:20px}
 .dl-btn:hover{background:var(--blue)}
 @media (max-width:760px){.dls{grid-template-columns:1fr}}
 
-button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
+button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif}
 .dl-msg{margin:0;font-size:13px;color:var(--mute);width:100%}
 
 .hero-dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
@@ -390,20 +390,20 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 @media (min-width:1100px){.cmp-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}}
 
 /* karşılaştır düğmesi */
-.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
+.cmp{margin-top:10px;align-self:flex-start;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--blue);cursor:pointer}
 .cmp:hover{border-color:var(--cyan)}
 .cmp.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 
 /* karşılaştırma çubuğu */
 .cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-hover);font-size:14px;white-space:nowrap}
-.cmpgo{font:600 14px/1 'Poppins',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.cmpgo{font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .cmpgo:disabled{opacity:.45;cursor:not-allowed}
 
 /* alt gezinme (yalnızca mobil) */
 .bnav{display:none}
 @media (max-width:760px){
   .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;box-shadow:0 -6px 20px rgba(10,26,47,.18)}
-  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
+  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#cfe3f5;font:600 11px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:none;border:0;text-decoration:none;cursor:pointer;padding:4px 0}
   .bnav svg{width:22px;height:22px}
   body{padding-bottom:78px}
   .cmpbar{bottom:88px}
@@ -430,11 +430,11 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fav.on{color:#e0463c;border-color:#f3c4bf;background:#fff5f4}
 .fav.on .ho{display:none}
 .fav.on .hf{display:block}
-.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
+.favopen{position:fixed;left:16px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;box-shadow:var(--shadow-hover);cursor:pointer}
 .favopen svg{width:18px;height:18px;fill:#e0463c}
 .favopen b{background:var(--navy);color:#fff;border-radius:999px;padding:3px 7px;font-size:12px;margin-left:2px}
 @media (max-width:760px){ .favopen{bottom:88px;left:12px} }
-.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.share{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
 .fl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .fl .th{width:64px;height:64px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fl .th img{max-width:100%;max-height:100%;object-fit:contain}
@@ -442,9 +442,9 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 .fl small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl .pr{font-weight:700;font-size:14px;white-space:nowrap}
 .fl-empty{color:var(--mute);font-size:14px;padding:20px 4px}
-.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins',sans-serif;color:var(--mute);cursor:pointer}
+.fl-clear{margin-top:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:var(--mute);cursor:pointer}
 
-.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.share-link{display:block;width:100%;margin-top:8px;font:500 13px/1.3 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 
 /* fotoğrafsız ürün: grup ikonu */
 .pimg .none.noimg{color:#b6c6d8;gap:0}
@@ -452,7 +452,7 @@ button.dl-btn{border:0;cursor:pointer;font:600 15px/1 'Poppins',sans-serif}
 
 /* ===== v62: Listem yazdırılabilir teklif taslağı ===== */
 .pl-head{display:none;margin:0 0 12px;font-size:14px;color:#0a1a2f}
-.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.pr-btn{margin-top:8px;margin-left:8px;font:600 13px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
 @media print{
   body:has(#pd[open]) > *:not(#pd){display:none!important}
   body:has(#pd[open]) .fl-print,body:has(#pd[open]) .qd,body:has(#pd[open]) .qu,body:has(#pd[open]) .fl-disc-row select{display:none!important}
@@ -545,7 +545,7 @@ input[type=search]::selection{background:#c9d1de;color:inherit}
 input[type=search]::-webkit-input-placeholder{opacity:1}
 
 /* ===== datasheet rozeti (kalbin yanında) ===== */
-.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.acts .dsh{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;cursor:pointer}
 .acts .dsh:hover{border-color:var(--cyan);color:var(--blue)}
 .acts .dsh svg{width:18px;height:18px;flex:none}
 .acts .dsh.ic{width:38px;padding:0;justify-content:center}
@@ -555,7 +555,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 .collage.halka img{width:100%;height:100%;display:block;object-fit:contain;mix-blend-mode:screen}
 .collage .tile{position:absolute;margin:0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2)}
 .collage .tile img{width:100%;height:calc(100% - 30px);object-fit:contain;display:block}
-.collage figcaption{position:absolute;left:18px;bottom:8px;font:600 11px/1 'Poppins',sans-serif;color:#5b6b82;letter-spacing:.04em}
+.collage figcaption{position:absolute;left:18px;bottom:8px;font:600 11px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;color:#5b6b82;letter-spacing:.04em}
 .collage .t0{width:58%;height:52%;left:0;top:4%;transform:rotate(-3deg);z-index:2}
 .collage .t1{width:50%;height:44%;right:0;top:0;transform:rotate(4deg)}
 .collage .t2{width:52%;height:44%;left:6%;bottom:2%;transform:rotate(2deg)}
@@ -566,7 +566,7 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 .contact .soc .social-row{flex-direction:row;gap:12px;flex-wrap:wrap}
 .social-row .sq{width:40px;height:40px;border-radius:10px}
 .social-row .sq svg{width:30px;height:30px}
-.maps-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins',sans-serif;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(159,227,247,.45)}.maps-link:hover{background:rgba(159,227,247,.12)}.maps-link svg{width:14px;height:14px;flex:none}
+.maps-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(159,227,247,.45)}.maps-link:hover{background:rgba(159,227,247,.12)}.maps-link svg{width:14px;height:14px;flex:none}
 .contact .soc{margin-top:6px}
 .contact .soc .lbl{margin-bottom:12px}
 }
@@ -627,7 +627,82 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 .rt-s{font-size:13px;color:#5b6b82;display:flex;align-items:center;gap:6px}
 .rt-s select{border:1px solid #d6dde8;border-radius:8px;padding:6px 8px;font:inherit;background:#fff;color:#1b2a47}
 </style>
-<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
+<style id="alt-listem">.bn-list .bh{position:relative;display:block;height:22px}.bn-list b{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--cyan);color:var(--navy);font:700 10px/16px 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-align:center}.bn-list b.z{display:none}@media(max-width:760px){.bnav a,.bnav button{flex:1 1 0!important;min-width:0}}</style>
+<style>
+.brands{margin:14px 0 0;display:flex;align-items:stretch;height:64px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.brands-lead{flex:none;display:flex;align-items:center;padding:0 26px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-right:1px solid var(--line)}
+.brands-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.brands-track{display:flex;width:max-content;height:100%;align-items:center;animation:brandsMove 45s linear infinite}
+.brands-view:hover .brands-track{animation-play-state:paused}
+.brands-set{display:flex;align-items:center;flex:none}
+.bi{display:inline-flex;align-items:baseline;gap:8px;padding:0 18px;font-weight:700;font-size:16px;letter-spacing:.01em;color:#7d8aa0;white-space:nowrap;text-transform:uppercase}
+.bi i{font-style:normal;font-weight:500;font-size:13px;color:#a7b1c2}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);opacity:.7;flex:none}
+@keyframes brandsMove{to{transform:translateX(-50%)}}
+@media (max-width:699px){.brands{height:56px}.brands-lead{padding:0 14px;font-size:11px}.bi{font-size:14px;padding:0 14px}.bi i{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-view{overflow-x:auto}}
+.brands + .contact{margin-top:14px}
+.contact .grid>div:first-child{width:fit-content}
+.contact .grid>div:first-child .ltd,.contact .grid>div:first-child>p{display:block;width:0;min-width:100%;white-space:nowrap}
+.contact .grid>div:first-child>p{margin:0;text-transform:uppercase;font-weight:600;letter-spacing:.04em}
+
+</style>
+<style>@media (max-width:699px){.upd-h{max-width:none}.upd-h summary{display:flex;width:100%;box-sizing:border-box}}.upd-h summary{justify-content:space-between}.hints-s span{font-size:11px;color:#9fe3f7;transition:transform .2s}.hints-s{color:#fff;font-weight:600;border-color:rgba(159,227,247,.7);background:rgba(159,227,247,.12)}.hints-s span{color:#9fe3f7}@media (max-width:959px) and (orientation:landscape){.hints-s{display:flex;width:358px;max-width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;gap:8px;list-style:none;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid rgba(159,227,247,.7);background:rgba(159,227,247,.12);border-radius:999px;margin-top:12px}.upd-h summary{width:358px;max-width:100%;box-sizing:border-box}.hints-d .hints{display:flex;flex-wrap:wrap;gap:8px}.hints-d .hints button{width:auto;min-height:0;padding:5px 12px;font-size:13px}}</style>
+<style>@media (max-width:699px){.hints-d .hints #brandsBtn{grid-column:1/-1}}</style>
+<style>@media (max-width:699px){.hero .wrap{padding-top:22px;padding-bottom:22px}.hero h1{margin:8px 0 8px}.hero .lead{margin:0 0 14px}.hints-s{margin-top:8px}.upd-h{margin-top:8px}.stats{margin-top:16px}.stat{padding-top:10px}}</style>
+<style>@media (min-width:700px){.hints{justify-content:flex-start}.hints button{flex:1 1 auto;text-align:center}}@media (min-width:700px){.hints button{min-height:40px;padding:8px 18px;font-size:14px}.hints{gap:10px}}</style>
+<style>@media (min-width:700px) and (max-width:899px){#home-search::placeholder{font-size:13px}}</style><style>.search{margin-top:22px}</style>
+<style>
+.upd-h summary{justify-content:flex-start}
+.upd-h summary .upd-car{margin-left:auto}
+.upd-h summary::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:updPulse 1.6s ease-out infinite}
+@keyframes updPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+</style>
+<style>.stat{display:flex;align-items:center;gap:12px}.stat b{line-height:1.05}.stat span{display:block;font-size:12px;line-height:1.3;margin-top:1px}.stat .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(159,227,247,.12);border:1px solid rgba(159,227,247,.3);display:grid;place-items:center;color:#9fe3f7;}.stat .ic svg{width:22px;height:22px}@keyframes icRing{0%{box-shadow:0 0 0 0 rgba(159,227,247,.55)}70%,100%{box-shadow:0 0 0 12px rgba(159,227,247,0)}}@media (max-width:699px){.stat .ic{width:36px;height:36px}.stat .ic svg{width:18px;height:18px}.stat span{font-size:11px}}@media (prefers-reduced-motion:reduce){.stat .ic{animation:none}}</style>
+<style>
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero-fx .au{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.hero-fx .a1{width:520px;height:340px;right:-80px;top:-120px;background:rgba(25,180,230,.45);animation:au1 18s ease-in-out infinite alternate}
+.hero-fx .a2{width:420px;height:300px;right:22%;top:30%;background:rgba(29,95,174,.55);animation:au2 22s ease-in-out infinite alternate}
+.hero-fx .a3{width:360px;height:260px;right:4%;bottom:-140px;background:rgba(120,220,245,.25);animation:au3 26s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(-160px,90px) scale(1.15)}}
+@keyframes au2{to{transform:translate(140px,-60px) scale(.85)}}
+@keyframes au3{to{transform:translate(-120px,-70px) scale(1.2)}}
+.hero-fx .dots{position:absolute;right:0;top:0;bottom:0;width:52%;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);background-size:18px 18px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hero-fx .dots.lit{background-image:radial-gradient(circle,rgba(191,238,252,.95) 1.4px,transparent 1.9px);-webkit-mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));animation:ripple 5s cubic-bezier(.3,.5,.4,1) infinite}
+@keyframes ripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:620px;opacity:0}}
+@media (max-width:699px){.hero-fx .dots{width:100%;opacity:.6}.hero-fx .a2{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-fx .au{animation:none}.hero-fx .dots.lit{display:none}}
+</style>
+<style>@media (max-width:699px){.hero-fx{display:none}}</style>
+<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Ürün grupları: 1+2 birleşik */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes gripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:360px;opacity:0}}
+.gcard{isolation:isolate;background:radial-gradient(120% 90% at 100% 100%,#d9f3fc 0,rgba(217,243,252,.35) 40%,#fff 70%);min-height:220px;transition:background .3s,color .3s,transform .22s,box-shadow .22s}
+.gcard::after{display:none}
+.gcard .top{position:static}
+.gcard .gi{position:relative;z-index:1;width:76px;height:76px;border-radius:22px;background:var(--cyan-soft);color:var(--blue);transition:background .3s,color .3s}
+.gcard .gi svg{width:44px;height:44px}
+.gcard .num{position:relative;z-index:1;font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--navy);border-radius:10px;padding:6px 10px;line-height:1.2;transition:background .3s,color .3s}
+.gcard .dt,.gcard .dl{position:absolute;inset:0;z-index:-1;background-size:18px 18px;pointer-events:none}
+.gcard .dt{opacity:0;transition:opacity .3s;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);-webkit-mask:radial-gradient(circle at 85% 85%,#000,transparent 70%);mask:radial-gradient(circle at 85% 85%,#000,transparent 70%)}
+.gcard .dl{opacity:0;background-image:radial-gradient(circle,rgba(225,248,255,1) 2.2px,transparent 2.8px);-webkit-mask:radial-gradient(circle at 85% 85%,transparent calc(var(--r) - 18px),#000 var(--r),transparent calc(var(--r) + 18px));mask:radial-gradient(circle at 85% 85%,transparent calc(var(--r) - 18px),#000 var(--r),transparent calc(var(--r) + 18px))}
+.gcard:hover{background:var(--navy);color:#fff}
+.gcard:hover .dt{opacity:1}
+.gcard:hover .dl{animation:gripple 2.6s cubic-bezier(.3,.5,.4,1) infinite}
+.gcard:hover .gi{background:rgba(25,180,230,.18);color:var(--cyan)}
+.gcard:hover .num{background:var(--cyan);color:var(--ink)}
+.gcard:hover .meta{color:#c4d4e8}
+.gcard .foot{justify-content:flex-start;gap:6px}
+.gcard .go{width:18px;height:18px;background:none;color:var(--mute);border-radius:0;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s,color .25s}
+.gcard .go svg{width:18px;height:18px}
+.gcard:hover .go{background:none;color:#c4d4e8;opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.gcard .dl{animation:none!important}}
+</style>
+<style id="gun-esit">@media (min-width:960px),(min-width:700px) and (orientation:portrait){.upd-h>summary{box-sizing:border-box;width:var(--gun-en,363px);min-width:max-content;min-height:40px;padding:8px 14px;border-radius:12px;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.08)}.upd-h .upd-p{box-sizing:border-box;width:var(--gun-en,363px);min-width:0;max-width:none;border-radius:12px;border-color:rgba(255,255,255,.14)}.upd-h .upd-gbtn{box-sizing:border-box;display:flex;width:100%;border-radius:12px}.upd-h .upd-gbtn::after{margin-left:auto}}</style>
 </head><body>
 
 <header class="bar" style="margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))">
@@ -659,7 +734,7 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
     <button type="button" data-q-chip="konnektör">Konnektör</button>
     <button type="button" data-q-chip="acil anons">Acil anons</button>
     <button type="button" id="brandsBtn">Markalar <span aria-hidden="true">→</span></button>
-  </div></details>
+  </div></details><script>if(matchMedia("(max-width:699px)").matches){var _d=document.querySelector(".hints-d");if(_d)_d.removeAttribute("open");}</script>
   <details class="upd-h"><summary>Fiyat listesi son güncelleme: <b>16 Aralık 2026</b> <span class="upd-car" aria-hidden="true">▾</span></summary><div class="upd-p"><div class="upd-t">Son 3 ay fiyat değişimleri</div><details class="upd-grp"><summary class="upd-gbtn">16 Aralık 2026 · 3 ürün</summary><table class="upd-tb"><thead><tr><th>Ürün</th><th class="n">Yeni fiyat</th></tr></thead><tbody><tr><td>VCL-701</td><td class="n">536 USD</td></tr><tr><td>VCL-700</td><td class="n">578 USD</td></tr><tr><td>VCL-601</td><td class="n">355 USD</td></tr></tbody></table></details><details class="upd-grp"><summary class="upd-gbtn">9 Kasım 2026 · 4 ürün</summary><table class="upd-tb"><thead><tr><th>Ürün</th><th class="n">Yeni fiyat</th></tr></thead><tbody><tr><td>SR-125B40</td><td class="n">30 USD</td></tr><tr><td>CWR-125B25L-1</td><td class="n">23 USD</td></tr><tr><td>HM13</td><td class="n">15 USD</td></tr><tr><td>ME08B40</td><td class="n">43 USD</td></tr></tbody></table></details><details class="upd-grp"><summary class="upd-gbtn">23 Ekim 2026 · 23 ürün</summary><table class="upd-tb"><thead><tr><th>Ürün</th><th class="n">Yeni fiyat</th></tr></thead><tbody><tr><td>PRO 2000</td><td class="n">653 USD</td></tr><tr><td>SUB-SAT</td><td class="n">499 USD</td></tr><tr><td>PA-2</td><td class="n">23 USD</td></tr><tr><td>KONZERT XBASS 4B &amp; W</td><td class="n">155 USD</td></tr><tr><td>KONZERT XBASS 6B &amp; W</td><td class="n">265 USD</td></tr><tr><td>KONZERT XBASS 8B &amp; W</td><td class="n">350 USD</td></tr><tr><td>KONZERT SIGMA 6W</td><td class="n">335 USD</td></tr><tr><td>OUT 6T</td><td class="n">250 USD</td></tr><tr><td>EM 120</td><td class="n">36 USD</td></tr><tr><td>GM-20P</td><td class="n">160 USD</td></tr><tr><td>FXDX-7</td><td class="n">345 USD</td></tr><tr><td>BEM 10R</td><td class="n">1,590 USD</td></tr><tr><td>PAR 180E</td><td class="n">186 USD</td></tr><tr><td>RTB 120</td><td class="n">718 USD</td></tr><tr><td>RT 60</td><td class="n">239 USD</td></tr><tr><td>RT 750R</td><td class="n">625 USD</td></tr><tr><td>RT 640R</td><td class="n">1,390 USD</td></tr><tr><td>FOG JUICE 1</td><td class="n">23 EURO</td></tr><tr><td>FOG JUICE 2</td><td class="n">27 EURO</td></tr><tr><td>FOG JUICE 3</td><td class="n">31 EURO</td></tr><tr><td>BUBBLE JUICE</td><td class="n">27 EURO</td></tr><tr><td>ACRO E1</td><td class="n">28 USD</td></tr><tr><td>SPF UH1</td><td class="n">48 USD</td></tr></tbody></table></details></div></details>
     <div class="hero-dl" data-dlbox>
       <p class="dl-msg" hidden></p>
@@ -736,25 +811,6 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
   <div class="foot"><span class="meta">18 ürün</span><span class="go"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></div>
 </a></div>
   </section>
-<style>
-.brands{margin:14px 0 0;display:flex;align-items:stretch;height:64px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.brands-lead{flex:none;display:flex;align-items:center;padding:0 26px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-right:1px solid var(--line)}
-.brands-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.brands-track{display:flex;width:max-content;height:100%;align-items:center;animation:brandsMove 45s linear infinite}
-.brands-view:hover .brands-track{animation-play-state:paused}
-.brands-set{display:flex;align-items:center;flex:none}
-.bi{display:inline-flex;align-items:baseline;gap:8px;padding:0 18px;font-weight:700;font-size:16px;letter-spacing:.01em;color:#7d8aa0;white-space:nowrap;text-transform:uppercase}
-.bi i{font-style:normal;font-weight:500;font-size:13px;color:#a7b1c2}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);opacity:.7;flex:none}
-@keyframes brandsMove{to{transform:translateX(-50%)}}
-@media (max-width:699px){.brands{height:56px}.brands-lead{padding:0 14px;font-size:11px}.bi{font-size:14px;padding:0 14px}.bi i{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-view{overflow-x:auto}}
-.brands + .contact{margin-top:14px}
-.contact .grid>div:first-child{width:fit-content}
-.contact .grid>div:first-child .ltd,.contact .grid>div:first-child>p{display:block;width:0;min-width:100%;white-space:nowrap}
-.contact .grid>div:first-child>p{margin:0;text-transform:uppercase;font-weight:600;letter-spacing:.04em}
-
-</style>
 <section class="brands" aria-label="Markalar">
   <div class="brands-lead">Markalar</div>
   <div class="brands-view">
@@ -767,8 +823,8 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
   <section id="iletisim" class="contact">
     <div class="grid">
       <div><div class="lbl">Mikafon / Kurumsal</div><h3>Mikafon Elektronik <span class="ltd">İnş. San. ve Tic. Ltd. Şti.</span></h3><p>Profesyonel ses, ışık ve anons sistemleri.</p></div>
-      <div><div class="lbl">Fabrika</div><ul class="cl"><li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg><span>Cumhuriyet Mah.<br><span class="nw">Keten Sok. No.11</span><br>Çayırova / Kocaeli</span></li></ul><a class="maps-link" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins',sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14cad929d8844d29:0x73f8fdc5828b9996?source=g.page.share" target="_blank" rel="noopener"><svg width="14" height="14" style="width:14px;height:14px;flex:none;margin:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg>Yol tarifi al</a></div>
-      <div><div class="lbl">Showroom</div><ul class="cl"><li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg><span>Bereketzade Mah.<br><span class="nw">Şair Ziya Paşa Cad. No.8</span><br>Beyoğlu / İstanbul</span></li></ul><a class="maps-link" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins',sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box" href="https://www.google.com.tr/maps/place/M%C4%B0KAFON+ELEKTRON%C4%B0K+%C4%B0N%C5%9E.+SAN.+LTD.+%C5%9ET%C4%B0./@41.0260941,28.9725892,21z/data=!4m5!3m4!1s0x14cab9e657c9711f:0x7d1d97148b60ca01!8m2!3d41.0260832!4d28.9727095?shorturl=1" target="_blank" rel="noopener"><svg width="14" height="14" style="width:14px;height:14px;flex:none;margin:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg>Yol tarifi al</a></div>
+      <div><div class="lbl">Fabrika</div><ul class="cl"><li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg><span>Cumhuriyet Mah.<br><span class="nw">Keten Sok. No.11</span><br>Çayırova / Kocaeli</span></li></ul><a class="maps-link" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14cad929d8844d29:0x73f8fdc5828b9996?source=g.page.share" target="_blank" rel="noopener"><svg width="14" height="14" style="width:14px;height:14px;flex:none;margin:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg>Yol tarifi al</a></div>
+      <div><div class="lbl">Showroom</div><ul class="cl"><li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg><span>Bereketzade Mah.<br><span class="nw">Şair Ziya Paşa Cad. No.8</span><br>Beyoğlu / İstanbul</span></li></ul><a class="maps-link" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(159,227,247,.45);color:#9fe3f7;font:600 12px/1 'Poppins','Poppins Yedek','Poppins Yedek R',sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box" href="https://www.google.com.tr/maps/place/M%C4%B0KAFON+ELEKTRON%C4%B0K+%C4%B0N%C5%9E.+SAN.+LTD.+%C5%9ET%C4%B0./@41.0260941,28.9725892,21z/data=!4m5!3m4!1s0x14cab9e657c9711f:0x7d1d97148b60ca01!8m2!3d41.0260832!4d28.9727095?shorturl=1" target="_blank" rel="noopener"><svg width="14" height="14" style="width:14px;height:14px;flex:none;margin:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg>Yol tarifi al</a></div>
       <div><div class="lbl">İletişim</div><ul class="cl">
         <li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.28-.28.67-.36 1.02-.25 1.12.37 2.32.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></svg><span><a href="tel:+908504501863">+90 850 450 18 63</a></span></li>
         <li><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 3H6v4h12m1 5a1 1 0 0 1-1-1 1 1 0 0 1 1-1 1 1 0 0 1 1 1 1 1 0 0 1-1 1m-3 7H8v-5h8m3-6H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3"/></svg><span>Faks <a href="tel:+902122445175">+90 212 244 51 75</a></span></li>
@@ -1741,71 +1797,15 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
     closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
   });
 })();</script>
-<script>if(matchMedia("(max-width:699px)").matches){var _d=document.querySelector(".hints-d");if(_d)_d.removeAttribute("open");}</script>
-<style>@media (max-width:699px){.upd-h{max-width:none}.upd-h summary{display:flex;width:100%;box-sizing:border-box}}.upd-h summary{justify-content:space-between}.hints-s span{font-size:11px;color:#9fe3f7;transition:transform .2s}.hints-s{color:#fff;font-weight:600;border-color:rgba(159,227,247,.7);background:rgba(159,227,247,.12)}.hints-s span{color:#9fe3f7}@media (max-width:959px) and (orientation:landscape){.hints-s{display:flex;width:358px;max-width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;gap:8px;list-style:none;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid rgba(159,227,247,.7);background:rgba(159,227,247,.12);border-radius:999px;margin-top:12px}.upd-h summary{width:358px;max-width:100%;box-sizing:border-box}.hints-d .hints{display:flex;flex-wrap:wrap;gap:8px}.hints-d .hints button{width:auto;min-height:0;padding:5px 12px;font-size:13px}}</style>
-<style>@media (max-width:699px){.hints-d .hints #brandsBtn{grid-column:1/-1}}</style>
-<style>@media (max-width:699px){.hero .wrap{padding-top:22px;padding-bottom:22px}.hero h1{margin:8px 0 8px}.hero .lead{margin:0 0 14px}.hints-s{margin-top:8px}.upd-h{margin-top:8px}.stats{margin-top:16px}.stat{padding-top:10px}}</style>
-<style>@media (min-width:700px){.hints{justify-content:flex-start}.hints button{flex:1 1 auto;text-align:center}}@media (min-width:700px){.hints button{min-height:40px;padding:8px 18px;font-size:14px}.hints{gap:10px}}</style>
-<style>@media (min-width:700px) and (max-width:899px){#home-search::placeholder{font-size:13px}}</style><script>(function(){var i=document.getElementById("home-search");if(!i)return;var m=window.matchMedia("(max-width:699px)");var PH="Marka, model veya özellik ara",FULL="Marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?PH:FULL}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
-<style>.search{margin-top:22px}</style>
+
+<script>(function(){var i=document.getElementById("home-search");if(!i)return;var m=window.matchMedia("(max-width:699px)");var PH="Marka, model veya özellik ara",FULL="Marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?PH:FULL}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
 <script>(function(){var col=document.querySelector('.contact .grid>div:first-child');if(!col)return;var h=col.querySelector('h3');var lines=[col.querySelector('.ltd'),col.querySelector(':scope>p')];
 function fit(){var hr=document.createRange();hr.selectNodeContents(h.firstChild);var W=hr.getBoundingClientRect().width;
 lines.forEach(function(el){if(!el)return;var base=parseFloat(getComputedStyle(el).fontSize);var lr=document.createRange();lr.selectNodeContents(el);var w=lr.getBoundingClientRect().width;if(w>0&&W>0)el.style.fontSize=(base*W/w).toFixed(2)+'px';});}
 fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(function(e){if(e)e.style.fontSize=''});fit();fit();fit();});})();</script>
-<style>
-.upd-h summary{justify-content:flex-start}
-.upd-h summary .upd-car{margin-left:auto}
-.upd-h summary::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:updPulse 1.6s ease-out infinite}
-@keyframes updPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-</style>
-<style>.stat{display:flex;align-items:center;gap:12px}.stat b{line-height:1.05}.stat span{display:block;font-size:12px;line-height:1.3;margin-top:1px}.stat .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(159,227,247,.12);border:1px solid rgba(159,227,247,.3);display:grid;place-items:center;color:#9fe3f7;}.stat .ic svg{width:22px;height:22px}@keyframes icRing{0%{box-shadow:0 0 0 0 rgba(159,227,247,.55)}70%,100%{box-shadow:0 0 0 12px rgba(159,227,247,0)}}@media (max-width:699px){.stat .ic{width:36px;height:36px}.stat .ic svg{width:18px;height:18px}.stat span{font-size:11px}}@media (prefers-reduced-motion:reduce){.stat .ic{animation:none}}</style>
-<style>
-@property --r{syntax:'<length>';inherits:false;initial-value:0px}
-.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.hero .wrap{position:relative;z-index:2}
-.hero-fx .au{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
-.hero-fx .a1{width:520px;height:340px;right:-80px;top:-120px;background:rgba(25,180,230,.45);animation:au1 18s ease-in-out infinite alternate}
-.hero-fx .a2{width:420px;height:300px;right:22%;top:30%;background:rgba(29,95,174,.55);animation:au2 22s ease-in-out infinite alternate}
-.hero-fx .a3{width:360px;height:260px;right:4%;bottom:-140px;background:rgba(120,220,245,.25);animation:au3 26s ease-in-out infinite alternate}
-@keyframes au1{to{transform:translate(-160px,90px) scale(1.15)}}
-@keyframes au2{to{transform:translate(140px,-60px) scale(.85)}}
-@keyframes au3{to{transform:translate(-120px,-70px) scale(1.2)}}
-.hero-fx .dots{position:absolute;right:0;top:0;bottom:0;width:52%;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);background-size:18px 18px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
-.hero-fx .dots.lit{background-image:radial-gradient(circle,rgba(191,238,252,.95) 1.4px,transparent 1.9px);-webkit-mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));mask:radial-gradient(circle at 78% 45%,transparent calc(var(--r) - 40px),#000 var(--r),transparent calc(var(--r) + 40px));animation:ripple 5s cubic-bezier(.3,.5,.4,1) infinite}
-@keyframes ripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:620px;opacity:0}}
-@media (max-width:699px){.hero-fx .dots{width:100%;opacity:.6}.hero-fx .a2{display:none}}
-@media (prefers-reduced-motion:reduce){.hero-fx .au{animation:none}.hero-fx .dots.lit{display:none}}
-</style>
-<style>@media (max-width:699px){.hero-fx{display:none}}</style>
-<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* Ürün grupları: 1+2 birleşik */
-@property --r{syntax:"<length>";inherits:false;initial-value:0px}
-@keyframes gripple{0%{--r:0px;opacity:1}80%{opacity:.6}100%{--r:360px;opacity:0}}
-.gcard{isolation:isolate;background:radial-gradient(120% 90% at 100% 100%,#d9f3fc 0,rgba(217,243,252,.35) 40%,#fff 70%);min-height:220px;transition:background .3s,color .3s,transform .22s,box-shadow .22s}
-.gcard::after{display:none}
-.gcard .top{position:static}
-.gcard .gi{position:relative;z-index:1;width:76px;height:76px;border-radius:22px;background:var(--cyan-soft);color:var(--blue);transition:background .3s,color .3s}
-.gcard .gi svg{width:44px;height:44px}
-.gcard .num{position:relative;z-index:1;font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--navy);border-radius:10px;padding:6px 10px;line-height:1.2;transition:background .3s,color .3s}
-.gcard .dt,.gcard .dl{position:absolute;inset:0;z-index:-1;background-size:18px 18px;pointer-events:none}
-.gcard .dt{opacity:0;transition:opacity .3s;background-image:radial-gradient(circle,rgba(159,227,247,.22) 1.2px,transparent 1.6px);-webkit-mask:radial-gradient(circle at 85% 85%,#000,transparent 70%);mask:radial-gradient(circle at 85% 85%,#000,transparent 70%)}
-.gcard .dl{opacity:0;background-image:radial-gradient(circle,rgba(225,248,255,1) 2.2px,transparent 2.8px);-webkit-mask:radial-gradient(circle at 85% 85%,transparent calc(var(--r) - 18px),#000 var(--r),transparent calc(var(--r) + 18px));mask:radial-gradient(circle at 85% 85%,transparent calc(var(--r) - 18px),#000 var(--r),transparent calc(var(--r) + 18px))}
-.gcard:hover{background:var(--navy);color:#fff}
-.gcard:hover .dt{opacity:1}
-.gcard:hover .dl{animation:gripple 2.6s cubic-bezier(.3,.5,.4,1) infinite}
-.gcard:hover .gi{background:rgba(25,180,230,.18);color:var(--cyan)}
-.gcard:hover .num{background:var(--cyan);color:var(--ink)}
-.gcard:hover .meta{color:#c4d4e8}
-.gcard .foot{justify-content:flex-start;gap:6px}
-.gcard .go{width:18px;height:18px;background:none;color:var(--mute);border-radius:0;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s,color .25s}
-.gcard .go svg{width:18px;height:18px}
-.gcard:hover .go{background:none;color:#c4d4e8;opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.gcard .dl{animation:none!important}}
-</style>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 <script src="advisor-engine.js?v=20261222"></script>
 <script src="advisor-ui.js?v=20261222g"></script>
-<style id="gun-esit">@media (min-width:960px),(min-width:700px) and (orientation:portrait){.upd-h>summary{box-sizing:border-box;width:var(--gun-en,363px);min-width:max-content;min-height:40px;padding:8px 14px;border-radius:12px;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.08)}.upd-h .upd-p{box-sizing:border-box;width:var(--gun-en,363px);min-width:0;max-width:none;border-radius:12px;border-color:rgba(255,255,255,.14)}.upd-h .upd-gbtn{box-sizing:border-box;display:flex;width:100%;border-radius:12px}.upd-h .upd-gbtn::after{margin-left:auto}}</style>
 <script id="gun-esit-js">(function(){
   /* Fiyat listesi son güncelleme kutusu, üstündeki "Sütun hoparlör" düğmesinin bittiği yerde bitsin */
   var k=document.querySelector('.hints'),d=k&&k.querySelector('[data-q-chip="sütun hoparlör"]'),u=document.querySelector('.upd-h');if(!d||!u)return;
