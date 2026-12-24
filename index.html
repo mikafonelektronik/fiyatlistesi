@@ -736,16 +736,13 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 .gridx .gcard.bas .iz g{animation:okt .8s cubic-bezier(.4,0,.2,1)}
 .gridx .gcard.bas .iz .z2{animation:okt2 .8s cubic-bezier(.4,0,.2,1) .07s}
 .gridx .gcard.bas .iz .z3{animation:okt3 .8s cubic-bezier(.4,0,.2,1) .14s}
-.gridx .gcard.g0{opacity:0;transform:translateY(22px)}
-.gridx .gcard.g1{animation:gelis .5s cubic-bezier(.2,.8,.3,1) both}
 }
 @media (max-width:379px){.gridx .gcard{grid-template-columns:54px minmax(0,1fr) 34px;column-gap:12px;padding-left:12px}.gridx .gcard .gi{width:54px;height:54px}.gridx .gcard h3{font-size:15px}.gridx .gcard .go{justify-self:end}}
 @media (max-width:640px) and (hover:hover){.gridx .gcard:hover{transform:none}.gridx .gcard:hover .iz g{animation:okt .8s cubic-bezier(.4,0,.2,1)}.gridx .gcard:hover .iz .z2{animation-name:okt2;animation-delay:.07s}.gridx .gcard:hover .iz .z3{animation-name:okt3;animation-delay:.14s}}
 @keyframes okt{0%,75%,100%{transform:translateX(18px)}28%{transform:none}}
 @keyframes okt2{0%,100%{opacity:0}30%,70%{opacity:.4}0%,78%,100%{transform:translateX(18px)}28%{transform:none}}
 @keyframes okt3{0%,100%{opacity:0}30%,70%{opacity:.18}0%,80%,100%{transform:translateX(18px)}28%{transform:none}}
-@keyframes gelis{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.gridx .gcard .iz g,.gridx .gcard.g1{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.gridx .gcard .iz g{animation:none!important}}
 
 /* Telefon: Listem ve Çözüm Merkezi alt menüde, sayfanın üstünde yüzen düğme yok */
 @media (max-width:760px){
@@ -1885,14 +1882,6 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
     g.addEventListener('touchend',function(){clearTimeout(z);z=setTimeout(sil,1400)},{passive:true});
   }
   addEventListener('pageshow',function(e){if(e.persisted&&son){yak(son);z=setTimeout(sil,1200)}else sil()}); /* geri dönünce son girilen satır bir kez oynar */
-  if(!window.IntersectionObserver||!window.matchMedia||!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var k=[].slice.call(document.querySelectorAll('.gridx .gcard'));
-  var io=new IntersectionObserver(function(l){var n=0;l.forEach(function(e){
-    if(!e.isIntersecting)return;
-    io.unobserve(e.target);
-    setTimeout(function(){e.target.classList.remove('g0');e.target.classList.add('g1');e.target.addEventListener('animationend',function(v){if(v.animationName==='gelis')e.target.classList.remove('g1')})},n++*60);
-  })},{rootMargin:'20000px 0px 60px 0px'});
-  k.forEach(function(e){e.classList.add('g0');io.observe(e)});
 })();
 </script>
 </body></html>
