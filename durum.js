@@ -204,7 +204,7 @@
     dlg = document.createElement('dialog'); dlg.className = 'wd'; dlg.setAttribute('aria-label', 'Sosyal medyada paylaş'); dlg.tabIndex = -1;
     dlg.innerHTML = '<div class="wd-h"><div class="wd-t"><b>Sosyal medyada paylaş</b><small>Durum, hikâye veya mesaj olarak</small></div><button type="button" data-k="x" aria-label="Kapat">' + IK.x + '</button></div><div class="wd-b"><div class="wd-o"><span>Hazırlanıyor…</span></div>'
       + '<div class="wd-r wd-f"><button type="button" class="wb" data-k="f1">Fiyatlı</button><button type="button" class="wb" data-k="f0">Fiyatsız</button><button type="button" class="wb ind" data-k="i" aria-label="Görseli indir">' + IK.i + 'İndir</button></div>'
-      + '<div class="wd-r wd-a"><button type="button" class="wb ana" data-k="p">' + IK.d + 'WhatsApp</button><button type="button" class="wb ana" data-k="m">' + IK.d + 'WhatsApp’ta gönder</button><button type="button" class="wb dig" data-k="s">' + IK.s + 'Diğer</button></div></div>';
+      + '<div class="wd-r wd-a"><button type="button" class="wb ana" data-k="p">' + IK.d + 'WhatsApp</button><button type="button" class="wb ana" data-k="m">' + IK.d + 'WhatsApp’ta bağlantı gönder</button><button type="button" class="wb dig" data-k="s">' + IK.s + 'Diğer</button></div></div>';
     document.body.appendChild(dlg);
     dlg.addEventListener('click', function(e){
       if (e.target === dlg) return dlg.close();
