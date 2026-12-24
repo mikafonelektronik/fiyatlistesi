@@ -235,8 +235,11 @@
       q('[data-k=p]').hidden = !(navigator.share && navigator.canShare && navigator.canShare({files: [dosya]}) && matchMedia('(pointer:coarse)').matches);
     }).catch(function(){ if (no === sira) q('.wd-o span').textContent = 'Görsel hazırlanamadı. Bağlantınızı kontrol edip yeniden deneyin.'; });
   }
-  function indir(){ if (!dosya) return; var a = document.createElement('a'), u = URL.createObjectURL(dosya); a.href = u; a.download = dosya.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
-  function paylas(){ if (!dosya) return; navigator.share({files: [dosya]}).catch(function(e){ if (!e || e.name !== 'AbortError') indir(); }); }
+  /* iPhone ve iPad'de indirme bağlantısı boş bir dosya sayfası açar; orada paylaşım ekranı açılır, "Görüntüyü Kaydet" ile Fotoğraflar'a iner */
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function baglanti(){ if (!dosya) return; var a = document.createElement('a'), u = URL.createObjectURL(dosya); a.href = u; a.download = dosya.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+  function paylas(){ if (!dosya) return; navigator.share({files: [dosya]}).catch(function(e){ if (!e || (e.name !== 'AbortError' && e.name !== 'InvalidStateError')) baglanti(); }); }
+  function indir(){ if (IOS && dosya && navigator.share && navigator.canShare && navigator.canShare({files: [dosya]})) paylas(); else baglanti(); }
 
   window.MikafonDurum = {
     hazirla: hazirla,
