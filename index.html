@@ -755,7 +755,23 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 .bnav .bn-cz svg{width:33px;height:33px}
 .bn-list .bh{height:27px}.bn-list b{left:17px}
 }
-@media (max-width:360px){.bnav{padding-left:12px;padding-right:12px}}
+/* Telefon: alt menü yüzen lacivert cam; sağı ve solu kartlarla aynı hizada, seçili ikonun arkasında kayan baloncuk */
+@media (max-width:760px){
+.bnav{--bas:1;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px)*.6);height:64px;box-sizing:border-box;padding:5px;border-radius:32px;justify-content:flex-start;touch-action:none;-webkit-user-select:none;user-select:none;background:rgba(15,42,74,.87);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:0 10px 28px rgba(10,26,47,.28),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
+.bnav .yb{position:absolute;left:5px;top:5px;width:calc((100% - 10px)/5);height:54px;border-radius:27px;pointer-events:none;background:rgba(4,16,32,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:background .25s,box-shadow .25s}
+.bnav.kay .yb{will-change:transform;background:rgba(120,205,240,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 2px 6px rgba(255,255,255,.25),0 4px 14px rgba(4,16,32,.3)}
+.bnav a,.bnav button{height:54px;color:#dcebf8;touch-action:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.bnav svg{transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
+.bnav .s{color:#3cc8f5}.bnav .s svg{scale:1.1}
+.bnav>:not(.bn-cz) svg :is(path,circle){fill:currentColor;fill-opacity:0;transition:fill-opacity .2s}
+.bnav>.s:not(.bn-cz) svg :is(path,circle){fill-opacity:.32}
+.bnav :is(a,button):focus-visible{outline:3px solid #19b4e6;outline-offset:-3px;border-radius:27px}
+.cmpbar{bottom:calc(88px + env(safe-area-inset-bottom,0px)*.6)}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px)*.6)}
+.totop{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px)*.6)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.bnav svg{transition:none}}
 </style>
 <script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
 </head><body>
@@ -1882,6 +1898,32 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
     g.addEventListener('touchend',function(){clearTimeout(z);z=setTimeout(sil,1400)},{passive:true});
   }
   addEventListener('pageshow',function(e){if(e.persisted&&son){yak(son);z=setTimeout(sil,1200)}else sil()}); /* geri dönünce son girilen satır bir kez oynar */
+})();
+</script>
+<script id="alt-menu">/* Alt menü: baloncuk dokunulan ikona kayar, parmakla da sürüklenir; pencere kapanınca eve döner */
+(function(){
+  var N=document.querySelector('.bnav');if(!N||!window.requestAnimationFrame)return;
+  var I=[].slice.call(N.querySelectorAll('a,button')),n=I.length,b=document.createElement('i');b.className='yb';b.setAttribute('aria-hidden','true');N.insertBefore(b,N.firstChild);
+  var az=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,W=0,sec=0,x=0,h=0,v=0,r=0,son=0,tut=false,sur=false,yut=0,bx=0,bek=0;
+  function ciz(){var q=Math.min(Math.abs(v)/1500,1),u=tut?.08:0;b.style.transform='translateX('+x.toFixed(2)+'px) scale('+(1+q*.34+u).toFixed(3)+','+(1+u-q*.07).toFixed(3)+')'}
+  function isik(){var k=W?Math.max(0,Math.min(n-1,Math.round(x/W))):sec;I.forEach(function(e,i){e.classList.toggle('s',i===k)})}
+  function olc(){W=(N.clientWidth-10)/n;if(W<0)W=0;h=x=sec*W;v=0;isik();ciz()}
+  function kare(t){var d=Math.min(Math.max(t-son,0)/1000,.032),i;son=t;for(i=0;i<4;i++){v+=((h-x)*420-v*30)*d/4;x+=v*d/4}isik();
+    if(!tut&&Math.abs(h-x)<.3&&Math.abs(v)<4){x=h;v=0;r=0;N.classList.remove('kay');isik();ciz();return}
+    ciz();r=requestAnimationFrame(kare)}
+  function git(){if(az){x=h;v=0;isik();ciz();return}N.classList.add('kay');if(!r){son=performance.now();r=requestAnimationFrame(kare)}}
+  function sece(i){sec=i;h=i*W;git()}
+  function yer(e){return Math.max(0,Math.min((n-1)*W,e.clientX-N.getBoundingClientRect().left-5-W/2))}
+  function acik(){var a=document.activeElement;return !!document.querySelector('dialog[open],.cz-ov.open')||(sec===1&&a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))}
+  function donus(){clearInterval(bek);var t=Date.now();bek=setInterval(function(){if(tut||Date.now()-t<1100||acik())return;clearInterval(bek);sece(0)},200)}
+  N.addEventListener('pointerdown',function(e){if(e.button||!W)return;tut=true;sur=false;bx=e.clientX;clearInterval(bek);h=Math.round(yer(e)/W)*W;git()});
+  addEventListener('pointermove',function(e){if(!tut)return;if(!sur&&Math.abs(e.clientX-bx)>10){sur=true;try{N.setPointerCapture(e.pointerId)}catch(_){}}if(sur){h=yer(e);git()}});
+  addEventListener('pointerup',function(){if(!tut)return;tut=false;sece(Math.round(h/W));donus();if(sur){yut=Date.now();var k=I[sec];k.click()}});
+  addEventListener('pointercancel',function(){if(!tut)return;tut=false;sece(0)});
+  N.addEventListener('click',function(e){if(e.isTrusted&&sur&&Date.now()-yut<600){e.preventDefault();e.stopPropagation();return}
+    var k=I.indexOf(e.target.closest('a,button'));if(k>=0){if(sec!==k||h!==k*W)sece(k);donus()}},true);
+  N.addEventListener('dragstart',function(e){e.preventDefault()});N.addEventListener('contextmenu',function(e){e.preventDefault()});
+  addEventListener('resize',olc);addEventListener('pageshow',function(e){if(e.persisted){clearInterval(bek);tut=false;sec=0;olc()}});olc();
 })();
 </script>
 </body></html>
