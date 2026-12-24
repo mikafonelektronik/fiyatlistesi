@@ -715,7 +715,35 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 :is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.kp,.maps-link,.cmpbar button,.top):active{scale:var(--bas,.95)}
 :is(.pager a,.upd-h summary,.hints-s,.gcard):active{scale:var(--basb,.985)}
 @media (pointer:coarse){:root{--bas:.9;--basb:.97}}/* telefon ve tablette daha belirgin */
-@media (prefers-reduced-motion:reduce){:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top):active{scale:none}}</style>
+@media (prefers-reduced-motion:reduce){:is(.acts>*,.stock,.chips button,.btn-home,.hints button,.favopen,.cz-launch,.wd .wb,.wd button,.pd .x,.bnav a,.bnav button,.pager a,.upd-h summary,.hints-s,.kp,.maps-link,.cmpbar button,.gcard,.top):active{scale:none}}
+/* Telefon: ürün grupları satır düzeni, renkler kartla aynı */
+@media (max-width:640px){
+.gridx{gap:10px;grid-auto-rows:1fr}
+.gridx .gcard{display:grid;grid-template-columns:58px minmax(0,1fr) 46px;grid-template-areas:"i h g" "i m g";column-gap:14px;row-gap:2px;align-items:center;min-height:91px;padding:13px 6px 13px 14px;border-radius:18px}
+.gridx .gcard .top,.gridx .gcard .foot{display:contents}
+.gridx .gcard .num{display:none}
+.gridx .gcard .gi{grid-area:i;width:58px;height:58px;border-radius:17px}
+.gridx .gcard .gi svg{width:34px;height:34px}
+.gridx .gcard h3{grid-area:h;align-self:end;font-size:16px;line-height:1.25}
+.gridx .gcard .meta{grid-area:m;align-self:start;position:relative;z-index:1;font-size:13px}
+.gridx .gcard .go{grid-area:g;opacity:1;transform:none;margin:0;position:relative;z-index:1}
+.gridx .iz g{transform:translateX(18px)}.gridx .iz .z2,.gridx .iz .z3{opacity:0}
+.gridx .gcard:is(:hover,:active){background:var(--navy);color:#fff;transform:none}
+.gridx .gcard:is(:hover,:active) .gi{background:rgba(25,180,230,.18);color:var(--cyan)}
+.gridx .gcard:is(:hover,:active) :is(.meta,.go){color:#c4d4e8}
+.gridx .gcard:is(:hover,:active) .iz g{animation:okt .8s cubic-bezier(.4,0,.2,1)}
+.gridx .gcard:is(:hover,:active) .iz .z2{animation:okt2 .8s cubic-bezier(.4,0,.2,1) .07s}
+.gridx .gcard:is(:hover,:active) .iz .z3{animation:okt3 .8s cubic-bezier(.4,0,.2,1) .14s}
+.gridx .gcard.g0{opacity:0;transform:translateY(22px)}
+.gridx .gcard.g1{animation:gelis .5s cubic-bezier(.2,.8,.3,1) both}
+}
+@media (max-width:379px){.gridx .gcard{grid-template-columns:54px minmax(0,1fr) 34px;column-gap:12px;padding-left:12px}.gridx .gcard .gi{width:54px;height:54px}.gridx .gcard h3{font-size:15px}.gridx .gcard .go{justify-self:end}}
+@keyframes okt{0%,75%,100%{transform:translateX(18px)}28%{transform:none}}
+@keyframes okt2{0%,100%{opacity:0}30%,70%{opacity:.4}0%,78%,100%{transform:translateX(18px)}28%{transform:none}}
+@keyframes okt3{0%,100%{opacity:0}30%,70%{opacity:.18}0%,80%,100%{transform:translateX(18px)}28%{transform:none}}
+@keyframes gelis{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gridx .gcard .iz g,.gridx .gcard.g1{animation:none!important}}
+</style>
 <script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
 </head><body>
 
@@ -1826,4 +1854,18 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(esitle);
 })();</script>
 <script src="guncel.js?v=20261223a" defer></script>
+<script>
+/* Telefon: grup satırları ekrana girerken belirir */
+(function(){
+  var g=document.querySelector('.gridx');if(g)g.addEventListener('touchstart',function(){},{passive:true}); /* iPhone'da dokunma rengi */
+  if(!window.IntersectionObserver||!window.matchMedia||!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var k=[].slice.call(document.querySelectorAll('.gridx .gcard'));
+  var io=new IntersectionObserver(function(l){var n=0;l.forEach(function(e){
+    if(!e.isIntersecting)return;
+    io.unobserve(e.target);
+    setTimeout(function(){e.target.classList.remove('g0');e.target.classList.add('g1');e.target.addEventListener('animationend',function(v){if(v.animationName==='gelis')e.target.classList.remove('g1')})},n++*60);
+  })},{rootMargin:'20000px 0px 60px 0px'});
+  k.forEach(function(e){e.classList.add('g0');io.observe(e)});
+})();
+</script>
 </body></html>
