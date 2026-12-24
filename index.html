@@ -1873,10 +1873,18 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
 <script>
 /* Telefon: grup satırları ekrana girerken belirir */
 (function(){
-  /* dokunulan satır kısa süre renklenir, parmak çekilince ya da geri dönünce seçili kalmaz */
-  var g=document.querySelector('.gridx'),z;function sil(){clearTimeout(z);[].forEach.call(document.querySelectorAll('.gcard.bas'),function(e){e.classList.remove('bas')})}
-  if(g)g.addEventListener('click',function(e){var c=e.target.closest('.gcard');if(!c||!window.matchMedia||!matchMedia('(max-width:640px)').matches)return;sil();c.classList.add('bas');z=setTimeout(sil,1200)});
-  addEventListener('pageshow',sil);
+  /* parmak değince satır renklenir ve hareket başlar; kaydırınca hemen, bırakınca kısa süre sonra söner */
+  var g=document.querySelector('.gridx'),z,w,x0,y0,son;
+  function sil(){clearTimeout(z);clearTimeout(w);[].forEach.call(document.querySelectorAll('.gcard.bas'),function(e){e.classList.remove('bas')})}
+  function yak(c){sil();if(c){son=c;void c.offsetWidth;c.classList.add('bas')}}
+  if(g&&window.matchMedia&&matchMedia('(max-width:640px)').matches){
+    g.addEventListener('touchstart',function(e){var c=e.target.closest('.gcard'),d=e.touches[0];x0=d.clientX;y0=d.clientY;sil();if(c&&e.touches.length===1)w=setTimeout(function(){yak(c)},50)},{passive:true});
+    g.addEventListener('touchmove',function(e){var d=e.touches[0];if(Math.abs(d.clientX-x0)+Math.abs(d.clientY-y0)>9)sil()},{passive:true});
+    g.addEventListener('touchcancel',sil,{passive:true});
+    g.addEventListener('click',function(e){var c=e.target.closest('.gcard');if(!c)return;if(!c.classList.contains('bas'))yak(c);clearTimeout(w);z=setTimeout(sil,1400)});
+    g.addEventListener('touchend',function(){clearTimeout(z);z=setTimeout(sil,1400)},{passive:true});
+  }
+  addEventListener('pageshow',function(e){if(e.persisted&&son){yak(son);z=setTimeout(sil,1200)}else sil()}); /* geri dönünce son girilen satır bir kez oynar */
   if(!window.IntersectionObserver||!window.matchMedia||!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var k=[].slice.call(document.querySelectorAll('.gridx .gcard'));
   var io=new IntersectionObserver(function(l){var n=0;l.forEach(function(e){
