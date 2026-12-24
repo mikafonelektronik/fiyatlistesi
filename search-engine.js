@@ -158,6 +158,7 @@
     if (d.modelC===c && (c.length>=3 && !SYNMAP[t] || c.length>=2 && /\d/.test(c) && /[a-z]/.test(c))) return {score:160, where:'model='};
     test(d.modelTok, 100, 'model');
     if (c.length>=3 && !best && d.modelC.indexOf(c)===0){ best=80; where='model~'; }
+    if (o.kisa && best<80 && d.modelC.indexOf(c)===0){ best=80; where='model~'; }
     if (!best && o.sifir && c.length>=3 && /[a-z]/.test(c) && d.modelZ===sifirsiz(c)){ best=90; where='model0'; }
     test(d.brandTok, 60, 'marka');
     test(d.typeTok, 50, 'tip');
@@ -214,13 +215,16 @@
     ham.forEach(function(t){ var y = yorumla(voc, t); qt = qt.concat(y.t); });
     if (!qt.length && maxPrice===null) return {results:[], mode:'bos'};
     /* ayrı yazılmış model ya da marka: "md 022", "studio master" */
+    /* tek başına iki harf ("kp"): bu harflerle başlayan modeller; hiç sonuç yoksa bu harflerle başlayan kelimeler */
+    var kisa = ham.length===1 && qt.length===1 && compact(qt[0]).length===2 ? {t:qt, bas:false, yakin:false, kisa:true} : null;
     var bt = birlestir(voc, ham), ilk = [];
     if (bt) { ilk = tara(docs, bt).filter(function(r){return r.ok;}).sort(sirala); }
     var all = tara(docs, qt);
+    if (kisa && !all.some(function(r){ return r.ok; })) { kisa.bas = true; all = tara(docs, qt); }
     function sirala(a,b){return b.score-a.score || (yer ? yer.indexOf(String(a.d.p.s))-yer.indexOf(String(b.d.p.s)) : 0);}
     /* "mikrofon" ya da "hoparlör" arayana önce kendisi, sonra ayağı ve kablosu */
     function tara(docs, qt){ var ana = qt.some(function(t){ return /^(mikrofon|hoparlor)/.test((SYNMAP[t]||[t]).join(' ').replace(/.*\b(mikrofon|hoparlor)\b.*/,'$1')); }) && !/ayak|ayag|sehpa|stand|kablo\b|kablosu\b|aksesuar|konnektor|konektor|akrobat|kapak|braket|membran|\d/.test(qt.join(' '));
-      var yr = qt.map(function(t){ return yorumla(voc, t); }); return docs.map(function(d){
+      var yr = kisa ? [kisa] : qt.map(function(t){ return yorumla(voc, t); }); return docs.map(function(d){
       var total=0, matched=0, detail=[];
       var ok = true;
       qt.forEach(function(t, i){
