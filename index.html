@@ -755,6 +755,9 @@ mark{background:none;color:inherit;font-weight:800;padding:0}
 .bnav .bn-cz svg{width:33px;height:33px}
 .bn-list .bh{height:27px}.bn-list b{left:17px}
 }
+/* Çok dar telefon: üst çubuk ekrana sığsın */
+@media (max-width:367px){.bar .btn-home[href="#gruplar"]{font-size:13px}.bar .btn-home[href="#gruplar"] svg{display:none}}
+@media (max-width:349px){.bar img.logo{height:22px}.hero .eyebrow .txt{white-space:nowrap;letter-spacing:.06em}.hero .stat{gap:8px}.hero .stat .ic{width:36px;height:36px}.hero .stat b{font-size:20px;white-space:nowrap}}
 /* Telefon: alt menü yüzen lacivert cam; sağı ve solu kartlarla aynı hizada, seçili ikonun arkasında kayan baloncuk */
 @media (max-width:760px){
 .bnav{--bas:1;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px)*.6);height:64px;box-sizing:border-box;padding:5px;border-radius:32px;justify-content:flex-start;touch-action:none;-webkit-user-select:none;user-select:none;background:rgba(15,42,74,.87);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:0 10px 28px rgba(10,26,47,.28),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -1873,7 +1876,7 @@ lines.forEach(function(el){if(!el)return;var base=parseFloat(getComputedStyle(el
 fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(function(e){if(e)e.style.fontSize=''});fit();fit();fit();});})();</script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 <script src="advisor-engine.js?v=20261222"></script>
-<script src="advisor-ui.js?v=20261222g"></script>
+<script src="advisor-ui.js?v=20261224a"></script>
 <script id="gun-esit-js">(function(){
   /* Fiyat listesi son güncelleme kutusu, üstündeki "Sütun hoparlör" düğmesinin bittiği yerde bitsin */
   var k=document.querySelector('.hints'),d=k&&k.querySelector('[data-q-chip="sütun hoparlör"]'),u=document.querySelector('.upd-h');if(!d||!u)return;
@@ -1899,6 +1902,11 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
   }
   addEventListener('pageshow',function(e){if(e.persisted&&son){yak(son);z=setTimeout(sil,1200)}else sil()}); /* geri dönünce son girilen satır bir kez oynar */
 })();
+</script>
+<script id="kisayol">/* Sertifikalar sayfasındaki alt menüden gelince ilgili bölüm açılır */
+(function(){var k=new URLSearchParams(location.search).get('ac'),q={ara:'[data-go="search"]',cozum:'.bn-cz',listem:'.bn-list'}[k];if(!q)return;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  addEventListener('load',function(){setTimeout(function(){var b=document.querySelector('.bnav '+q);if(b)b.click()},120)})})();
 </script>
 <script id="alt-menu">/* Alt menü: baloncuk dokunulan ikona kayar, parmakla da sürüklenir; pencere kapanınca eve döner */
 (function(){
