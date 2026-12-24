@@ -189,23 +189,22 @@
 
   /* ---------- pencere ---------- */
   var IK = {
+    s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6M21.2 12a9.2 9.2 0 0 1-4.6 8M12 21.2a9.2 9.2 0 0 1-8-4.6M2.8 12a9.2 9.2 0 0 1 4.6-8"/></svg>',
+    d: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 1.67c4.54 0 8.23 3.69 8.23 8.24s-3.69 8.23-8.23 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></svg>',
     i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 20h14"/></svg>',
-    m: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4.5 4V16H4z"/></svg>'
   };
   function kur(){
     var st = document.createElement('style');
-    st.textContent = '.wd{border:0;padding:0;margin:auto;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:18px;background:#fff;color:#0a1a2f;overflow:hidden;box-shadow:0 24px 70px rgba(10,26,47,.4);font-family:Poppins,"Segoe UI",Arial,sans-serif}.wd[open]{display:flex;flex-direction:column}.wd::backdrop{background:rgba(10,26,47,.6)}'
+    st.textContent = '.wd{border:0;padding:0;margin:auto;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:18px;background:#fff;color:#0a1a2f;overflow:hidden;box-shadow:0 24px 70px rgba(10,26,47,.4);font-family:Poppins,"Segoe UI",Arial,sans-serif}.wd:focus{outline:none}.wd-t{min-width:0}.wd-h .wd-t b{display:block;font-size:17px;line-height:22px}.wd-t small{display:block;font-size:12.5px;line-height:18px;color:#5a6b85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wd[open]{display:flex;flex-direction:column}.wd::backdrop{background:rgba(10,26,47,.6)}'
     + '.wd-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid #e3dfd5;flex:none}.wd-h b{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wd-h button{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:#faf9f6;color:#0a1a2f;display:grid;place-items:center;cursor:pointer}.wd-h svg{width:20px;height:20px}'
-    + '.wd-b{padding:14px 16px 16px;display:grid;gap:8px;min-height:0;overflow:auto}.wd-o{position:relative;height:min(56dvh,560px,calc(100dvh - 330px));aspect-ratio:9/16;margin:0 auto 6px;border-radius:12px;overflow:hidden;background:#0f2a4a;display:grid;place-items:center;color:#cfe9f7;font-size:13px;text-align:center}.wd-o img{position:absolute;inset:0;width:100%;height:100%;display:block}'
-    + '.wd-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wd-r[hidden]{display:none}.wd .wb{height:46px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;color:#1b2a47;font:700 14px/1 Poppins,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;cursor:pointer;white-space:nowrap}.wd .wb[hidden]{display:none}.wd .wb svg{width:20px;height:20px;flex:none}.wd .wb.on{background:#19b4e6;border-color:#19b4e6;color:#0a1a2f}.wd .wb.ana{background:#25d366;border-color:#25d366;color:#06351a}.wd .wb:disabled{opacity:.55;cursor:default}@media (max-width:379px){.wd .wb{font-size:13px;gap:6px;padding:0 6px}}.wd button:focus-visible{outline:3px solid #19b4e6;outline-offset:2px}';
+    + '.wd-b{padding:14px 16px 16px;display:grid;gap:8px;min-height:0;overflow:auto}.wd-o{position:relative;height:min(56dvh,560px,calc(100dvh - 286px));aspect-ratio:9/16;margin:0 auto 6px;border-radius:12px;overflow:hidden;background:#0f2a4a;display:grid;place-items:center;color:#cfe9f7;font-size:13px;text-align:center}.wd-o img{position:absolute;inset:0;width:100%;height:100%;display:block}'
+    + '.wd-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wd-r[hidden]{display:none}.wd .wb{height:46px;box-sizing:border-box;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;color:#1b2a47;font:700 14px/1 Poppins,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;cursor:pointer;white-space:nowrap}.wd .wb[hidden]{display:none}.wd .wb svg{width:20px;height:20px;flex:none}.wd .wb.on{background:#19b4e6;border-color:#19b4e6;color:#0a1a2f}.wd .wb.ana{background:#25d366;border-color:#25d366;color:#06351a}.wd .wb:disabled{opacity:.55;cursor:default}.wd .wb{height:44px}.wd .wd-f{grid-template-columns:repeat(3,minmax(0,1fr))}.wd .ind,.wd .dig{background:#eaf3fd;border-color:#c9def6;color:#0a4cc6}.wd .wb.ana svg{width:22px;height:22px}.wd .wb.dig{background:#e9edf3;color:#1b2a47}.wd .wd-f .wb{border-color:#b9c6d8}.wd .wd-f .wb.on{border-color:#0f8fba}.wd .wd-f .wb.ind{border-color:#8fb8ea}.wd .wb.ana{border-color:#17a34a}.wd .wb.dig{border-color:#b9c6d8}@media (max-width:379px){.wd-h .wd-t b{font-size:15.5px}.wd-t small{font-size:11.5px}.wd .wb{font-size:13px;gap:6px;padding:0 6px}}.wd button:focus-visible{outline:3px solid #19b4e6;outline-offset:2px}';
     document.head.appendChild(st);
-    dlg = document.createElement('dialog'); dlg.className = 'wd'; dlg.setAttribute('aria-label', 'WhatsApp ile paylaş');
-    dlg.innerHTML = '<div class="wd-h"><b></b><button type="button" data-k="x" aria-label="Kapat">' + IK.x + '</button></div><div class="wd-b"><div class="wd-o"><span>Hazırlanıyor…</span></div>'
-      + '<div class="wd-r wd-f"><button type="button" class="wb" data-k="f1">Fiyatlı</button><button type="button" class="wb" data-k="f0">Fiyatsız</button></div>'
-      + '<button type="button" class="wb ana" data-k="p">' + IK.d + 'WhatsApp’ta paylaş</button>'
-      + '<div class="wd-r"><button type="button" class="wb" data-k="m">' + IK.m + 'Mesaj gönder</button><button type="button" class="wb" data-k="i">' + IK.i + 'Görseli indir</button></div></div>';
+    dlg = document.createElement('dialog'); dlg.className = 'wd'; dlg.setAttribute('aria-label', 'Sosyal medyada paylaş'); dlg.tabIndex = -1;
+    dlg.innerHTML = '<div class="wd-h"><div class="wd-t"><b>Sosyal medyada paylaş</b><small>Durum, hikâye veya mesaj olarak</small></div><button type="button" data-k="x" aria-label="Kapat">' + IK.x + '</button></div><div class="wd-b"><div class="wd-o"><span>Hazırlanıyor…</span></div>'
+      + '<div class="wd-r wd-f"><button type="button" class="wb" data-k="f1">Fiyatlı</button><button type="button" class="wb" data-k="f0">Fiyatsız</button><button type="button" class="wb ind" data-k="i" aria-label="Görseli indir">' + IK.i + 'İndir</button></div>'
+      + '<div class="wd-r wd-a"><button type="button" class="wb ana" data-k="p">' + IK.d + 'WhatsApp</button><button type="button" class="wb ana" data-k="m">' + IK.d + 'WhatsApp’ta gönder</button><button type="button" class="wb dig" data-k="s">' + IK.s + 'Diğer</button></div></div>';
     document.body.appendChild(dlg);
     dlg.addEventListener('click', function(e){
       if (e.target === dlg) return dlg.close();
@@ -214,14 +213,17 @@
       else if (k === 'f1' || k === 'f0') { fiyatli = k === 'f1'; yenile(); }
       else if (k === 'm') { acik.mesaj(fiyatli); }
       else if (k === 'i') indir();
-      else if (k === 'p') paylas();
+      else if (k === 'p' || k === 's') paylas();
     });
     dlg.addEventListener('close', function(){ sira++; dosya = null; });
   }
   function q(s){ return dlg.querySelector(s); }
+  /* telefonda görsel paylaşılır; paylaşım ekranı olmayan bilgisayarda aynı yerde yazılı mesaj düğmesi durur */
+  function dugmeler(v){ q('[data-k=p]').hidden = !v; q('[data-k=m]').hidden = v; var d = q('[data-k=s]'); if (d) d.hidden = !v; q('.wd-a').style.gridTemplateColumns = v ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)'; }
+  function kilit(x){ ['p','s','i'].forEach(function(k){ var b = q('[data-k=' + k + ']'); if (b) b.disabled = x; }); }
   function yenile(){
     var no = ++sira, o = q('.wd-o'), p = acik.p, eski = o.querySelector('img');
-    dosya = null; q('[data-k=p]').disabled = q('[data-k=i]').disabled = true;
+    dosya = null; kilit(true);
     q('[data-k=f1]').classList.toggle('on', fiyatli); q('[data-k=f0]').classList.toggle('on', !fiyatli);
     q('[data-k=f1]').setAttribute('aria-pressed', fiyatli); q('[data-k=f0]').setAttribute('aria-pressed', !fiyatli);
     hazirla(p, acik.src, fiyatli).then(function(cv){
@@ -231,8 +233,8 @@
       dosya = new File([bl], duz(p.m).replace(/[^\w-]+/g, '_') + '_durum.jpg', {type: 'image/jpeg'});
       var im = new Image(), u = URL.createObjectURL(bl); im.alt = duz(p.m) + ' durum görseli';
       im.onload = function(){ URL.revokeObjectURL(u); if (no !== sira) return; if (eski) eski.remove(); o.appendChild(im); }; im.src = u;
-      q('[data-k=p]').disabled = q('[data-k=i]').disabled = false;
-      q('[data-k=p]').hidden = !(navigator.share && navigator.canShare && navigator.canShare({files: [dosya]}) && matchMedia('(pointer:coarse)').matches);
+      kilit(false);
+      dugmeler(!!(navigator.share && navigator.canShare && navigator.canShare({files: [dosya]}) && matchMedia('(pointer:coarse)').matches));
     }).catch(function(){ if (no === sira) q('.wd-o span').textContent = 'Görsel hazırlanamadı. Bağlantınızı kontrol edip yeniden deneyin.'; });
   }
   /* iPhone ve iPad'de indirme bağlantısı boş bir dosya sayfası açar; orada paylaşım ekranı açılır, "Görüntüyü Kaydet" ile Fotoğraflar'a iner */
@@ -250,9 +252,8 @@
       if (!dlg) kur();
       acik = {p: p, src: im.currentSrc || im.src, mesaj: mesaj}; fiyatli = true;
       var e = q('.wd-o img'); if (e) e.remove(); q('.wd-o span').textContent = 'Hazırlanıyor…';
-      q('.wd-h b').textContent = duz(p.m) + ' · WhatsApp ile paylaş';
-      q('[data-k=p]').hidden = !(navigator.share && matchMedia('(pointer:coarse)').matches);
-      dlg.showModal(); yenile(); return true;
+      dugmeler(!!(navigator.share && matchMedia('(pointer:coarse)').matches));
+      dlg.showModal(); dlg.focus({preventScroll: true}); yenile(); return true;
     }
   };
 })();
