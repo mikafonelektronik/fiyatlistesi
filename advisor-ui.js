@@ -9,7 +9,7 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 .cz-ov.open{display:flex}.cz-ov *{box-sizing:border-box;min-width:0}.cz-ov [hidden]{display:none!important}
 .cz-ov button,.cz-ov input,.cz-ov select,.cz-ov textarea{font-family:inherit;color:inherit}.cz-ov button{cursor:pointer}
 .cz-ov :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.cz-panel{position:relative;width:min(1200px,100%);height:min(880px,95dvh);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#f3f6fa;box-shadow:0 32px 110px #03182c70}
+.cz-panel{position:relative;width:min(1200px,100%);height:min(880px,95dvh);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:linear-gradient(105deg,#0b223c,#154b79) 0 0/100% 40px no-repeat,#f3f6fa;box-shadow:0 32px 110px #03182c70}
 .cz-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cz-i.back{transform:rotate(180deg)}
 .cz-head{flex:none;display:flex;align-items:center;gap:16px;padding:14px 24px;color:#fff;background:linear-gradient(105deg,#0b223c,#154b79)}
 .cz-head img{width:104px}.cz-head>div{flex:1;padding-left:16px;border-left:1px solid #ffffff38;font-size:18px;line-height:1.35;font-weight:700}.cz-head small{display:block;font-size:12px;font-weight:400;color:#c4d9ee}
