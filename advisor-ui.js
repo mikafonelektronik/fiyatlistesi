@@ -498,6 +498,7 @@ async function listPdf(rows,btn,title){
   const doc=await PL.PDFDocument.create();
   for(const u of pages){const img=await doc.embedJpg(mkBytes(u));const pg=doc.addPage([595.28,841.89]);pg.drawImage(img,{x:0,y:0,width:595.28,height:841.89})}
   const bytes=await doc.save();
+  if(window.MikafonBelge){window.MikafonBelge.pdf(bytes,'Proje listesi','Çözüm Merkezi PDF','Mikafon-Proje-Listesi.pdf');st(label);return}
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
   const a=document.createElement('a');a.href=url;a.download='Mikafon-Proje-Listesi.pdf';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);

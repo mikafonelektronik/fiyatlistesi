@@ -37,6 +37,19 @@
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
   }
   function recentClear(){ try { localStorage.removeItem(KEY); } catch(e){} }
+  /* son bakılan ürünler: kolay.js kaydeder, güncel bilgi katalogdan alınır */
+  function sonGet(){
+    var L = [], out = [], G = (window.CATALOG || {}).groups || [];
+    try { L = JSON.parse(localStorage.getItem('mk-son') || '[]'); } catch(e){}
+    L.forEach(function(x){
+      if (out.length >= 4) return;
+      for (var g = 0; g < G.length; g++) for (var i = 0; i < G[g].items.length; i++){
+        var it = G[g].items[i];
+        if (String(it.s) === x.s && String(it.m).replace(/\s+/g, ' ').trim() === x.m){ out.push({it: it, h: 'grup-' + ('0' + G[g].n).slice(-2) + '.html?urun=p' + i}); return; }
+      }
+    });
+    return out;
+  }
   function price(it){ return it.p === '—' ? (it.n || 'Fiyat sorunuz') : (it.p + ' ' + it.u); }
   /* opts: input, wrap (konumlandırma kapsayıcısı), docs (fn -> ENG docs), entries (fn -> [{d,g,idx}]), href(entry), onSubmit(q) */
   function mount(opts){
@@ -75,10 +88,13 @@
     }
     function showRecent(){
       var list = recentGet();
-      if (!list.length){ close(); return; }
+      var son = sonGet();
+      if (!list.length && !son.length){ close(); return; }
       rows = []; active = -1; place();
-      box.innerHTML = '<div class="sx-head">Son aramalar <button type="button" class="sx-rc">Temizle</button></div>' +
-        list.map(function(q){ return '<button type="button" class="sx-rq" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+      box.innerHTML = (son.length ? '<div class="sx-head">Son baktıklarınız <button type="button" class="sx-rc sx-rs">Temizle</button></div>' + son.map(function(x){
+        return '<a class="sx-row" href="' + x.h + '"><span class="sx-th">' + (x.it.img ? '<img src="img/' + esc(x.it.img) + '" alt="">' : '') + '</span><span class="sx-tx"><b>' + esc(x.it.m) + '</b><small>' + esc(x.it.b || '') + (x.it.s ? ' · ' + esc(x.it.s) : '') + '</small></span><span class="sx-pr">' + esc(price(x.it)) + '</span></a>';
+      }).join('') : '') + (!list.length ? '' : '<div class="sx-head">Son aramalar <button type="button" class="sx-rc">Temizle</button></div>' +
+        list.map(function(q){ return '<button type="button" class="sx-rq" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join(''));
       box.hidden = false;
     }
     function setActive(i){
@@ -107,6 +123,7 @@
     });
     clr.addEventListener('click', function(){ inp.value = ''; syncClear(); close(); if (opts.onClear) opts.onClear(); inp.focus(); });
     box.addEventListener('click', function(e){
+      if (e.target.closest('.sx-rs')){ try { localStorage.removeItem('mk-son'); } catch(err){} showRecent(); return; }
       var rc = e.target.closest('.sx-rc'); if (rc){ recentClear(); close(); return; }
       var rq = e.target.closest('.sx-rq'); if (rq){ inp.value = rq.getAttribute('data-q'); syncClear(); render(); if (opts.onSubmit) opts.onSubmit(inp.value); return; }
     });
