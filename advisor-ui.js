@@ -160,7 +160,7 @@ const st=document.createElement('style');st.id='cz-css';st.textContent=`
 `;document.head.append(st);
 const A=window.MikafonAdvisor,BASE=window.MC_BASE||'';
 const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n);
+const nf=n=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2}).format(n);
 const money=(n,c)=>n==null?'Fiyat sorunuz':nf(n)+' '+(c==='EUR'?'EUR':'USD');
 const fold=x=>String(x??'').normalize('NFC').replace(/[âàá]/g,'a').replace(/[ÂÀÁ]/g,'A').replace(/[îí]/g,'i').replace(/[ÎÍ]/g,'İ').replace(/[ûú]/g,'u').replace(/[ÛÚ]/g,'U').replace(/[’‘`´]/g,"'");
 const N=x=>A.norm(fold(x)),C=x=>A.compact(fold(x));

@@ -190,9 +190,9 @@
       return {results: byCode.map(function(d){return {d:d, score:1000, why:'stok kodu'};}), mode:'kod'};
     }
     /* 2) fiyat sınırı: "150 usd altı" */
-    var maxPrice=null, maxCur=null, pm = lowerTr(q).match(/(\d+(?:[.,]\d+)?)\s*(usd|eur|euro|\$|€)\s*(altı|alti|altında|altinda|alt)/);
+    var maxPrice=null, maxCur=null, pm = lowerTr(q).match(/(\d+(?:[.,]\d+)*)\s*(usd|eur|euro|\$|€)\s*(altı|alti|altında|altinda|alt)/);
     var qClean = q;
-    if (pm) { maxPrice = parseFloat(pm[1].replace(',','.')); maxCur = /usd|\$/.test(pm[2]) ? 'USD' : 'EURO'; qClean = q.replace(pm[0],' '); }
+    if (pm) { maxPrice = parseFloat(pm[1].replace(/[.,](?=\d{3}(\D|$))/g,'').replace(',','.')); maxCur = /usd|\$/.test(pm[2]) ? 'USD' : 'EURO'; qClean = q.replace(pm[0],' '); }
     var voc = sozluk(docs), nq = nz(qClean);
     SOZ.forEach(function(x){ nq = nq.replace(x[0], x[1]); });
     /* "cami hoparlörü": Çözüm Merkezi'nde camiye uygun diye ayıklanan ürünler */
@@ -233,7 +233,7 @@
         else ok = false;
       });
       if (maxPrice!==null){
-        var pr = parseFloat(String(d.p.p).replace(/\./g,'').replace(',','.'));
+        var pr = parseFloat(String(d.p.p).replace(/[.,](?=\d{3}(\D|$))/g,'').replace(',','.'));
         if (isNaN(pr) || pr > maxPrice || (maxCur && d.p.u !== maxCur)) ok=false;
       }
       if (ana && /ayak|sehpa|kablolar|aksesuar|konnektor/.test(d.type)) total *= 0.4;
