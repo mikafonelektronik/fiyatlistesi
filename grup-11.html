@@ -1872,19 +1872,19 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
 <button class="totop" type="button" aria-label="Sayfanın üstüne dön"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
 <script>(function(){var b=document.querySelector(".totop");if(!b)return;function u(){b.classList.toggle("on",window.scrollY>600)}window.addEventListener("scroll",u,{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});u()})();</script>
 <script>(function(){
+  /* geri tuşu açık pencereleri sırayla kapatır: önce fotoğraf, sonra detay */
   var dlgs=['pd','lb'].map(function(id){return document.getElementById(id);}).filter(Boolean);
-  var closingByBack=false;
+  function say(){return dlgs.filter(function(d){return d.open;}).length;}
+  function yer(){return history.state&&history.state.dlg||0;}
   dlgs.forEach(function(d){
     new MutationObserver(function(){
-      if(d.open){ if(!(history.state&&history.state.dlg)) history.pushState({dlg:1},''); }
-      else if(!closingByBack&&history.state&&history.state.dlg) history.back();
+      var n=say(),y=yer();
+      if(d.open){ if(y<n) history.pushState({dlg:n},''); }
+      else if(y>n) history.go(n-y);
     }).observe(d,{attributes:true,attributeFilter:['open']});
   });
   window.addEventListener('popstate',function(){
-    if(history.state&&history.state.dlg) return;  /* belgeden geri dönüldü, pencere açık kalır */
-    var open=dlgs.filter(function(d){return d.open;});
-    if(!open.length) return;
-    closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
+    var y=yer(); for(var i=dlgs.length-1;i>=0&&say()>y;i--) if(dlgs[i].open) dlgs[i].close();
   });
 })();</script>
 <script>(function(){var i=document.querySelector(".gsearch input");if(!i)return;var m=window.matchMedia("(min-width:700px)");var PH="Tüm katalogda ara: model, stok kodu, özellik",WIDE="Tüm katalogda ara: marka, model, stok kodu veya ürün özelliğine göre arayın ya da bir ürün grubu seçin.";function a(){i.placeholder=m.matches?WIDE:PH}a();m.addEventListener?m.addEventListener("change",a):m.addListener(a)})();</script>
@@ -2042,4 +2042,11 @@ function bul(){O=document.querySelector('.cz-ov');if(O)G.observe(O,{attributes:t
 if(document.querySelector('.cz-ov'))bul();else addEventListener('load',bul);
 M.addEventListener?M.addEventListener('change',yap):M.addListener(yap);addEventListener('pageshow',function(e){if(e.persisted){son=0;yap()}})})();</script>
 <script src="gor.js?v=20261225o" defer></script>
-<script src="etki.js?v=20261225r" defer></script><script src="belge.js?v=2" defer></script><script src="kolay.js?v=1" defer></script></body></html>
+<script src="etki.js?v=20261225r" defer></script><script src="belge.js?v=2" defer></script><script src="kolay.js?v=1" defer></script><script id="mk-foto">(function(){
+/* Kartta fotoğrafa dokununca ürün detayı açılır; fotoğraf detayda büyür */
+var s=document.createElement('style');s.textContent='main .pimg{cursor:pointer}.pd .pimg{cursor:zoom-in}';document.head.appendChild(s);
+[].forEach.call(document.querySelectorAll('.pc .pimg'),function(b){var c=b.getAttribute('data-cap');if(c)b.setAttribute('aria-label',c+' ürün detayını aç')});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pc .pimg');if(!b||b.closest('.pd')||!window.MikafonDetay)return;e.preventDefault();e.stopPropagation();window.MikafonDetay(b.closest('.pc'))},true);
+var pd=document.getElementById('pd');if(pd)pd.addEventListener('mk-detay',function(){var b=pd.querySelector('.pimg');if(!b)return;b.setAttribute('aria-label',(b.getAttribute('data-cap')||'Ürün')+' görselini büyüt');});
+})();</script>
+</body></html>
