@@ -83,7 +83,7 @@
           '<span class="sx-th">' + (it.img ? '<img loading="lazy" src="img/' + esc(it.img) + '" alt="">' : '') + '</span>' +
           '<span class="sx-tx"><b>' + hl(it.m, q) + '</b><small>' + esc(it.b || '') + (it.s ? ' · ' + hl(it.s, q) : '') + '</small></span>' +
           '<span class="sx-pr">' + esc(price(it)) + '</span></a>';
-      }).join('') + '<div class="sx-foot"><span>' + (ENG.uniq(r.results).length > 1 ? 'Tüm ' + ENG.uniq(r.results).length + ' sonucu gör' : 'Tüm sonuçları gör') + '</span><kbd>Enter ↵</kbd></div>';
+      }).join('') + '<div class="sx-foot"><span>' + (ENG.uniq(r.results).length > 1 ? 'Tüm ' + ENG.uniq(r.results).length + ' sonucu gör' : 'Tüm sonuçları gör') + '</span><kbd>' + (window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'Gör' : 'Enter ↵') + '</kbd></div>';
       active = -1; box.hidden = false; place();
     }
     function showRecent(){
