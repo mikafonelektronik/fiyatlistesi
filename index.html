@@ -819,7 +819,18 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px) and (max-width:1023px){.ukart{position:relative;flex-direction:column;align-items:flex-start;gap:17px}.ukart .d{position:absolute;right:23px;top:39px}.ukart .m{flex:none}}
 @media(max-width:699px){.ukart{grid-column:auto;height:91px;padding:0 16px 0 15px;gap:14px;border-radius:18px}.ukart img{width:58px;height:58px;border-radius:16px}.ukart b{font-size:15px;line-height:20px}.ukart small{margin:0;font-size:13px;line-height:19px}.ukart .d{height:36px;line-height:36px;padding:0 16px;font-size:13px}}
 @media(display-mode:standalone){.ukart{display:none}}
-@media(min-width:700px){.ukart{display:none}}</style></head><body>
+@media(min-width:700px){.ukart{display:none}}</style><style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style><style id="dokst">/* Grup kartı: dokununca ara gri ton olmadan lacivert olur, dalga ve ok sayfa değişmeden tamamlanır */
+.gridx .gcard.bas{background:var(--navy);color:#fff;transform:none;transition:scale .14s cubic-bezier(.23,1,.32,1)}
+.gridx .gcard.bas :is(.gi,.meta,.go,.num,.dt){transition:none}
+.gridx .gcard.bas .dt{opacity:1}
+.gridx .gcard.bas .dl{animation:gripple .52s cubic-bezier(.3,.5,.4,1) both}
+.gridx .gcard.bas .gi{background:rgba(25,180,230,.18);color:var(--cyan)}
+.gridx .gcard.bas :is(.meta,.go){color:#c4d4e8}
+.gridx .gcard.bas .go{opacity:1;transform:none}
+@media(max-width:640px){.gridx .gcard.bas .iz g{animation:okt .46s cubic-bezier(.4,0,.2,1)}
+.gridx .gcard.bas .iz .z2{animation:okt2 .46s cubic-bezier(.4,0,.2,1) .03s}.gridx .gcard.bas .iz .z3{animation:okt3 .46s cubic-bezier(.4,0,.2,1) .06s}}
+@media(min-width:641px){.gridx .gcard.bas .num{background:var(--cyan);color:var(--ink)}.gridx .gcard.bas .iz g{animation:okiz .52s cubic-bezier(.4,0,.2,1)}}
+@media(prefers-reduced-motion:reduce){.gridx .gcard.bas :is(.dl,.iz g){animation:none!important}}</style></head><body>
 
 <header class="bar" style="margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))">
   <div class="bar-in">
@@ -1945,13 +1956,21 @@ fit();fit();fit();window.addEventListener('resize',function(){lines.forEach(func
   var g=document.querySelector('.gridx'),z,w,x0,y0,son;
   function sil(){clearTimeout(z);clearTimeout(w);[].forEach.call(document.querySelectorAll('.gcard.bas'),function(e){e.classList.remove('bas')})}
   function yak(c){sil();if(c){son=c;void c.offsetWidth;c.classList.add('bas')}}
-  if(g&&window.matchMedia&&matchMedia('(max-width:640px)').matches){
-    g.addEventListener('touchstart',function(e){var c=e.target.closest('.gcard'),d=e.touches[0];x0=d.clientX;y0=d.clientY;sil();if(c&&e.touches.length===1)w=setTimeout(function(){yak(c)},50)},{passive:true});
-    g.addEventListener('touchmove',function(e){var d=e.touches[0];if(Math.abs(d.clientX-x0)+Math.abs(d.clientY-y0)>9)sil()},{passive:true});
-    g.addEventListener('touchcancel',sil,{passive:true});
-    g.addEventListener('click',function(e){var c=e.target.closest('.gcard');if(!c)return;if(!c.classList.contains('bas'))yak(c);clearTimeout(w);z=setTimeout(sil,1400)});
-    g.addEventListener('touchend',function(){clearTimeout(z);z=setTimeout(sil,1400)},{passive:true});
+/*dok*/  if(g&&window.matchMedia&&matchMedia('(max-width:640px),(pointer:coarse)').matches){
+    var t0=0,git=0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,once={};
+    var yak2=function(c){yak(c);t0=Date.now()};
+    /* sayfa parmak değer değmez hazırlanır; böylece etki beklenirken zaman kaybolmaz */
+    var hazirla=function(c){var u=c.href;if(once[u]||!window.fetch)return;once[u]=1;fetch(u).catch(function(){once[u]=0})};
+    g.addEventListener('touchstart',function(e){var c=e.target.closest('.gcard'),d=e.touches[0];if(git)return;x0=d.clientX;y0=d.clientY;sil();if(c&&e.touches.length===1)w=setTimeout(function(){yak2(c);hazirla(c)},50)},{passive:true});
+    g.addEventListener('touchmove',function(e){var d=e.touches[0];if(!git&&Math.abs(d.clientX-x0)+Math.abs(d.clientY-y0)>9)sil()},{passive:true});
+    g.addEventListener('touchcancel',function(){if(!git)sil()},{passive:true});
+    g.addEventListener('click',function(e){var c=e.target.closest('.gcard');if(!c||e.ctrlKey||e.metaKey||e.shiftKey)return;clearTimeout(w);clearTimeout(z);
+      if(git){e.preventDefault();return}if(!c.classList.contains('bas'))yak2(c);if(az)return;
+      e.preventDefault();git=setTimeout(function(){location.href=c.href;z=setTimeout(function(){git=0;sil()},8000)},Math.max(0,460-(Date.now()-t0)))});
+    g.addEventListener('touchend',function(){if(git)return;clearTimeout(z);z=setTimeout(sil,1400)},{passive:true});
+    addEventListener('pageshow',function(e){if(e.persisted){clearTimeout(git);git=0;sil()}});
   }
+/*kod*/
   addEventListener('pageshow',function(e){if(e.persisted&&son){yak(son);z=setTimeout(sil,1200)}else sil()}); /* geri dönünce son girilen satır bir kez oynar */
 })();
 </script>
