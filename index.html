@@ -830,7 +830,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(max-width:640px){.gridx .gcard.bas .iz g{animation:okt .46s cubic-bezier(.4,0,.2,1)}
 .gridx .gcard.bas .iz .z2{animation:okt2 .46s cubic-bezier(.4,0,.2,1) .03s}.gridx .gcard.bas .iz .z3{animation:okt3 .46s cubic-bezier(.4,0,.2,1) .06s}}
 @media(min-width:641px){.gridx .gcard.bas .num{background:var(--cyan);color:var(--ink)}.gridx .gcard.bas .iz g{animation:okiz .52s cubic-bezier(.4,0,.2,1)}}
-@media(prefers-reduced-motion:reduce){.gridx .gcard.bas :is(.dl,.iz g){animation:none!important}}</style></head><body>
+@media(prefers-reduced-motion:reduce){.gridx .gcard.bas :is(.dl,.iz g){animation:none!important}}</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
+(function(){var K='mk-yer:'+location.pathname,M=window.MikafonKal={s:null,al:null},oynadi=0;
+try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')M.s=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){oynadi=1},{passive:true,capture:true})});
+function yaz(){var d=M.al&&M.al();try{if(d){d.y=Math.round(scrollY);sessionStorage.setItem(K,JSON.stringify(d))}else sessionStorage.removeItem(K)}catch(e){}}
+addEventListener('pagehide',yaz);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')yaz()});
+addEventListener('pageshow',function(e){if(e.persisted)M.s=M.al&&M.al()});
+function git(){if(M.s&&M.s.y>=0&&!oynadi)scrollTo({top:M.s.y,behavior:'instant'})}
+if(M.s){document.addEventListener('DOMContentLoaded',git);addEventListener('load',git);[60,250,700].forEach(function(t){setTimeout(git,t)})}
+})();</script>
+
 
 <header class="bar" style="margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))">
   <div class="bar-in">
@@ -1170,7 +1180,7 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
     ['wheel', 'touchstart', 'keydown'].forEach(function(ev){
       window.addEventListener(ev, function(){ userMoved = true; }, {passive: true});
     });
-    var toTop = function(){ if (!userMoved && !location.hash) window.scrollTo(0, 0); };
+    var toTop = function(){ if (!userMoved && !location.hash && !(window.MikafonKal && MikafonKal.s)) window.scrollTo(0, 0); };
     window.addEventListener('load', toTop);
     window.addEventListener('pageshow', toTop);
     [60, 250, 700, 1500].forEach(function(t){ setTimeout(toTop, t); });
@@ -1304,7 +1314,10 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
     /* klavyedeki ✓ (Bitti) tuşu ile klavye kapanınca sonuçlara in */
     hs.addEventListener('blur', function(){ if (hs.value.trim()) setTimeout(scrollToResults, 150); });
     var qp = new URLSearchParams(location.search).get('q');
-    if (hs && qp) { hs.value = qp; homeSearch(); setTimeout(scrollToResults, 400); }
+    var kal = window.MikafonKal;
+    if (kal) kal.al = function(){ return hs.value.trim() && !res.hidden ? {q: hs.value, b: rBrand, n: showN, c: notCat} : null; };
+    if (kal && kal.s) { hs.value = kal.s.q; notCat = kal.s.c || ''; showQ = norm(hs.value); rBrand = kal.s.b || ''; showN = kal.s.n || 60; homeSearch(); }
+    else if (hs && qp) { hs.value = qp; homeSearch(); setTimeout(scrollToResults, 400); }
     $$('[data-q-chip]').forEach(function(b){
       b.addEventListener('click', function(){ hs.value = b.getAttribute('data-q-chip'); notCat = b.getAttribute('data-not-cat') || ''; homeSearch(); setTimeout(scrollToResults, 150); });
     });

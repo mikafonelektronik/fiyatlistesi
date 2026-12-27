@@ -611,6 +611,8 @@ input[type=search]::-webkit-input-placeholder{opacity:1}
 @media (min-width:480px){.pd .pc-clone .acts{gap:8px!important}.pd .pc-clone .acts .cmp,.pd .pc-clone .acts .fav,.pd .pc-clone .acts .ceb,.pd .pc-clone .acts .lnk,.pd .pc-clone .acts .wa{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important}.pd .pc-clone .acts .dsh{flex:1.35 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;padding:0 4px!important;gap:6px!important;justify-content:center!important}html .pd .pc-clone .acts .dsh span{display:inline!important}}
 /* karşılaştırma: dar sütunlarda hepsi eşit, PDF yalnız simge */
 .pd.cmp-mode .pc-clone .acts{gap:5px!important}.pd.cmp-mode .pc-clone .acts .cmp,.pd.cmp-mode .pc-clone .acts .fav,.pd.cmp-mode .pc-clone .acts .ceb,.pd.cmp-mode .pc-clone .acts .lnk,.pd.cmp-mode .pc-clone .acts .wa,.pd.cmp-mode .pc-clone .acts .dsh{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;padding:0!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:none!important}
+/* karşılaştırma, telefonda tek sütun: PDF yazısı görünür, düğmeler ürün detayındaki gibi; dar sütunda simge ortada */
+.pd.cmp-mode .pc-clone .acts .dsh{justify-content:center!important}@media (min-width:350px) and (max-width:699px){.pd.cmp-mode .pc-clone .acts{gap:8px!important}.pd.cmp-mode .pc-clone .acts .dsh{flex:1.75 1 0!important;gap:5px!important}html .pd.cmp-mode .pc-clone .acts .dsh span{display:inline!important}}
 @media (min-width:1001px) and (max-width:1020px){.pc:not(.pc-clone) .acts .cmp,.pc:not(.pc-clone) .acts .fav,.pc:not(.pc-clone) .acts .ceb,.pc:not(.pc-clone) .acts .lnk,.pc:not(.pc-clone) .acts .wa,.pc:not(.pc-clone) .acts .dsh{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important}}
 .pc .acts .lnk.ok{background:#e9f9ef!important;border-color:#25d366!important;color:#128c4a!important}
 /* karşılaştırma: fotoğraflar aynı yükseklikte, bilgiler aynı hizada başlar */
@@ -653,7 +655,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.bnav svg{transition:none}}
 </style>
 <script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
-<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style></head><body>
+<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
+(function(){var K='mk-yer:'+location.pathname,M=window.MikafonKal={s:null,al:null},oynadi=0;
+try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')M.s=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){oynadi=1},{passive:true,capture:true})});
+function yaz(){var d=M.al&&M.al();try{if(d){d.y=Math.round(scrollY);sessionStorage.setItem(K,JSON.stringify(d))}else sessionStorage.removeItem(K)}catch(e){}}
+addEventListener('pagehide',yaz);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')yaz()});
+addEventListener('pageshow',function(e){if(e.persisted)M.s=M.al&&M.al()});
+function git(){if(M.s&&M.s.y>=0&&!oynadi)scrollTo({top:M.s.y,behavior:'instant'})}
+if(M.s){document.addEventListener('DOMContentLoaded',git);addEventListener('load',git);[60,250,700].forEach(function(t){setTimeout(git,t)})}
+})();</script>
+
 
 <header class="bar">
   <div class="bar-in">
@@ -1182,6 +1194,12 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
         onClear: function(){ apply(); }
       });
     }
+    var kal = window.MikafonKal;
+    if (kal) kal.al = function(){ return {b: brand, t: typeof tip === 'string' ? tip : '', q: gs.value}; };
+    if (kal && kal.s) {
+      brand = kal.s.b || ''; if (typeof tip === 'string') tip = kal.s.t || ''; gs.value = kal.s.q || '';
+      [[bc, 'data-brand', brand], [document.getElementById('tchips'), 'data-tip', kal.s.t || '']].forEach(function(r){ if (r[0]) [].forEach.call(r[0].children, function(x){ x.classList.toggle('on', (x.getAttribute(r[1]) || '') === r[2]); }); });
+    }
     apply();
   }
 
@@ -1204,7 +1222,7 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
     ['wheel', 'touchstart', 'keydown'].forEach(function(ev){
       window.addEventListener(ev, function(){ userMoved = true; }, {passive: true});
     });
-    var toTop = function(){ if (!userMoved && !location.hash) window.scrollTo(0, 0); };
+    var toTop = function(){ if (!userMoved && !location.hash && !(window.MikafonKal && MikafonKal.s)) window.scrollTo(0, 0); };
     window.addEventListener('load', toTop);
     window.addEventListener('pageshow', toTop);
     [60, 250, 700, 1500].forEach(function(t){ setTimeout(toTop, t); });
