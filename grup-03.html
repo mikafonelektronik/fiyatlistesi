@@ -658,7 +658,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.bnav svg{transition:none}}
 </style>
 <script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
-<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style><style id="kucuk">@media (min-width:641px) and (max-width:999px){.bar .where,.bar .sep{display:none!important}}</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
+<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style><style id="kucuk">@media (min-width:641px) and (max-width:999px){.bar .where,.bar .sep{display:none!important}}</style><style id="suzgec">@media (min-width:641px){.tools>.wrap>.fsat{align-content:start!important;align-items:start!important;grid-auto-rows:max-content!important;min-height:0!important;max-height:78px!important}.fsat>.bchips{align-items:flex-start!important;align-content:flex-start!important;align-self:start!important;min-height:0!important;max-height:48px!important}}</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
 (function(){var K='mk-yer:'+location.pathname,M=window.MikafonKal={s:null,al:null},oynadi=0;
 try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')M.s=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
 ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){oynadi=1},{passive:true,capture:true})});
