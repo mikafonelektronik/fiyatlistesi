@@ -1877,6 +1877,7 @@ body:has(>nav.bnav.kal) .cz-body::after{content:"Teknik seçimleri üretici belg
     }).observe(d,{attributes:true,attributeFilter:['open']});
   });
   window.addEventListener('popstate',function(){
+    if(history.state&&history.state.dlg) return;  /* belgeden geri dönüldü, pencere açık kalır */
     var open=dlgs.filter(function(d){return d.open;});
     if(!open.length) return;
     closingByBack=true; open.forEach(function(d){d.close();}); closingByBack=false;
@@ -2037,4 +2038,4 @@ function bul(){O=document.querySelector('.cz-ov');if(O)G.observe(O,{attributes:t
 if(document.querySelector('.cz-ov'))bul();else addEventListener('load',bul);
 M.addEventListener?M.addEventListener('change',yap):M.addListener(yap);addEventListener('pageshow',function(e){if(e.persisted){son=0;yap()}})})();</script>
 <script src="gor.js?v=20261225o" defer></script>
-<script src="etki.js?v=20261225r" defer></script></body></html>
+<script src="etki.js?v=20261225r" defer></script><script src="belge.js?v=1" defer></script></body></html>
