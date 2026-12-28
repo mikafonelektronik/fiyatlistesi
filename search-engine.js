@@ -20,6 +20,7 @@
   /* model karşılaştırması: sadece harf ve rakam */
   function compact(s){ return fold(lowerTr(String(s||''))).replace(/[^a-z0-9]/g,''); }
   var SYN = {
+    'baloncuk':['kopuk'],
     'amplifikator':['amfi','anfi','amp','amplifier','amplificator','yukselteci','yukselteç','yukseltec'],
     'hoparlor':['speaker','hopar','hoperlor','hoparlör','hoparlorr'],
     'mikrofon':['mic','mik','mikro','microphone'],

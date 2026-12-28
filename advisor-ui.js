@@ -231,7 +231,7 @@ const KIND=[
  ['dmx','light','DMX kontrol',/\bdmx\b(?: \w*kontrol\w*)?/,d=>d.type==='dmx kontrol'],
  ['clamp','light','Kelepçe ve güvenlik halatı',/\b(?:truss )?kelepce\w*|\btruss\b|\bguvenlik halat\w*/,d=>/kelepce|halat/.test(d.type)],
  ['smoke','light','Sis ve duman likiti',/\b(?:sis|duman)\b(?: likit\w*)?/,d=>d.type==='sis duman'],
- ['foam','light','Köpük likiti',/\bkopuk\b(?: likit\w*)?/,d=>d.type==='kopuk'],
+ ['foam','light','Baloncuk likiti',/\b(?:baloncuk|kopuk)\b(?: likit\w*)?/,d=>d.type==='baloncuk'],
  ['fluid','light','Tüm efekt likitleri',/\blikit\w*/,g(11)],
  ['light','light','Tüm ışık ürünleri',/\bisi[kg]\w*|\bspot\w*|\baydinlatma\w*/,g(10)]
 ].map(([id,fam,label,re,test])=>({id,fam,label,re,test}));
