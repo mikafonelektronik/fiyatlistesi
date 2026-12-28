@@ -37,10 +37,28 @@ pd.addEventListener('mk-detay',function(e){kart=e.detail;sakla(kart);goster()});
 new MutationObserver(function(){goster();if(!pd.open&&kart){if(gecti)kart.scrollIntoView({block:'center'});kart=null;gecti=false}}).observe(pd,{attributes:true,attributeFilter:['open']});
 new MutationObserver(goster).observe($('pd-title'),{childList:true,characterData:true,subtree:true});
 o.children[0].onclick=function(){git(-1)};o.children[1].onclick=function(){git(1)};
-document.addEventListener('keydown',function(e){if(!detay()||document.querySelector('.blg[open],.lb[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')git(1);else if(e.key==='ArrowLeft')git(-1)});
+document.addEventListener('keydown',function(e){if(!detay()||document.querySelector('.blg[open],.lb[open],.ss:not([hidden])')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')git(1);else if(e.key==='ArrowLeft')git(-1)});
 /* parmakla kaydırma: iPhone'un geri hareketiyle karışmasın diye ekranın kenarından başlayan kaydırma sayılmaz */
 var x0=null,y0=0,yn=0,dx=0;body.addEventListener('touchstart',function(e){x0=null;if(!detay()||e.touches.length>1||e.target.closest('input,select,textarea'))return;var t=e.touches[0];if(t.clientX<32||t.clientX>innerWidth-32)return;x0=t.clientX;y0=t.clientY;yn=0;dx=0},{passive:true});
 body.addEventListener('touchmove',function(e){if(x0===null)return;var t=e.touches[0],a=t.clientX-x0,b=t.clientY-y0;if(!yn){if(Math.abs(a)+Math.abs(b)<10)return;yn=Math.abs(a)>Math.abs(b)*1.4?1:2;if(yn===2){x0=null;return}}dx=a;var L=kartlar(),i=L.indexOf(kart),son=(a>0&&i<=0)||(a<0&&i>=L.length-1),c=body.firstElementChild;if(c){c.style.transform='translateX('+a*(son?.18:.6)+'px)';c.style.opacity=1-Math.min(.5,Math.abs(a)/500)}},{passive:true});
 function bit(){if(x0===null)return;x0=null;var c=body.firstElementChild;if(Math.abs(dx)>64&&git(dx<0?1:-1))return;if(c){if(c.animate&&dx)c.animate([{transform:c.style.transform,opacity:c.style.opacity},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});c.style.transform=c.style.opacity=''}}
 body.addEventListener('touchend',bit,{passive:true});body.addEventListener('touchcancel',function(){dx=0;bit()},{passive:true});
+/* ---- 5: detaygor: karttaki "gör" düğmesi detay penceresinde de çalışır; sahne penceresi detayın üstünde açılır ---- */
+st.textContent+='.pd .pc-clone .gorb{display:inline-flex}@media print{.pd .pc-clone .gorb{display:none}}';
+var gk=0;
+function acikSs(){return pd.querySelector('.ss:not([hidden])')}
+function kapatSs(){var s=acikSs(),b=s&&s.querySelector('.ss-h button');if(b)b.click();return !!b}
+function asil(c){var k=c.querySelector('[data-copy]'),m=c.querySelector('.model');return k&&m&&[].filter.call(document.querySelectorAll('.pc'),function(o){return !o.closest('.pd')&&o.querySelector('[data-copy="'+k.getAttribute('data-copy')+'"]')&&o.querySelector('.model').textContent===m.textContent})[0]}
+function dugme(){[].forEach.call(body.querySelectorAll('.pc-clone'),function(c){var r=c.querySelector('.prow'),o=r&&asil(c);if(!o)return;
+ [].forEach.call(r.querySelectorAll('button.gorb'),function(b){b.remove()});
+ [].forEach.call(o.querySelectorAll('.prow button.gorb'),function(a){var b=a.cloneNode(true);b.addEventListener('click',function(e){e.stopPropagation();[].forEach.call(document.querySelectorAll('body>.ss'),function(s){pd.appendChild(s);gz.observe(s,{attributes:true,attributeFilter:['hidden']})});a.click()});r.appendChild(b)})})}
+var gd=0,gz=new MutationObserver(function(){var s=history.state;if(acikSs()){if(!(s&&s.ss))history.pushState({dlg:1,ss:1},'')}else{gk=Date.now();if(!gd&&s&&s.ss)history.back();gd=0}});
+new MutationObserver(dugme).observe(body,{childList:true});
+/* bağlantıyla açılan üründe düğmeler pencereden sonra hazırlanır */
+[].forEach.call(document.querySelectorAll('.pc .prow'),function(r){if(!r.closest('.pd'))new MutationObserver(function(){if(pd.open)dugme()}).observe(r,{childList:true})});
+dugme();
+/* Esc ve telefonun geri tuşu önce sahne penceresini kapatır, ürün açık kalır */
+pd.addEventListener('cancel',function(e){if(e.target===pd&&(kapatSs()||Date.now()-gk<400))e.preventDefault()});
+window.addEventListener('popstate',function(e){if(pd.open&&acikSs()){e.stopImmediatePropagation();gd=1;kapatSs()}},true);
+new MutationObserver(function(){if(pd.open)return;kapatSs();[].forEach.call(pd.querySelectorAll('.ss'),function(s){document.body.appendChild(s)})}).observe(pd,{attributes:true,attributeFilter:['open']});
 })();

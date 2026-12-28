@@ -701,19 +701,24 @@ function detay(a){
  const el=document.createElement('div');el.className='cz-det';el.innerHTML='<header><b>Ürün detayı</b><button type="button" aria-label="Kapat">'+ic('x')+'</button></header><p role="status">Ürün açılıyor…</p><iframe title="'+h(d.p.m)+' ürün detayı"></iframe>';
  const fr=el.querySelector('iframe'),x=dt={el,a,z:0};el.querySelector('button').onclick=detKapat;el.addEventListener('click',e=>{if(e.target===el)detKapat()});document.body.append(el);el.querySelector('button').focus({preventScroll:true});
  x.z=setTimeout(()=>{if(dt===x&&!el.classList.contains('hazir'))location.href=url},12000);
+ /* üründen Kabinde gör / Duvarda gör açılınca geri düğmesi görünür ve aynı ürüne döner */
+ const aracta=()=>{let v;try{v=fr.contentWindow.document}catch{return}
+  const don=()=>{if(dt!==x)return;dt=null;clearTimeout(x.z);detay(a);setTimeout(()=>el.remove(),500)};
+  if(v.getElementById('pd'))return don();
+  v.documentElement.classList.remove('ici');v.querySelectorAll('.hb a').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();don()},true));fr.focus()};
  fr.addEventListener('load',()=>{
-  if(dt!==x)return;let w,pd;try{w=fr.contentWindow;pd=w.document.getElementById('pd')}catch{}
+  if(dt!==x)return;if(el.classList.contains('hazir'))return aracta();let w,pd;try{w=fr.contentWindow;pd=w.document.getElementById('pd')}catch{}
   if(!pd){location.href=url;return}
   const ac=()=>{
    if(dt!==x||el.classList.contains('hazir'))return;clearTimeout(x.z);
-   const ti=w.document.getElementById('pd-title');if(ti){const b=w.document.createElement('button');b.type='button';b.textContent='‹ Çözüm Merkezi';b.setAttribute('aria-label',"Çözüm Merkezi'ne dön");b.style.cssText='margin:0;padding:10px 12px 10px 0;border:0;background:none;color:#1064ab;font:inherit;cursor:pointer';b.onclick=()=>pd.close();ti.textContent='';ti.append(b)}
+   const ti=w.document.getElementById('pd-title');if(ti){const b=w.document.createElement('button');b.type='button';b.textContent='‹ Çözüm Merkezi';b.setAttribute('aria-label',"Çözüm Merkezi'ne dön");b.style.cssText=/*detaygor*/'margin:0;padding:0 8px;height:44px;border:0;background:none;color:#fff;font:inherit;cursor:pointer';b.onclick=()=>pd.close();ti.textContent='';ti.append(b)}
    pd.querySelectorAll('.cmp').forEach(b=>b.classList.toggle('on',cmp.includes(d)));
    el.classList.add('hazir');fr.focus();
   };
   pd.addEventListener('close',()=>{if(dt===x)detKapat()});
   w.document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.pd .cmp');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const on=!cmp.includes(d);if(toggleCmp(d,on)){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}else detKapat()},true);
   if(pd.open)ac();else new w.MutationObserver(()=>{if(pd.open)ac()}).observe(pd,{attributes:true,attributeFilter:['open']});
- },{once:true});
+ });
  fr.src=url.replace(/#.*$/,'');
 }
 ov.addEventListener('click',e=>{const a=e.target.closest('a[data-det]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();detay(a)});
