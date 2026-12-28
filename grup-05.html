@@ -659,7 +659,125 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.bnav svg{transition:none}}
 </style>
 <script>document.addEventListener('touchstart',function(){},{passive:true});/* iPhone'da basma hissi için gerekli */</script>
-<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style><style id="kucuk">@media (min-width:641px) and (max-width:999px){.bar .where,.bar .sep{display:none!important}}</style><style id="suzgec">@media (min-width:641px){.tools>.wrap>.fsat{align-content:start!important;align-items:start!important;grid-auto-rows:max-content!important;min-height:0!important;max-height:78px!important}.fsat>.bchips{align-items:flex-start!important;align-content:flex-start!important;align-self:start!important;min-height:0!important;max-height:48px!important}}</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
+<style id="tekdok">html{touch-action:manipulation}/* art arda dokununca sayfa büyümez; iki parmakla büyütme duruyor */</style><style id="kucuk">@media (min-width:641px) and (max-width:999px){.bar .where,.bar .sep{display:none!important}}</style><style id="suzgec">@media (min-width:641px){.tools>.wrap>.fsat{align-content:start!important;align-items:start!important;grid-auto-rows:max-content!important;min-height:0!important;max-height:78px!important}.fsat>.bchips{align-items:flex-start!important;align-content:flex-start!important;align-self:start!important;min-height:0!important;max-height:48px!important}}</style><style id="duzen">/* v1 "Hizalı üçlü": görsel üstte, her satır yan karttakiyle aynı hizada; fiyat ile gör düğmeleri tek satırda */
+html body .plist>.pc:not(.pc-clone):not(.x) .prow{display:grid!important;grid-template-columns:max-content;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px!important;align-items:center!important;justify-content:stretch!important;margin:0!important;padding:12px 0 0!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>*{box-sizing:border-box;height:40px!important;min-height:0!important;margin:0!important;border-radius:10px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.stag{justify-self:start;background:#19b4e6!important;border:1px solid #19b4e6!important;color:#0a1a2f!important;padding:0 12px!important;font-size:13px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.price{justify-self:start}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb{display:flex!important;align-items:center;justify-content:center;gap:5px!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 2px!important;background:#fff!important;border:1px solid #19b4e6!important;color:#0a1a2f!important;font-size:12.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.01em;white-space:nowrap}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb svg{width:16px!important;height:16px!important;flex:none;color:#0b6687!important;margin:0!important}
+@media(hover:hover){html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb:hover{background:#eaf8fd!important}}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts{gap:6px!important;margin:0!important;justify-content:stretch!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>*{height:40px!important;border-radius:10px!important;border-width:1px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>:not(.dsh){flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.dsh{flex:1.7 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;gap:5px!important;justify-content:center!important;font-size:13px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.dsh span{display:inline!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.dsh svg{width:19px!important;height:19px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.cmp svg,html body .plist>.pc:not(.pc-clone):not(.x) .acts>.wa svg{width:24px!important;height:24px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.lnk svg,html body .plist>.pc:not(.pc-clone):not(.x) .acts>.fav svg,html body .plist>.pc:not(.pc-clone):not(.x) .acts>.ceb svg{width:22px!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts>.lnk svg,html body .plist>.pc:not(.pc-clone):not(.x) .acts>.fav svg{height:22px!important}
+@media(max-width:640px){html body .plist>.pc:not(.pc-clone):not(.x) .pbody{padding:16px 14px 16px;gap:10px}}
+@media(max-width:400px){html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb{gap:4px!important;font-size:12px!important}html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb svg{width:14px!important;height:14px!important}}
+@media(max-width:386px){html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb:nth-last-child(n+2) span,html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb+.gorb span{font-size:0!important}html body .plist>.pc:not(.pc-clone):not(.x) .prow>a.gorb:nth-last-child(n+2) span::after{content:"Kabin";font-size:12.5px}html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb+.gorb[data-kisa]::after{content:attr(data-kisa);font-size:12.5px}html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb+.gorb[data-kisa] span{display:none!important}}
+@media(min-width:784px){
+html body .plist{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:stretch}
+html body .plist>.pc:not(.pc-clone):not(.x){grid-row:span 8;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:subgrid!important;gap:0!important;row-gap:12px!important;padding:18px!important}
+html body .plist>.pc:not(.pc-clone):not(.x)>.pbody{display:contents!important}
+html body .plist>.pc:not(.pc-clone):not(.x)>.pimg{grid-row:1;height:190px;min-height:0!important;padding:4px!important;box-sizing:border-box}
+html body .plist>.pc:not(.pc-clone):not(.x)>.pimg img{height:100%!important;max-height:none!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .ptop{grid-row:2;align-content:start;gap:6px;margin:0!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .model{grid-row:3;margin:0!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .stock{grid-row:4;justify-self:start;align-self:start;margin:0!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .specs{grid-row:5;align-content:start;margin:0!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .specs li.st{padding-left:0;min-height:42px;line-height:21px;box-sizing:content-box}
+html body .plist>.pc:not(.pc-clone):not(.x) .specs li.st::before{display:none}
+html body .plist>.pc:not(.pc-clone):not(.x) .acc{grid-row:6;justify-self:stretch;align-self:start!important;margin:0!important;display:block!important;padding:6px 10px!important;line-height:19px}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow{grid-row:7}
+html body .plist>.pc:not(.pc-clone):not(.x) .acts{grid-row:8}
+}
+@media(min-width:1160px){html body .plist{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb span{display:inline!important}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.gorb svg{display:block!important}
+html body .pc-clone .prow .stag{background:#19b4e6!important;border-color:#19b4e6!important;color:#0a1a2f!important}
+@media(max-width:783px){html body .plist>.pc:not(.pc-clone):not(.x) .specs li.st{padding-left:0}html body .plist>.pc:not(.pc-clone):not(.x) .specs li.st::before{display:none}html body .plist>.pc:not(.pc-clone):not(.x) .acc{display:block!important;align-self:stretch!important;padding:6px 10px!important;line-height:19px}}
+/* aynı kartta iki bilgi satırı, renk satırı, "Yakında" */
+html body .plist>.pc:not(.pc-clone):not(.x) .acc.rk{display:flex!important;flex-wrap:wrap;gap:4px 10px!important;align-items:center}
+html body .plist>.pc:not(.pc-clone):not(.x) .prow>.price.na:has(+.stag){display:none!important}
+@media(min-width:784px){html body .plist>.pc:not(.pc-clone):not(.x)>.pbody>*{grid-column:1}html body .plist>.pc:not(.pc-clone):not(.x) .acc:has(+.acc){grid-row:5;align-self:end!important}html body .plist>.pc:not(.pc-clone):not(.x) .pbody:has(.acc+.acc) .specs{padding-bottom:43px}}
+
+/* pencereler: seçenek kutuları eşit, uzun ad iki satır */
+.ss.is .is-l button{min-width:0;overflow:hidden}
+.ss.is .is-l span{display:flex;align-items:center;justify-content:center;width:100%;height:26px;max-width:100%;white-space:normal;overflow:hidden;overflow-wrap:anywhere;text-align:center;font-size:11px;line-height:13px;text-overflow:clip}
+@media(max-width:860px){.ss.is .is-l button{flex:0 0 92px;height:86px}.ss.is .is-l span{font-size:10.5px}}
+/* görüntü inerken */
+.ss .ss-s.yk::after{content:"Yükleniyor";position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:inherit;background:#13233a;color:#fff;font:600 14px/20px Poppins,Arial,sans-serif}
+.mz-a::after{left:86%!important}
+@media(min-width:861px){.ss.ms .ms-l{max-height:var(--boy,none)}.ss.ms .ss-y>p{margin-top:auto}}
+.ss.is .is-u strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ss.is .is-u>div:not(.price){min-width:0}
+@media(min-width:700px) and (max-width:860px){.ss.is .is-u strong{font-size:15px}}</style><style id="d18">/* 18: fiyat stok kodunun sağında, rakam mavi kutuda; altta büyük ve hareketli simgeli düğmeler */
+html body .pc.pc.pc.pc.pc:not(.x) .prow{display:contents!important}
+html body .pc.pc.pc.pc.pc:not(.x) .stock{height:42px!important;min-height:0!important;box-sizing:border-box;padding:3px 9px!important;gap:5px!important;margin:0!important;white-space:nowrap}
+html body .pc.pc.pc.pc.pc:not(.x) .stock .k{letter-spacing:.06em}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price,html body .pc.pc.pc.pc.pc:not(.x) .prow>.stag{box-sizing:border-box;display:flex!important;align-items:stretch!important;width:auto!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid #bcd3ea!important;border-radius:12px!important;background:#eef5fc!important;color:#0d4f8c!important;overflow:hidden;white-space:nowrap}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .amt{display:flex;align-items:center;margin:4px 0 4px 4px;padding:0 9px!important;border-radius:8px;background:linear-gradient(180deg,#2a8df5,#0d58de)!important;color:#fff!important;font-size:17px;line-height:1;letter-spacing:-.01em}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .cur{display:flex;align-items:center;padding:0 9px!important;background:none!important;color:#0d4f8c!important;font-size:11.5px;letter-spacing:.03em}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price.na,html body .pc.pc.pc.pc.pc:not(.x) .prow>.stag{align-items:center!important;justify-content:center;padding:0 12px!important;font-size:13.5px!important;font-weight:700!important;letter-spacing:0!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price.na:has(+.stag){display:none!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price.na *{margin:0;padding:0!important;background:none!important;color:inherit!important;font-size:inherit;letter-spacing:0}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:6px!important;width:auto!important;min-width:0!important;max-width:none!important;height:48px!important;margin:0!important;padding:0 10px 0 6px!important;border:1px solid #cfdeeb!important;border-radius:10px!important;background:#e6f1fa!important;color:#0d4f8c!important;font-size:13.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap;overflow:hidden}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb span{display:inline!important;flex:none;font-size:inherit!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb span::after,html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb::after{content:none!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb svg{display:block!important;flex:0 1 54px!important;width:auto!important;min-width:0;height:40px!important;margin:0!important;overflow:visible;fill:#000!important;stroke:none!important;stroke-width:1!important;stroke-linecap:butt!important;stroke-linejoin:miter!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow::before{content:""!important;display:block;height:1px;background:#dfe5ee}
+@media(hover:hover){html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb:hover{background:#d8eaf8!important;border-color:#9cc3e6!important}}
+/* telefon ve detay penceresi */
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody{display:flex!important;flex-flow:row wrap!important;align-content:flex-start;align-items:stretch;gap:10px 8px!important}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody>*{flex:0 0 100%;min-width:0;order:4}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody>.ptop{order:0}html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody>.model{order:1}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody>.stock{order:2;flex:0 0 auto}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .prow>:is(.price,.stag){order:2;flex:0 0 auto;margin-left:auto!important}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .prow::before{order:5;flex:0 0 100%;margin-top:2px}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .prow>.gorb{order:6;flex:1 1 40%}
+html body .pc.pc.pc.pc.pc.pc-clone:not(.x) .pbody>.acts{order:7}
+@media(max-width:783px){
+html body .pc.pc.pc.pc.pc:not(.x) .pbody{display:flex!important;flex-flow:row wrap!important;align-content:flex-start;align-items:stretch;gap:10px 8px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .pbody>*{flex:0 0 100%;min-width:0;order:4}
+html body .pc.pc.pc.pc.pc:not(.x) .pbody>.ptop{order:0}html body .pc.pc.pc.pc.pc:not(.x) .pbody>.model{order:1}
+html body .pc.pc.pc.pc.pc:not(.x) .pbody>.stock{order:2;flex:0 0 auto}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>:is(.price,.stag){order:2;flex:0 0 auto;margin-left:auto!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow::before{order:5;flex:0 0 100%;margin-top:2px}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb{order:6;flex:1 1 40%}
+html body .pc.pc.pc.pc.pc:not(.x) .pbody>.acts{order:7}
+}
+/* tablet ve bilgisayar: yan yana kartlar aynı hizada */
+@media(min-width:784px){
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:8px!important}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x)>.pimg,html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x)>.pbody>*{grid-column:1/-1!important}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x) .prow>:is(.price,.stag){grid-area:4/1/5/-1!important;justify-self:end!important;align-self:start!important}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x) .prow::before{grid-area:7/1/8/-1;align-self:start}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x) .prow>.gorb{grid-area:7/1/8/-1;margin-top:13px!important}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x) .prow>.gorb:has(~.gorb){grid-column:1/2}
+html body .plist>.pc.pc.pc.pc.pc:not(.pc-clone):not(.x) .prow>.gorb~.gorb{grid-column:2/3}
+}
+@media(max-width:377px){
+html body .pc.pc.pc.pc.pc:not(.x) .pbody{gap:10px 6px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .stock{padding:3px 8px!important;font-size:13.5px}html body .pc.pc.pc.pc.pc:not(.x) .stock .k{letter-spacing:.04em;font-size:9.5px}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .amt{font-size:16.5px;padding:0 8px!important}html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .cur{font-size:11px;padding:0 7px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price.na,html body .pc.pc.pc.pc.pc:not(.x) .prow>.stag{font-size:12.5px!important;padding:0 9px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb{font-size:12.5px!important;gap:4px!important}}
+@media(max-width:340px){
+html body .pc.pc.pc.pc.pc:not(.x) .stock{padding:3px 6px!important;font-size:12.5px;gap:4px!important}html body .pc.pc.pc.pc.pc:not(.x) .stock .k{font-size:8.5px;letter-spacing:0}html body .pc.pc.pc.pc.pc:not(.x) .stock svg{width:13px;height:13px}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .amt{font-size:14.5px;padding:0 6px!important}html body .pc.pc.pc.pc.pc:not(.x) .prow>.price .cur{font-size:10px;padding:0 5px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.price.na,html body .pc.pc.pc.pc.pc:not(.x) .prow>.stag{font-size:11.5px!important;padding:0 6px!important}
+html body .pc.pc.pc.pc.pc:not(.x) .prow>.gorb{font-size:11.3px!important;gap:3px!important;padding:0 6px 0 4px!important}}
+/* simge hareketleri: yalnız ekranda görünen kartta oynar */
+@keyframes d8c{0%,60%,100%{transform:none}20%,40%{transform:translate(11px,-5px)}}@keyframes d8i{0%,62%,100%{transform:rotate(0)}15%{transform:rotate(-55deg)}32%{transform:rotate(22deg)}46%{transform:rotate(-10deg)}}@keyframes d8k{0%,60%,100%{translate:0 0}27%{translate:0 -6px}}@keyframes d8g{0%,62%,100%{transform:none}22%,42%{transform:translate(var(--x),var(--y))}}@keyframes d8d{0%,70%,100%{transform:none}20%{transform:rotate(var(--r))}48%{transform:rotate(calc(var(--r)*-1))}}@keyframes d8y{0%,12%,72%,100%{opacity:1}22%{opacity:.12}40%{opacity:1}}@keyframes d8b{0%,100%{transform:none}30%{transform:scaleY(.45)}62%{transform:scaleY(1.35)}}
+.dv .mk-needle{transform-origin:38.2px 36px}
+@media(prefers-reduced-motion:no-preference){
+.dv .mk-drawer{animation:d8c 3.2s ease infinite}.dv .mk-needle{animation:d8i 3.2s ease infinite}.dv .mk-zone,.dv .mk-height{animation:d8k 3.2s ease-in-out infinite}.dv .mk-t{animation:d8g 3.2s ease-in-out var(--d,0ms) infinite}.dv .mk-r{animation:d8d 4s ease-in-out infinite}.dv .mk-d{animation:d8y 2.4s ease-in-out var(--d,0ms) infinite}.dv .mk-s{animation:d8b 1.3s ease-in-out var(--d,0ms) infinite}
+.gorb~.gorb .dv :is(.mk-drawer,.mk-needle,.mk-zone,.mk-height,.mk-t){animation-delay:calc(var(--d,0ms) - 1.6s)}
+.gorb:not(.oy) .dv *{animation-play-state:paused!important}}
+</style></head><body><script id="mk-kal">/* Başka sayfaya gidip geri dönünce süzgeç, arama ve kaydırma yeri aynı kalır */
 (function(){var K='mk-yer:'+location.pathname,M=window.MikafonKal={s:null,al:null},oynadi=0;
 try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')M.s=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
 ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){oynadi=1},{passive:true,capture:true})});
@@ -4447,4 +4565,4 @@ var s=document.createElement('style');s.textContent='main .pimg{cursor:pointer}.
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pc .pimg');if(!b||b.closest('.pd')||!window.MikafonDetay)return;e.preventDefault();e.stopPropagation();window.MikafonDetay(b.closest('.pc'))},true);
 var pd=document.getElementById('pd');if(pd)pd.addEventListener('mk-detay',function(){var b=pd.querySelector('.pimg');if(!b)return;b.setAttribute('aria-label',(b.getAttribute('data-cap')||'Ürün')+' görselini büyüt');});
 })();</script>
-</body></html>
+<script src="simge.js?v=1" defer></script></body></html>
