@@ -10,5 +10,7 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).catch(function () { return fetch(e.request); }).catch(function () { return caches.match('cevrimdisi.html').then(function (r) { return r || Response.error(); }); }));
     return;
   }
+  // videolar parça parça istenir; tarayıcı kendisi alsın
+  if (/\.(mp4|webm)$/.test(new URL(e.request.url).pathname)) return;
   e.respondWith(fetch(e.request));
 });
